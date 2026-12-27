@@ -1,0 +1,17 @@
+# Mac emulator finder
+
+`index.html` is the comparison page, published with GitHub Pages at <https://korkman.github.io/macemu-appimage-builder/>. It reads everything from `emulators.csv` when it is opened, so there is nothing to build.
+
+To try it locally, run `python3 -m http.server` in this directory and open <http://localhost:8000/>. Opening the file directly does not work, because browsers do not let it load the CSV file then.
+
+## emulators.csv
+One line per emulator, in the order of the columns on the page.
+
+- `mac`: `68k`, `ppc` or both, separated by a space.
+- `kind`: `replacement` (like BasiliskII and SheepShaver) or `hardware`.
+- `stage`: `current`, or `expert` and `discontinued`, which are hidden at first.
+- `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` means that it starts without a system. Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
+- Features: `yes`, `no`, `partly`, with an optional short remark: `partly (PDF)`. An empty field means that nobody has checked yet and shows as "?".
+- `note`: shown below the table. `**bold**` and `[links](https://...)` work.
+
+If a value differs by system, processor or kind of Mac, add the exceptions after the general value: `yes; linux: no; macos+aarch64: partly`. The value with the most fitting conditions counts.
