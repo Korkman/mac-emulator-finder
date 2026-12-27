@@ -60,7 +60,7 @@ summary::before{content:"";flex:none;width:12px;height:12px;margin-right:5px;bac
 .opt{display:grid;margin-top:-6px}
 .res{flex:none;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 10px 6px}.res p{margin:0}#count{font:700 14px var(--ui);flex:1 1 auto}#near{order:-1;flex:1 0 100%;color:#444;font-size:13px;line-height:1.35}#near:empty{display:none}
 /* Step 2: like a list in the Finder */
-.bar{flex:none;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-bottom:1px;padding:0 10px;min-height:26px;font-size:13px;background:var(--face);border:1px solid #000;border-bottom:0;box-shadow:-1px 0 var(--lo),1px 0 #fff,0 -1px var(--lo),var(--up)}.bar a{padding:4px 0}
+.bar{flex:none;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;margin-bottom:1px;padding:0 10px;min-height:26px;font-size:13px;background:var(--face);border:1px solid #000;border-bottom:0;box-shadow:-1px 0 var(--lo),1px 0 #fff,0 -1px var(--lo),var(--up)}.bar a{padding:4px 0}#sorting{display:flex;align-items:center;gap:6px;margin-left:auto;font-family:var(--ui)}#sort{width:auto;min-height:20px;line-height:18px;margin:2px 0;font-size:12px;background-position:right center}
 .scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#eee}.scroll:focus-visible{outline-offset:-3px}
 table{border-collapse:separate;border-spacing:0;min-width:100%}
 th,td{padding:6px 10px;border-bottom:1px solid #fff;text-align:center;background:#eee}
@@ -99,7 +99,7 @@ tr.need th,tr.need td{background:#ccf}
   <div id="archs"><label class="lab" for="arch">Host CPU</label><select id="arch" name="arch"></select></div>
   <fieldset><legend>Mac to emulate</legend><div class="seg" id="mac"></div></fieldset>
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
-  <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i pop" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="hardware">Hardware-level</option><option value="os">OS-level</option></select></div>
+  <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i pop" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="hardware">Hardware-level</option><option value="os">OS-level</option><option value="app">App-level</option></select></div>
   <div><span class="lab"><label for="ease">Ease of use</label><button type="button" class="i pop" data-info="ease_of_use" aria-label="About the ease of use">i</button></span><select id="ease"><option value="">Any</option><option>GUI</option><option>Configfile</option><option>CLI only</option></select></div>
   <div><span class="lab"><label for="active">Last activity</label><button type="button" class="i pop" data-info="last_activity" aria-label="About the last activity">i</button></span><select id="active"><option value="">Any time</option><option value="6">6 months</option><option value="12">1 year</option><option value="24">2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60">5 years</option></select></div>
  </div>
@@ -112,7 +112,7 @@ tr.need th,tr.need td{background:#ccf}
  </div>
 </form>
 <div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" id="reset">Reset</button><button type="submit" form="f" id="show" disabled>Show emulators</button></div>
-<div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a></div>
+<div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a><label id="sorting">Sort by <select id="sort"><option value="ticks">Most features</option><option value="activity">Last activity</option><option value="name">Name</option></select></label></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table id="t"></table></div>
 </main>
 <div id="pop" popover="manual" role="dialog" aria-labelledby="ptitle"><div class="tb"><button type="button" class="close" aria-label="Close"></button><span id="ptitle"></span></div><div id="body"></div></div>
@@ -135,10 +135,10 @@ const GROUPS=[['',FACTS],
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
-const START={host:'linux',arch:'x86_64',mac:'any',os:'',kind:'',ease:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false};
+const START={host:'linux',arch:'x86_64',mac:'any',os:'',kind:'',ease:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false,sort:'ticks'};
 const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
-about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.\n\nCreated by [Korkman](https://github.com/Korkman) and Claude AI.',
-kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
+about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nAll of them can open programs of your choice. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists more.\n\nCreated by [Korkman](https://github.com/Korkman) and Claude AI.',
+kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.\n\n**App-level** emulators start single programs directly, without a ROM or Mac OS, because they replace all of Mac OS with their own code. Not every program works.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 web:'**Browser-based** emulators run in a web page, so there is nothing to install.',
 bare:'**Baremetal** emulators start a computer directly into the Mac, without Windows, macOS or Linux. Installing one usually erases the disk or memory card.',
@@ -178,7 +178,8 @@ function places(e,host=S.host,arch=S.arch,src=source(),extra=S.extra){const out=
 const fits=(c,at)=>{const r=ROWS[c];return!r||!r[2]||r[2]===at[2]};
 // The features "web" and "bare" come from the columns of these hosts
 const level=(e,c,at)=>{if(EXTRA.includes(c))return at[0]===c?'yes':'no';const v=get(e,c,at);return!fits(c,at)?'no':/^yes\b/.test(v)?'yes':/^partly\b/.test(v)?'part':/^no\b/.test(v)?'no':'unknown'};
-const runs=(e,v,at)=>{if(v==='x')return at[2]==='ppc'&&level(e,'mac_os_x',at)==='yes';
+const runs=(e,v,at)=>{if(e.kind==='app')return false; // no Mac OS at all
+ if(v==='x')return at[2]==='ppc'&&level(e,'mac_os_x',at)==='yes';
  const s=get(e,'mac_os',at),n=(s.match(/\d+(?:\.[\dx]+)*/g)||[]).map(a=>parseInt(a));
  if(!n.length)return s.startsWith('differs');
  const hi=n[n.length-1],lo=s.startsWith('up to')?0:n[0];return v==='6'?at[2]==='68k'&&lo<=6:lo<=+v&&+v<=hi};
@@ -237,11 +238,12 @@ function tidy(){ // keeps the choices valid for each other
  if(S.host!=='any'&&!HOSTS[S.host]||EXTRA.includes(S.host))S.host='any';
  if(!cpus()[S.arch]||Object.keys(cpus()).length<2)S.arch='any';
  if(!OS[S.mac])S.mac='any';
- if(!['hardware','os'].includes(S.kind))S.kind='';
+ if(!['hardware','os','app'].includes(S.kind))S.kind='';
  if(!['GUI','Configfile','CLI only'].includes(S.ease))S.ease='';
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
  const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n));
- if(!['','6','12','24','36','48','60'].includes(S.active))S.active='60'}
+ if(!['','6','12','24','36','48','60'].includes(S.active))S.active='60';
+ if(!['ticks','activity','name'].includes(S.sort))S.sort='ticks'}
 const infoButton=(c,l)=>INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:'';
 function controls(){tidy();
  const a=Object.entries(cpus());
@@ -249,16 +251,18 @@ function controls(){tidy();
  $('archs').style.display=a.length>1?'':'none';options('arch',a);
  $('mac').innerHTML=radios('mac',[['68k','68k'],['ppc','PowerPC']]);
  $('os').innerHTML='<option value="">Any version</option>'+OS[S.mac].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
- $('os').value=S.os;$('kind').value=S.kind;$('ease').value=S.ease;$('active').value=S.active;
+ $('os').value=S.os;$('kind').value=S.kind;$('ease').value=S.ease;$('active').value=S.active;$('sort').value=S.sort;
  for(const c of['part','extra','source','diff'])$(c).checked=c==='source'?source():S[c];
  $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<div><label><input type="checkbox" id="need-${c}" data-need="${c}" ${S.needs.includes(c)?'checked':''}>${l}</label>${infoButton(c,l)}</div>`).join('');marks()}
 // Searching for browser-based or baremetal ones includes them anyway
 const wantsExtra=()=>S.needs.some(n=>EXTRA.includes(n));
 const marks=()=>{$('extra').disabled=wantsExtra();$('extra').checked=wantsExtra()||S.extra;
  $('picked').textContent=S.needs.length?': '+S.needs.map(label).join(', '):''};
-// The number of rows with a tick in the table. Emulators with the most ticks come first, then the ones with the latest activity.
+// The number of rows with a tick in the table
 const ticks=e=>{const ps=places(e);return rowsFor().flatMap(g=>g[1]).filter(([c])=>c in e&&!EXTRA.includes(c)&&ps.some(at=>level(e,c,at)==='yes')).length};
-const sorted=l=>{const n=new Map(l.map(e=>[e,ticks(e)]));return l.sort((a,b)=>n.get(b)-n.get(a)||b.last_activity.localeCompare(a.last_activity)||a.name.localeCompare(b.name))};
+// Emulators which are equal in the chosen order follow the other ones: ticks, last activity, name
+function sorted(l){const n=new Map(l.map(e=>[e,ticks(e)])),by={ticks:(a,b)=>n.get(b)-n.get(a),activity:(a,b)=>b.last_activity.localeCompare(a.last_activity),name:(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'})};
+ return l.sort((a,b)=>by[S.sort](a,b)||by.ticks(a,b)||by.activity(a,b)||by.name(a,b))}
 function draw(){closePop();
  const all=sorted(E.filter(e=>places(e,S.host,S.arch,true,true).length)),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
  $('count').textContent=`${fit.length} of ${all.length} emulators match`;$('show').disabled=!fit.length;
@@ -323,6 +327,7 @@ async function detect(){const n=navigator,u=n.userAgent+' '+n.platform;let arch;
 
 $('f').addEventListener('submit',e=>{e.preventDefault();if($('show').disabled)return;step(true);link('pushState')});
 $('change').onclick=$('back').onclick=e=>{e.preventDefault();step(false);link('pushState')};
+$('sort').onchange=e=>{S.sort=e.target.value;draw();document.querySelector('.scroll').scrollLeft=0};
 $('f').addEventListener('change',e=>{const t=e.target;
  if(['host','arch','mac'].includes(t.name)){S[t.name]=t.value;controls();$(t.id).focus();link()}
  else if(t.dataset.need){S.needs=[...$('needs').querySelectorAll(':checked')].map(x=>x.dataset.need);marks()}

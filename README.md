@@ -15,11 +15,11 @@ The values come from the documentation and partly from the source code of the em
 To try it locally, run `python3 -m http.server` in this directory and open <http://localhost:8000/>. Opening the file directly does not work, because browsers do not let it load the CSV file then.
 
 ## emulators.csv
-One line per emulator. The page sorts them by the number of ticks in the table, then by the last activity.
+One line per emulator. Their order does not matter, the page sorts them. An emulator has to be able to run programs of the user's choice, not only a fixed selection.
 
 - `links`: the destinations in the popup at the name, each with a label: `Homepage https://...; Downloads https://...`.
 - `mac`: `68k`, `ppc` or both, separated by a space.
-- `kind`: `hardware` (recreates real models) or `os` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver).
+- `kind`: `hardware` (recreates real models), `os` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver) or `app` (starts single programs without Mac OS, like Executor). Those of the kind `app` never match the filter "Mac OS to run".
 - `ease_of_use`: `GUI` if disks and settings can be chosen in a window, menu or web page, `Configfile` if you have to write a text file (even if a command line works too), `CLI only` if you have to write a command line. Building from source does not count, it is marked at the processor.
 - `last_activity`: the date (`2026-12-27`) of the last change to the source code or of the last release, whichever is newer. Changes to nothing but the README do not count, nor do those to the AppImage builders. The page measures the age from the newest date in this column. A workflow runs `update-activity.py` once a month, which updates all emulators with a link to GitHub. The others, such as PCE, have to be updated by hand.
 - `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` ("Baremetal") means that it starts without a host system. `web` and `bare` also fill the features "Browser-based" and "Baremetal". Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
