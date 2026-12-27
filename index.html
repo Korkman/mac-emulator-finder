@@ -45,7 +45,8 @@ tr.g th{position:sticky;font-weight:700;background:var(--bar)}tr.g td{background
 tr.need th,tr.need td{background:var(--hit)}
 .no{color:var(--soft)}td b{font-size:17px}td small{display:block;font-size:13px;line-height:1.3}
 a{color:var(--pick)}.name{display:inline;min-height:0;padding:4px 0;border:0;background:none;color:var(--pick);font-weight:700;text-decoration:underline;text-align:center}
-#pop ul{margin:0;padding:0;list-style:none}#pop li a{display:block;padding:6px 0}#pop p{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.more{display:block;width:100%;min-height:36px;padding:2px 0;border:0;background:none;text-align:center}.more b,.clip{text-decoration:underline dotted;text-underline-offset:4px}.clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#pop div{margin-top:6px}#pop ul{margin:0;padding:0;list-style:none}#pop li a{display:block;padding:6px 0}#pop p{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(min-width:760px){header{position:relative}header button{position:absolute;right:16px}}
 .i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;margin-left:6px;border-radius:50%;font:italic 700 14px Georgia,serif;vertical-align:middle;position:relative}.i::after{content:"";position:absolute;inset:-9px}
 #pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;overflow:auto;padding:12px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006;font:15px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;text-align:left;white-space:pre-line}
@@ -93,7 +94,7 @@ const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],pp
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
 const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false};
-const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply',
+const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv) are welcome as an [issue](https://github.com/Korkman/macemu-appimage-builder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
@@ -151,16 +152,24 @@ function values(e,c){
  for(const d of[[2],[0],[1],[0,2],[1,2],[0,1],[0,1,2]]){
   const m=new Map();let ok=true;
   for(const[at,v]of by){const k=d.map(i=>name(at[i],i)).join(' ');if(m.has(k)&&m.get(k)!==v)ok=false;m.set(k,v)}
-  if(ok)return uniq(m.values()).map(v=>[v,[...m].filter(x=>x[1]===v).map(x=>x[0]).join(', ')])}}
+  if(ok)return Object.assign(uniq(m.values()).map(v=>[v,[...m].filter(x=>x[1]===v).map(x=>x[0]).join(', ')]),{by:d.length>1?'varies':['by host OS','by host CPU','by Mac'][d[0]]})}}
 function fact(e,c){const i={hosts:0,cpus:1,macs:2}[c];
  if(c==='hosts'&&S.host!=='any')return uniq(places(e,'any','any').map(p=>p[0])).map(h=>HOSTS[h][0]).join(', ');
  return uniq(places(e).map(p=>p[i])).map(x=>name(x,i)).join(', ')}
 const sign=v=>{const m=v.match(/^(yes|partly|no)\b\s*(?:\((.*)\))?$/);return m?[{yes:'✓',partly:'◐',no:'–'}[m[1]],m[2]||'']:v===''?['?','']:v==='–'?['–','']:['',v]};
 const draw1=v=>{const[s,t]=sign(v);return s?(s==='?'||s==='–'?`<span class="no">${s}</span>`:`<b>${s}</b>`)+(t?`<small>${esc(t)}</small>`:''):esc(t)};
-function cell(e,c){
+// Everything about a feature, for the popup and for comparing emulators
+function full(e,c){
  if(['hosts','cpus','macs'].includes(c))return draw1(fact(e,c));
  const vs=values(e,c);if(!vs.length)return'';if(vs.length===1)return draw1(vs[0][0]);
  return'<ul class="var">'+vs.map(([v,w])=>{const[s,t]=sign(v);return`<li${s?'':' style="padding:0;text-indent:0"'}>${s?`<b>${s}</b>`:''}${t?esc(t)+' ':''}<i>${s&&!t?'':'– '}${esc(w)}</i></li>`}).join('')+'</ul>'}
+// The table shows a summary where the full text would make the row tall. Clicking it opens the popup.
+const more=(c,s)=>`<button type="button" class="more pop" data-cell="${c}" aria-haspopup="dialog">${s}</button>`;
+function cell(e,c){
+ const fixed=['hosts','cpus','macs'].includes(c),vs=fixed?[[fact(e,c),'']]:values(e,c),signs=vs.map(v=>sign(v[0])[0]);
+ if(vs.length>1&&signs.every(Boolean))return more(c,`<b>${['✓','◐','–','?'].filter(s=>signs.includes(s)).join(' / ')}</b><small>${vs.by}</small>`);
+ const t=uniq(vs.flatMap(v=>(c==='available_as'&&vs.length>1?v[0].replace(/ \([^)]*\)/g,''):v[0]).split(', '))).join(', ');
+ return vs.length&&!signs[0]&&c!=='mac_os'&&(vs.length>1||t.length>30)?more(c,`<span class="clip">${esc(t)}</span>`):full(e,c)}
 const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}" aria-haspopup="dialog">${esc(e.name)}</button>`;
 // The popup of an emulator: "label URL; label URL" as a list, then the note
 const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(e.note?`<p>${md(e.note)}</p>`:'');
@@ -199,9 +208,9 @@ function draw(){closePop();
   let part='';
   for(const[c,l]of rs){
    if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
-   const vs=fit.map(e=>cell(e,c));
+   const vs=fit.map(e=>full(e,c));
    if(vs.every(v=>!v||v===draw1(''))||S.diff&&fit.length>1&&vs.every(v=>v===vs[0]))continue;
-   part+=`<tr class="${S.needs.includes(c)||S.nots.includes(c)?'need':''}"><th scope="row">${l}${INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:''}</th>${vs.map(v=>`<td>${v}</td>`).join('')}</tr>`}
+   part+=`<tr class="${S.needs.includes(c)||S.nots.includes(c)?'need':''}"><th scope="row">${l}${INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:''}</th>${fit.map(e=>`<td>${cell(e,c)}</td>`).join('')}</tr>`}
   if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${fit.length}"></td></tr>`:'')+part}
  else h+='<tr><td style="max-width:none;text-align:left">'+(all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host. Try the web browser as the host OS.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';
@@ -211,7 +220,8 @@ let opener=null;
 const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
 document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)return;const again=b===opener;closePop();if(again)return;
  const p=$('pop'),r=b.getBoundingClientRect(),low=r.top>innerHeight/2;
- p.innerHTML=b.dataset.info?md(INFO[b.dataset.info]):about(E.find(x=>x.name===b.dataset.name));
+ const e1=E.find(x=>x.name===(b.dataset.name||b.dataset.cell&&$('t').rows[0].cells[b.closest('td').cellIndex].firstChild.dataset.name)),c=b.dataset.cell;
+ p.innerHTML=c?`<b>${esc(e1.name)}: ${label(c)}</b><div>${full(e1,c)}</div>`:e1?about(e1):md(INFO[b.dataset.info]);
  p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
  p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
  p.showPopover();opener=b;p.scrollTop=0;if(b.dataset.name)p.querySelector('a').focus({preventScroll:true})});
