@@ -19,17 +19,18 @@ a{color:var(--link)}
 :focus-visible{outline:2px solid #66c;outline-offset:1px}
 /* Step 1 shows the filters, step 2 (main.table) the table */
 main:not(.table)>:is(.bar,.scroll),main.table>:is(form,.res),main:not(.table) .close{display:none}
-/* Windows: main is a document window, #pop a utility window with a thin title bar */
+/* Windows: main is a document window, #pop a utility window with a thin title bar.
+   Sizes and colors of the title bars are from screenshots of Mac OS 8 and 9: 6 stripes, 3 rows of bumps, close boxes of 11 and 8 pixels */
 main,#pop{display:flex;flex-direction:column;background:var(--frame);border:1px solid #000;box-shadow:inset 1px 1px #fff,inset -1px -1px var(--lo),1px 1px #0008,2px 2px #0004}
 main{width:100%;max-width:900px;max-height:100%;margin:0 auto;padding:0 6px 6px}
 main.table{max-width:none;height:100%}
-.tb{flex:none;display:flex;align-items:center;gap:6px;height:24px;padding:0 1px;user-select:none;cursor:default}
+.tb{flex:none;display:flex;align-items:center;gap:5px;height:20px;padding:0 1px 2px;user-select:none;cursor:default}
 .tb::before,.tb::after,.tb .close{flex:none}
-.tb::before,.tb::after{content:"";flex:1;height:12px;background:repeating-linear-gradient(#fff 0 1px,#777 1px 2px)}
+.tb::before,.tb::after{content:"";flex:1;height:12px;background:repeating-linear-gradient(#fff 0 1px,#0000 1px 2px) 0 0/calc(100% - 1px) 100% no-repeat,repeating-linear-gradient(#0000 0 1px,#777 1px 2px) 1px 0/calc(100% - 1px) 100% no-repeat}
 .tb .close{order:-1}.tb img{flex:none;margin-right:-4px}
 .tb h1,.tb span{margin:0;font:700 14px/1 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px}
-.close{position:relative;width:13px;height:13px;min-height:0;padding:0;border:1px solid #222;border-radius:0;background:linear-gradient(135deg,#999,#fff);box-shadow:-1px -1px var(--lo),1px 1px #fff,inset 1px 1px #fff9,inset -1px -1px #7779;cursor:default}
-.close::after{content:"";position:absolute;inset:-9px}
+.close{position:relative;width:11px;height:11px;min-height:0;padding:0;border:1px solid #222;border-radius:0;background:linear-gradient(135deg,#999,#fff);box-shadow:-1px -1px var(--lo),0 -1px var(--lo),-1px 0 var(--lo),1px 1px #fff,0 1px #fff,1px 0 #fff,inset -1px -1px var(--lo),inset 1px 1px #ccc;cursor:default}
+.close::after{content:"";position:absolute;inset:-10px}
 .close:active{background:linear-gradient(135deg,#444,#999)}
 form,.scroll{border:1px solid #000;box-shadow:-1px -1px var(--lo),1px 1px #fff}
 /* Controls */
@@ -76,7 +77,7 @@ tr.need th,tr.need td{background:#ccf}
 .more{display:block;width:100%;min-height:32px;padding:2px 0;border:0;background:none;box-shadow:none;font:14px/1.45 var(--text);text-align:center;cursor:pointer}.more b,.clip{text-decoration:underline dotted;text-underline-offset:4px}.clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:2px}
 /* Popups */
 #pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;padding:0 4px 4px;color:#000;font:14px/1.45 var(--text);text-align:left;overflow:visible}#pop:not(:popover-open){display:none}
-#pop .tb{height:16px;gap:5px;touch-action:none}#pop .tb::before,#pop .tb::after{height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0z' fill='%23fff'/%3E%3Cpath d='M1 1h1v1H1z' fill='%23777'/%3E%3C/svg%3E")}#pop .tb span{font-size:11px;padding:0 1px}#pop .close{width:10px;height:10px}
+#pop .tb{height:14px;gap:3px;padding:0 1px;touch-action:none}#pop .tb::before,#pop .tb::after{height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0z' fill='%23fff'/%3E%3Cpath d='M1 1h1v1H1z' fill='%23777'/%3E%3C/svg%3E")}#pop .tb span{flex:none;max-width:calc(100% - 20px);text-align:center;font-size:11px;padding:0 1px}#pop .close{width:8px;height:8px}
 #body{flex:1;min-height:0;overflow:auto;padding:10px 12px;background:#fff;border:1px solid #000;box-shadow:-1px -1px var(--lo),1px 1px #fff;white-space:pre-line}
 #body ul{margin:0;padding:0;list-style:none}#body li a{display:block;padding:4px 0}#body p{margin:8px 0 0;padding-top:8px;border-top:1px solid #aaa}
 /* Scroll bars: Chrome and Safari can show all of it, Firefox only the colors */
@@ -87,7 +88,7 @@ tr.need th,tr.need td{background:#ccf}
 ::-webkit-scrollbar-corner{background:var(--face)}::-webkit-scrollbar-button:single-button{width:16px;height:16px;background:var(--face) center no-repeat;border:1px solid #000;box-shadow:var(--up)}
 ::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M4 10h8l-4-4z'/%3E%3C/svg%3E")}::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M4 6h8l-4 4z'/%3E%3C/svg%3E")}
 ::-webkit-scrollbar-button:single-button:horizontal:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M10 4v8l-4-4z'/%3E%3C/svg%3E")}::-webkit-scrollbar-button:single-button:horizontal:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M6 4v8l4-4z'/%3E%3C/svg%3E")}
-@media(pointer:coarse){button,select,label:has(input),.seg{min-height:38px}.i,.close,.name{min-height:0}#body li a{padding:8px 0}.bar a{padding:9px 0}.close::after{inset:-14px}}
+@media(pointer:coarse){button,select,label:has(input),.seg{min-height:38px}.i,.close,.name{min-height:0}#body li a{padding:8px 0}.bar a{padding:9px 0}.close::after{inset:-16px}}
 @media(max-width:600px){main{padding:0 3px 3px}form{padding:10px}#count{flex-basis:100%}#show{flex:1}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}}
 </style></head><body>
 <main>
@@ -288,7 +289,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)ret
  $('body').innerHTML=c?full(e1,c):e1?about(e1):md(INFO[b.dataset.info]);
  p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
  p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
- p.showPopover();opener=b;$('body').scrollTop=0;if(b.dataset.name)$('body').querySelector('a').focus({preventScroll:true})});
+ p.showPopover();opener=b;
+ // The title is widened a little, so that there are only whole bumps beside it (one every 3 pixels)
+ const t=$('ptitle');t.style.width='';const side=parseFloat(getComputedStyle(t.parentNode,'::before').width);
+ t.style.width=t.getBoundingClientRect().width+2*(side-Math.max(0,Math.floor((side-2)/3)*3+2))+'px';
+ $('body').scrollTop=0;if(b.dataset.name)$('body').querySelector('a').focus({preventScroll:true})});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.pop'))closePop()});
 const shut=()=>{const b=opener;closePop();b?.focus({preventScroll:true})};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
