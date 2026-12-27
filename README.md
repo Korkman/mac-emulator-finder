@@ -10,7 +10,7 @@ One line per emulator, in the order of the columns on the page.
 - `links`: the destinations in the popup at the name, each with a label: `Homepage https://...; Downloads https://...`.
 - `mac`: `68k`, `ppc` or both, separated by a space.
 - `kind`: `hardware` (recreates real models) or `os` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver).
-- `ease_of_use`: `GUI` if disks and settings can be chosen in a window, menu or web page, `Configfile only` if you have to write a text file, `CLI only` if you have to write a command line. Building from source does not count, it is marked at the processor.
+- `ease_of_use`: `GUI` if disks and settings can be chosen in a window, menu or web page, `Configfile` if you have to write a text file (even if a command line works too), `CLI only` if you have to write a command line. Building from source does not count, it is marked at the processor.
 - `discontinued`: `yes` if the author has ended or archived the project, or if nothing has changed for more than five years. The page leaves these out at first.
 - `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` ("Baremetal") means that it starts without a host system. Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
 - Features: `yes`, `no`, `partly`, with an optional short remark: `partly (PDF)`. An empty field means that nobody has checked yet and shows as "?".

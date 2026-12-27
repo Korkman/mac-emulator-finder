@@ -62,7 +62,7 @@ header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(m
   <fieldset><legend>Mac to emulate</legend><div class="seg" id="mac"></div></fieldset>
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
   <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i pop" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="hardware">Hardware-level</option><option value="os">OS-level</option></select></div>
-  <div><span class="lab"><label for="ease">Ease of use</label><button type="button" class="i pop" data-info="ease_of_use" aria-label="About the ease of use">i</button></span><select id="ease"><option value="">Any</option><option>GUI</option><option>Configfile only</option><option>CLI only</option></select></div>
+  <div><span class="lab"><label for="ease">Ease of use</label><button type="button" class="i pop" data-info="ease_of_use" aria-label="About the ease of use">i</button></span><select id="ease"><option value="">Any</option><option>GUI</option><option>Configfile</option><option>CLI only</option></select></div>
  </div>
  <details id="must" open><summary>Features<span id="picked"></span></summary><p class="hint">Click once for "must have", twice for "must not have".</p><div class="chips" id="needs" role="group" aria-label="Features"></div></details>
  <div class="opt">
@@ -100,7 +100,7 @@ about:'This list is based on the documentation and partly on the source code of 
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
-ease_of_use:'**Ease of use**\n**GUI:** you choose disks and settings in a window, a menu or a web page.\n**Configfile only:** you have to write a text file.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
+ease_of_use:'**Ease of use**\n**GUI:** you choose disks and settings in a window, a menu or a web page.\n**Configfile:** you have to write a text file. Some of these can also be set up on the command line.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
 discontinued:'**Discontinued** means that the author has ended or archived the project, or that nothing has changed for more than five years.'};
 let E=[],S={...START};
 
@@ -183,7 +183,7 @@ function tidy(){ // keeps the choices valid for each other
  if(!cpus()[S.arch]||Object.keys(cpus()).length<2)S.arch='any';
  if(!OS[S.mac])S.mac='any';
  if(!['hardware','os'].includes(S.kind))S.kind='';
- if(!['GUI','Configfile only','CLI only'].includes(S.ease))S.ease='';
+ if(!['GUI','Configfile','CLI only'].includes(S.ease))S.ease='';
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
  const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n));S.nots=S.nots.filter(n=>ok.includes(n))}
 function controls(){tidy();
