@@ -123,7 +123,7 @@ const SHORT={x86_64:'x86-64',i386:'x86 32-bit',aarch64:'ARM64',arm32:'ARM 32-bit
 const FACTS=[['available_as','Available as'],['ease_of_use','Ease of use'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models'],['last_activity','Last activity']];
 // column, label, and the kind of Mac if the row makes sense for only one
 const GROUPS=[['',FACTS],
-['Sharing with your computer',[['shared_folder','Shared folder'],['clipboard','Clipboard'],['internet','Internet without setup'],['drop_images','Drop disk images on the window']]],
+['Sharing with your computer',[['shared_folder','Shared folder'],['clipboard','Clipboard'],['internet','Internet without setup'],['mount_media','Mount media at runtime']]],
 ['Speed',[['jit','JIT'],['3d','3D','ppc'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc']]],
 ['Devices',[['printer','Built-in printer'],['sound_input','Sound input'],['gamepad','Gamepad'],['several_monitors','Several monitors','68k'],['usb','USB pass-through'],['scanner','Scanner','68k']]],
 ['Handling',[['settings_while_running','Settings while running'],['several_macs','Manages several Macs'],['save_states','Save states'],['debugger','Debugger']]]];
@@ -137,6 +137,7 @@ kind:'**Hardware-level** emulators recreate real models, so they run more versio
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
 ease_of_use:'**GUI:** you choose disks and settings in a window, a menu or a web page. Usually there is a config file as well.\n**Configfile:** you have to write a text file. Some of these can also be set up on the command line.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
+mount_media:'**Mount media at runtime** means that you can insert floppy disk or CD images while Mac OS is running, for example from a menu or by dropping them on the window.',
 last_activity:'**Last activity** is the last change to the source code or the last release, as of December 2026. The filter shows the emulators which have changed within the chosen time.'};
 let E=[],S={...START},found={}; // found: the detected host and arch
 // Few people build programs on Windows and iOS, so it is off there unless chosen (null: not chosen)
