@@ -180,9 +180,11 @@ function get(e,col,at){let best=-1,v='';
   if(q.every(x=>at.includes(x))&&q.length>best){best=q.length;v=q.length?m[2]:p}}
  return v.trim()}
 const build=(e,at)=>get(e,at[0],at).split(/,\s*/).find(x=>x.split(' ')[0]===at[1]);
+// Phones, tablets and Chromebooks cannot start another system, and those for ARM only start on a Raspberry Pi, which usually has Linux
+const boots=(host,a)=>a==='x86_64'?!['ios','android'].includes(host):['any','linux'].includes(host);
 function places(e,host=S.host,arch=S.arch,src=source(),extra=S.extra){const out=[];
  for(const h of[...host==='any'?Object.keys(HOSTS).filter(h=>!EXTRA.includes(h)):[host],...EXTRA.filter(h=>extra||S.needs.includes(h))])for(const a of Object.keys(HOSTS[h][1]))for(const m of e.mac.split(' ')){
-  if(arch!=='any'&&a!==arch&&a!=='any'||S.mac!=='any'&&m!==S.mac)continue;
+  if(h==='bare'&&!boots(host,a)||arch!=='any'&&a!==arch&&a!=='any'||S.mac!=='any'&&m!==S.mac)continue;
   const b=build(e,[h,a,m]);if(b&&(src||!/source/.test(b)))out.push([h,a,m])}
  return out}
 const fits=(c,at)=>{const r=ROWS[c];return!r||!r[2]||r[2]===at[2]};
