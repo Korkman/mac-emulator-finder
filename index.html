@@ -147,7 +147,7 @@ function values(e,c){
   for(const[at,v]of by){const k=d.map(i=>name(at[i],i)).join(' ');if(m.has(k)&&m.get(k)!==v)ok=false;m.set(k,v)}
   if(ok)return uniq(m.values()).map(v=>[v,[...m].filter(x=>x[1]===v).map(x=>x[0]).join(', ')])}}
 function fact(e,c){const i={hosts:0,cpus:1,macs:2}[c];
- if(c==='hosts'&&S.host!=='any')return uniq(places(e,'any','any').map(p=>p[0])).filter(h=>h!==S.host).map(h=>HOSTS[h][0]).join(', ')||'–';
+ if(c==='hosts'&&S.host!=='any')return uniq(places(e,'any','any').map(p=>p[0])).map(h=>HOSTS[h][0]).join(', ');
  return uniq(places(e).map(p=>p[i])).map(x=>name(x,i)).join(', ')}
 const sign=v=>{const m=v.match(/^(yes|partly|no)\b\s*(?:\((.*)\))?$/);return m?[{yes:'✓',partly:'◐',no:'–'}[m[1]],m[2]||'']:v===''?['?','']:v==='–'?['–','']:['',v]};
 const draw1=v=>{const[s,t]=sign(v);return s?(s==='?'||s==='–'?`<span class="no">${s}</span>`:`<b>${s}</b>`)+(t?`<small>${esc(t)}</small>`:''):esc(t)};
@@ -187,8 +187,7 @@ function draw(){
  let h='<thead><tr><th scope="col">Feature</th>'+show.map(e=>`<th scope="col">${head(e)}<button type="button" class="x" data-hide="${esc(e.name)}" aria-label="Hide ${esc(e.name)}">Hide</button></th>`).join('')+'</tr></thead><tbody>';
  if(show.length)for(const[g,rs]of rowsFor()){
   let part='';
-  for(let[c,l]of rs){
-   if(c==='hosts'&&S.host!=='any')l='Also for';
+  for(const[c,l]of rs){
    if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
    const vs=show.map(e=>cell(e,c));
    if(vs.every(v=>!v||v===draw1(''))||S.diff&&show.length>1&&vs.every(v=>v===vs[0]))continue;
