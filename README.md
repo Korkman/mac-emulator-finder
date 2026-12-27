@@ -7,6 +7,7 @@ To try it locally, run `python3 -m http.server` in this directory and open <http
 ## emulators.csv
 One line per emulator, in the order of the columns on the page.
 
+- `url`: the page which the name links to. Exceptions for a system (see below) count when that system is chosen, otherwise the first one is used.
 - `mac`: `68k`, `ppc` or both, separated by a space.
 - `kind`: `hardware` (recreates real models) or `os` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver).
 - `hard_to_set_up`: `yes` if you have to write a text file or a command line, because there is no settings window or similar. Building from source does not count, it is marked at the processor.

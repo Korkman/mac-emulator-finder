@@ -11,13 +11,14 @@
 html,body{height:100%}
 body{margin:0;padding:clamp(0px,1.2vw,16px);background:var(--desk);color:var(--ink);font:16px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;overflow:hidden}
 [hidden]{display:none!important}
-.work{flex:1;min-height:0;display:flex}.view{flex:1;display:flex;flex-direction:column}
-main{display:flex;flex-direction:column;height:100%;background:var(--win);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006}
+/* Step 1 shows the filters, step 2 (main.table) the table */
+main:not(.table)>:is(.bar,.scroll),main.table>:is(header,form,.res){display:none}
+main{display:flex;flex-direction:column;width:100%;max-width:900px;max-height:100%;margin:0 auto;background:var(--win);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006}main.table{max-width:none;height:100%}
 header{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:repeating-linear-gradient(var(--bar) 0 3px,var(--line) 3px 4px);border-bottom:1px solid var(--ink);text-align:center}
 h1{display:inline-block;margin:0;padding:0 16px;background:var(--bar);font-size:clamp(19px,3vw,28px);line-height:1.3}
 h2{font-size:19px;margin:0 0 8px}
-form{flex:none;width:310px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:14px 16px;background:var(--bar);border-right:1px solid var(--ink)}form select{width:100%}
-.top{display:grid;gap:12px}
+form{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px;padding:16px;background:var(--bar)}form>*{flex:none}form select{width:100%}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 18px}
 fieldset{border:0;margin:0;padding:0}legend,.lab{padding:0;font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
 .seg{display:flex;flex-wrap:wrap}.seg label{position:relative;margin-right:-1px}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -29,7 +30,9 @@ input:checked+span{background:var(--pick);color:var(--on)}
 input:focus-visible+span,button:focus-visible,select:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
 summary{min-height:32px;cursor:pointer;font-size:14px;color:var(--soft)}
 .opt{display:grid;font-size:15px;line-height:1.3}.opt label{display:flex;align-items:center;gap:8px;min-height:44px}.opt input{flex:none;width:20px;height:20px;accent-color:var(--pick)}
-.res{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--ink)}.res p{margin:0}.res button{min-height:38px}#count{font-weight:700;font-size:18px}#near{color:var(--soft);font-size:14px;line-height:1.35;flex:1 1 260px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#near:empty{display:none}#reset{margin-left:auto}#fold[aria-expanded=true]{background:var(--pick);color:var(--on)}
+.res{flex:none;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 16px;border-top:1px solid var(--ink)}.res p{margin:0}#count{font-weight:700;font-size:18px;flex:1 1 auto}#near{order:-1;flex:1 0 100%;color:var(--soft);font-size:14px;line-height:1.35}#near:empty{display:none}
+#show{background:var(--pick);color:var(--on);font-weight:700}#show:disabled{opacity:.5;cursor:default}
+.bar{flex:none;display:flex;flex-wrap:wrap;gap:0 14px;align-items:center;padding:0 12px;font-size:14px;background:var(--bar)}.bar a{padding:7px 0}
 .scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--ink)}
 table{border-collapse:separate;border-spacing:0;font-size:15px;min-width:100%}
 th,td{padding:7px 10px;border-bottom:1px solid light-dark(#d5d5d5,#33333f);text-align:center;background:var(--win)}
@@ -41,19 +44,15 @@ thead th:first-child{z-index:3}
 tr.g th{position:sticky;font-weight:700;background:var(--bar)}tr.g td{background:var(--bar)}
 tr.need th,tr.need td{background:var(--hit)}
 .no{color:var(--soft)}td b{font-size:17px}td small{display:block;font-size:13px;line-height:1.3}
-a{color:var(--pick)}thead a{display:inline-block;padding:4px 0}thead small{display:block;font-weight:400;color:var(--soft);font-size:13px}
-.x{min-height:32px;padding:2px 10px;margin:4px auto 0;font-size:13px}
+a{color:var(--pick)}thead a{display:inline-block;padding:4px 0}
 header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(min-width:760px){header{position:relative}header button{position:absolute;right:16px}}
-.key{margin:0;padding:6px 16px;font-size:14px;color:var(--soft)}
 .i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;margin-left:6px;border-radius:50%;font:italic 700 14px Georgia,serif;vertical-align:middle;position:relative}.i::after{content:"";position:absolute;inset:-9px}
-.act{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:4px}.act .x{margin:0}.act .i{margin:0}
 #pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;overflow:auto;padding:12px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006;font:15px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;text-align:left;white-space:pre-line}
-@media(max-width:800px){.res{gap:6px 10px;padding:8px 10px}#count{font-size:15px}.res button{padding:6px 10px}form{width:100%;border-right:0}.open .view{display:none}}
+@media(max-width:600px){form{padding:12px}.res{padding:8px 12px}#count{flex-basis:100%}#show{flex:1;justify-content:center}}
 @media(max-width:600px){table{font-size:14px}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}}
 </style></head><body>
-<main><header><h1>Find a classic Mac emulator</h1><button type="button" class="pop" data-info="about">About</button></header>
-<div class="res"><button type="button" id="fold" aria-controls="f">Filters</button><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" id="unhide" style="display:none">Show hidden</button><button type="button" id="reset">Reset</button></div>
-<div class="work">
+<main>
+<header><h1>Find a classic Mac emulator</h1><button type="button" class="pop" data-info="about">About</button></header>
 <form id="f">
  <div class="top">
   <div><label class="lab" for="host">Host OS</label><select id="host" name="host"></select></div>
@@ -69,15 +68,13 @@ header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(m
   <label><input type="checkbox" id="diff"> Show only rows that differ</label>
  </div>
 </form>
-<div class="view">
-<p class="key">✓ yes &nbsp; ◐ partly &nbsp; – no or not documented &nbsp; ? not checked yet &nbsp; empty: does not apply</p>
+<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" id="reset">Reset</button><button type="submit" form="f" id="show" disabled>Show emulators</button></div>
+<div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table id="t"></table></div>
-</div>
-</div>
 </main>
 <div id="pop" popover="manual"></div>
 <script>{
-const $=i=>document.getElementById(i),KEY='mac-emulator-finder-3';
+const $=i=>document.getElementById(i),KEY='mac-emulator-finder-4';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}]};
@@ -94,8 +91,9 @@ const GROUPS=[['',FACTS],
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
-const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false,hidden:[]};
-const INFO={about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv) are welcome as an [issue](https://github.com/Korkman/macemu-appimage-builder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
+const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false};
+const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply',
+about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv) are welcome as an [issue](https://github.com/Korkman/macemu-appimage-builder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
@@ -162,8 +160,8 @@ function cell(e,c){
  if(['hosts','cpus','macs'].includes(c))return draw1(fact(e,c));
  const vs=values(e,c);if(!vs.length)return'';if(vs.length===1)return draw1(vs[0][0]);
  return'<ul class="var">'+vs.map(([v,w])=>{const[s,t]=sign(v);return`<li${s?'':' style="padding:0;text-indent:0"'}>${s?`<b>${s}</b>`:''}${t?esc(t)+' ':''}<i>${s&&!t?'':'– '}${esc(w)}</i></li>`}).join('')+'</ul>'}
-function head(e){const u=values(e,'url');
- return u.length<2?`<a href="${esc(u[0][0])}">${esc(e.name)}</a>`:esc(e.name)+'<small>'+u.map(([v,w])=>`<a href="${esc(v)}">${esc(w)}</a>`).join('<br>')+'</small>'}
+// One link: the page for the chosen system, or the general one if the systems shown have different pages
+function head(e){const u=values(e,'url');return`<a href="${esc(u.length===1?u[0][0]:get(e,'url',[]))}">${esc(e.name)}</a>`}
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
 const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$(n).value=S[n]};
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
@@ -188,21 +186,22 @@ function marks(){for(const b of $('needs').children){const c=b.dataset.need,s=S.
  b.className=s;b.textContent={need:'✓ ',not:'✕ ','':''}[s]+label(c);b.setAttribute('aria-label',label(c)+{need:': must have',not:': must not have','':''}[s])}
  $('picked').textContent=[...S.needs.map(label),...S.nots.map(n=>'not '+label(n).toLowerCase())].map((x,i)=>(i?', ':': ')+x).join('')}
 function draw(){closePop();
- const all=E.filter(e=>places(e,S.host,S.arch,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0),show=fit.filter(e=>!S.hidden.includes(e.name)),gone=fit.length-show.length;
- $('count').textContent=`${fit.length} of ${all.length} emulators match`+(gone?`, ${gone} hidden`:'');
+ const all=E.filter(e=>places(e,S.host,S.arch,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
+ $('count').textContent=`${fit.length} of ${all.length} emulators match`;$('show').disabled=!fit.length;
+ const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,!S.source].filter(Boolean).length+S.needs.length+S.nots.length;
+ $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
  const near=all.filter(e=>miss.get(e)?.length===1&&miss.get(e)[0][1]!=='has'&&!['hard_to_set_up','discontinued'].includes(miss.get(e)[0][0])).slice(0,4);
  $('near').textContent=near.length?'Close: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
- $('unhide').style.display=gone?'':'none';
- let h='<thead><tr><th scope="col">Feature</th>'+show.map(e=>`<th scope="col">${head(e)}<div class="act"><button type="button" class="x" data-hide="${esc(e.name)}" aria-label="Hide ${esc(e.name)}">Hide</button>${e.note?`<button type="button" class="i pop" data-note="${esc(e.name)}" aria-label="Note on ${esc(e.name)}">i</button>`:''}</div></th>`).join('')+'</tr></thead><tbody>';
- if(show.length)for(const[g,rs]of rowsFor()){
+ let h='<thead><tr><th scope="col">Feature<button type="button" class="i pop" data-info="symbols" aria-label="Meaning of the symbols">i</button></th>'+fit.map(e=>`<th scope="col">${head(e)}${e.note?`<button type="button" class="i pop" data-note="${esc(e.name)}" aria-label="Note on ${esc(e.name)}">i</button>`:''}</th>`).join('')+'</tr></thead><tbody>';
+ if(fit.length)for(const[g,rs]of rowsFor()){
   let part='';
   for(const[c,l]of rs){
    if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
-   const vs=show.map(e=>cell(e,c));
-   if(vs.every(v=>!v||v===draw1(''))||S.diff&&show.length>1&&vs.every(v=>v===vs[0]))continue;
+   const vs=fit.map(e=>cell(e,c));
+   if(vs.every(v=>!v||v===draw1(''))||S.diff&&fit.length>1&&vs.every(v=>v===vs[0]))continue;
    part+=`<tr class="${S.needs.includes(c)||S.nots.includes(c)?'need':''}"><th scope="row">${l}${INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:''}</th>${vs.map(v=>`<td>${v}</td>`).join('')}</tr>`}
-  if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${show.length}"></td></tr>`:'')+part}
- else h+='<tr><td style="max-width:none;text-align:left">'+(fit.length?'All matching emulators are hidden.':all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host. Try the web browser as the host OS.')+'</td></tr>';
+  if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${fit.length}"></td></tr>`:'')+part}
+ else h+='<tr><td style="max-width:none;text-align:left">'+(all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host. Try the web browser as the host OS.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 // The popup opens below or above its button, whichever side has more room.
@@ -217,7 +216,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)ret
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.pop'))closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 for(const x of[window,$('f'),document.querySelector('.scroll')])x.addEventListener('scroll',closePop,{passive:true});
-const link=()=>{try{history.replaceState(null,'',`#${S.host}-${ID[S.arch]}-${S.mac}`)}catch{}};
+// The address holds the system and the step, so that Back, reload and links work
+const main=document.querySelector('main');
+const link=(how='replaceState')=>{try{history[how](null,'',`#${S.host}-${ID[S.arch]}-${S.mac}${main.classList.contains('table')?'-table':''}`)}catch{}};
+function step(table){closePop();main.classList.toggle('table',table);(table?document.querySelector('.scroll'):$('host')).focus({preventScroll:true})}
+const inHash=()=>location.hash.endsWith('-table');
 function fromHash(){const[h,a,m]=location.hash.slice(1).split('-'),arch=Object.keys(ID).find(k=>ID[k]===a);
  if(h!=='any'&&!HOSTS[h]||!arch)return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
 async function detect(){const u=navigator.userAgent,d=navigator.userAgentData;
@@ -226,13 +229,8 @@ async function detect(){const u=navigator.userAgent,d=navigator.userAgentData;
  try{const a=await d.getHighEntropyValues(['architecture','bitness']);
   if(a.architecture==='arm')S.arch=a.bitness==='32'?'arm32':'aarch64';else if(a.architecture==='x86')S.arch=a.bitness==='32'?'i386':'x86_64'}catch{}}
 
-// The filters are beside the table, and in narrow windows in its place
-const narrow=matchMedia('(max-width:800px)');
-function fold(open){$('f').hidden=!open;document.querySelector('.work').classList.toggle('open',open);$('fold').setAttribute('aria-expanded',open);$('fold').textContent=open&&narrow.matches?'Table':'Filters';closePop()}
-$('fold').onclick=()=>fold($('f').hidden);
-narrow.addEventListener('change',()=>fold(!narrow.matches));
-fold(!narrow.matches);
-$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('submit',e=>{e.preventDefault();if($('show').disabled)return;step(true);link('pushState')});
+$('change').onclick=e=>{e.preventDefault();step(false);link('pushState')};
 $('f').addEventListener('change',e=>{const t=e.target;
  if(['host','arch','mac'].includes(t.name)){S[t.name]=t.value;controls();$(t.id).focus();link()}
  else S[t.id]=t.type==='checkbox'?t.checked:t.value;
@@ -240,15 +238,13 @@ $('f').addEventListener('change',e=>{const t=e.target;
 $('needs').addEventListener('click',e=>{const c=e.target.dataset.need;if(!c)return;
  if(S.needs.includes(c)){S.needs=S.needs.filter(n=>n!==c);S.nots=[...S.nots,c]}else if(S.nots.includes(c))S.nots=S.nots.filter(n=>n!==c);else S.needs=[...S.needs,c];
  marks();draw()});
-$('t').addEventListener('click',e=>{const b=e.target.closest('[data-hide]');if(b){S.hidden=[...S.hidden,b.dataset.hide];draw()}});
-$('unhide').onclick=()=>{S.hidden=[];draw()};
-$('reset').onclick=()=>{S={...START,host:S.host,arch:S.arch,mac:S.mac,hidden:[]};controls();draw()};
-addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}});
+$('reset').onclick=()=>{S={...START,host:S.host,arch:S.arch,mac:S.mac};controls();draw()};
+addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}step(inHash())});
 (async()=>{
  try{const r=await fetch('emulators.csv');if(!r.ok)throw 0;E=csv(await r.text())}
  catch{$('count').textContent='The list could not be loaded. Please reload the page.';return}
  let saved;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(saved)S={...S,...saved};else await detect();
  fromHash();
- controls();draw();document.body.dataset.ready=1})();
+ controls();draw();if(inHash())step(true);document.body.dataset.ready=1})();
 }</script></body></html>
