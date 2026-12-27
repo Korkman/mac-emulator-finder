@@ -15,7 +15,7 @@ The values come from the documentation and partly from the source code of the em
 To try it locally, run `python3 -m http.server` in this directory and open <http://localhost:8000/>. Opening the file directly does not work, because browsers do not let it load the CSV file then.
 
 ## emulators.csv
-One line per emulator, in the order of the columns on the page.
+One line per emulator. The page sorts them by the number of ticks in the table, then by the last activity.
 
 - `links`: the destinations in the popup at the name, each with a label: `Homepage https://...; Downloads https://...`.
 - `mac`: `68k`, `ppc` or both, separated by a space.

@@ -255,8 +255,11 @@ function controls(){tidy();
 const wantsExtra=()=>S.needs.some(n=>EXTRA.includes(n));
 const marks=()=>{$('extra').disabled=wantsExtra();$('extra').checked=wantsExtra()||S.extra;
  $('picked').textContent=S.needs.length?': '+S.needs.map(label).join(', '):''};
+// The number of rows with a tick in the table. Emulators with the most ticks come first, then the ones with the latest activity.
+const ticks=e=>{const ps=places(e);return rowsFor().flatMap(g=>g[1]).filter(([c])=>c in e&&!EXTRA.includes(c)&&ps.some(at=>level(e,c,at)==='yes')).length};
+const sorted=l=>{const n=new Map(l.map(e=>[e,ticks(e)]));return l.sort((a,b)=>n.get(b)-n.get(a)||b.last_activity.localeCompare(a.last_activity)||a.name.localeCompare(b.name))};
 function draw(){closePop();
- const all=E.filter(e=>places(e,S.host,S.arch,true,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
+ const all=sorted(E.filter(e=>places(e,S.host,S.arch,true,true).length)),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
  $('count').textContent=`${fit.length} of ${all.length} emulators match`;$('show').disabled=!fit.length;
  const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,S.active,!S.extra&&!wantsExtra(),!source()].filter(Boolean).length+S.needs.length;
  $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
