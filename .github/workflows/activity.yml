@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: activity
@@ -24,7 +23,7 @@ jobs:
       # Fails if a project cannot be read, for example because it was deleted. The other dates are still saved.
       - name: Update the dates
         run: python3 update-activity.py
-      - name: Commit and publish
+      - name: Commit
         if: ${{ !cancelled() }}
         run: |
           if git diff --quiet -- emulators.csv; then
@@ -36,5 +35,3 @@ jobs:
           git commit -m "Update the last activity" -- emulators.csv
           git pull --rebase
           git push
-          # GitHub does not publish the page by itself after a push from a workflow
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
