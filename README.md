@@ -7,13 +7,13 @@ To try it locally, run `python3 -m http.server` in this directory and open <http
 ## emulators.csv
 One line per emulator, in the order of the columns on the page.
 
-- `url`: the page which the name links to. Exceptions for a system (see below) count when that system is chosen, otherwise the first one is used.
+- `links`: the destinations in the popup at the name, each with a label: `Homepage https://...; Downloads https://...`.
 - `mac`: `68k`, `ppc` or both, separated by a space.
 - `kind`: `hardware` (recreates real models) or `os` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver).
 - `hard_to_set_up`: `yes` if you have to write a text file or a command line, because there is no settings window or similar. Building from source does not count, it is marked at the processor.
 - `discontinued`: `yes` if the author has ended or archived the project, or if nothing has changed for more than five years. The page leaves these out at first.
 - `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` ("Baremetal") means that it starts without a host system. Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
 - Features: `yes`, `no`, `partly`, with an optional short remark: `partly (PDF)`. An empty field means that nobody has checked yet and shows as "?".
-- `note`: shown in a popup at the name. `**bold**` and `[links](https://...)` work.
+- `note`: shown in the popup at the name, below the links. `**bold**` and `[links](https://...)` work.
 
 If a value differs by system, processor or kind of Mac, add the exceptions after the general value: `yes; linux: no; macos+aarch64: partly`. The value with the most fitting conditions counts.

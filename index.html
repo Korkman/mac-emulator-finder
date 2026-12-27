@@ -44,7 +44,8 @@ thead th:first-child{z-index:3}
 tr.g th{position:sticky;font-weight:700;background:var(--bar)}tr.g td{background:var(--bar)}
 tr.need th,tr.need td{background:var(--hit)}
 .no{color:var(--soft)}td b{font-size:17px}td small{display:block;font-size:13px;line-height:1.3}
-a{color:var(--pick)}thead a{display:inline-block;padding:4px 0}
+a{color:var(--pick)}.name{display:inline;min-height:0;padding:4px 0;border:0;background:none;color:var(--pick);font-weight:700;text-decoration:underline;text-align:center}
+#pop ul{margin:0;padding:0;list-style:none}#pop li a{display:block;padding:6px 0}#pop p{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)}
 header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(min-width:760px){header{position:relative}header button{position:absolute;right:16px}}
 .i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;margin-left:6px;border-radius:50%;font:italic 700 14px Georgia,serif;vertical-align:middle;position:relative}.i::after{content:"";position:absolute;inset:-9px}
 #pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;overflow:auto;padding:12px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006;font:15px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;text-align:left;white-space:pre-line}
@@ -160,8 +161,9 @@ function cell(e,c){
  if(['hosts','cpus','macs'].includes(c))return draw1(fact(e,c));
  const vs=values(e,c);if(!vs.length)return'';if(vs.length===1)return draw1(vs[0][0]);
  return'<ul class="var">'+vs.map(([v,w])=>{const[s,t]=sign(v);return`<li${s?'':' style="padding:0;text-indent:0"'}>${s?`<b>${s}</b>`:''}${t?esc(t)+' ':''}<i>${s&&!t?'':'– '}${esc(w)}</i></li>`}).join('')+'</ul>'}
-// One link: the page for the chosen system, or the general one if the systems shown have different pages
-function head(e){const u=values(e,'url');return`<a href="${esc(u.length===1?u[0][0]:get(e,'url',[]))}">${esc(e.name)}</a>`}
+const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}" aria-haspopup="dialog">${esc(e.name)}</button>`;
+// The popup of an emulator: "label URL; label URL" as a list, then the note
+const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(e.note?`<p>${md(e.note)}</p>`:'');
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
 const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$(n).value=S[n]};
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
@@ -192,7 +194,7 @@ function draw(){closePop();
  $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
  const near=all.filter(e=>miss.get(e)?.length===1&&miss.get(e)[0][1]!=='has'&&!['hard_to_set_up','discontinued'].includes(miss.get(e)[0][0])).slice(0,4);
  $('near').textContent=near.length?'Close: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
- let h='<thead><tr><th scope="col">Feature<button type="button" class="i pop" data-info="symbols" aria-label="Meaning of the symbols">i</button></th>'+fit.map(e=>`<th scope="col">${head(e)}${e.note?`<button type="button" class="i pop" data-note="${esc(e.name)}" aria-label="Note on ${esc(e.name)}">i</button>`:''}</th>`).join('')+'</tr></thead><tbody>';
+ let h='<thead><tr><th scope="col">Feature<button type="button" class="i pop" data-info="symbols" aria-label="Meaning of the symbols">i</button></th>'+fit.map(e=>`<th scope="col">${head(e)}</th>`).join('')+'</tr></thead><tbody>';
  if(fit.length)for(const[g,rs]of rowsFor()){
   let part='';
   for(const[c,l]of rs){
@@ -209,12 +211,12 @@ let opener=null;
 const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
 document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)return;const again=b===opener;closePop();if(again)return;
  const p=$('pop'),r=b.getBoundingClientRect(),low=r.top>innerHeight/2;
- p.innerHTML=md(b.dataset.info?INFO[b.dataset.info]:E.find(x=>x.name===b.dataset.note).note);
+ p.innerHTML=b.dataset.info?md(INFO[b.dataset.info]):about(E.find(x=>x.name===b.dataset.name));
  p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
  p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
- p.showPopover();opener=b});
+ p.showPopover();opener=b;p.scrollTop=0;if(b.dataset.name)p.querySelector('a').focus({preventScroll:true})});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.pop'))closePop()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opener){const b=opener;closePop();b.focus({preventScroll:true})}});
 for(const x of[window,$('f'),document.querySelector('.scroll')])x.addEventListener('scroll',closePop,{passive:true});
 // The address holds the system and the step, so that Back, reload and links work
 const main=document.querySelector('main');
