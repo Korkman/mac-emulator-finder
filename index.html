@@ -54,7 +54,7 @@ header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(m
   <div id="archs"><label class="lab" for="arch">Host CPU</label><select id="arch" name="arch"></select></div>
   <fieldset><legend>Mac to emulate</legend><div class="seg" id="mac"></div></fieldset>
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
-  <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i pop" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="hardware">Hardware level</option><option value="virtualized">Virtualized</option></select></div>
+  <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i pop" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="hardware">Hardware-level</option><option value="os">OS-level</option></select></div>
  </div>
  <details id="must" open><summary>Features<span id="picked"></span></summary><p class="hint">Click once for "must have", twice for "must not have".</p><div class="chips" id="needs" role="group" aria-label="Features"></div></details>
  <div class="opt">
@@ -88,7 +88,7 @@ OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
 const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false,hidden:[]};
 const INFO={about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv) are welcome as an [issue](https://github.com/Korkman/macemu-appimage-builder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
-kind:'**Hardware level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**Virtualized** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
+kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
 hard_to_set_up:'**Hard to set up** means that you have to write a text file or a command line, because there is no settings window or similar. Building from source comes on top of that and has a filter of its own.',
@@ -164,7 +164,7 @@ function tidy(){ // keeps the choices valid for each other
  if(S.host!=='any'&&!HOSTS[S.host])S.host='any';
  if(!cpus()[S.arch]||Object.keys(cpus()).length<2)S.arch='any';
  if(!OS[S.mac])S.mac='any';
- if(!['hardware','virtualized'].includes(S.kind))S.kind='';
+ if(!['hardware','os'].includes(S.kind))S.kind='';
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
  const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n));S.nots=S.nots.filter(n=>ok.includes(n))}
 function controls(){tidy();

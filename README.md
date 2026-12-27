@@ -8,7 +8,7 @@ To try it locally, run `python3 -m http.server` in this directory and open <http
 One line per emulator, in the order of the columns on the page.
 
 - `mac`: `68k`, `ppc` or both, separated by a space.
-- `kind`: `hardware` (recreates real models) or `virtualized` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver).
+- `kind`: `hardware` (recreates real models) or `os` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver).
 - `hard_to_set_up`: `yes` if you have to write a text file or a command line, because there is no settings window or similar. Building from source does not count, it is marked at the processor.
 - `discontinued`: `yes` if the author has ended or archived the project, or if nothing has changed for more than five years. The page leaves these out at first.
 - `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` ("Baremetal") means that it starts without a host system. Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
