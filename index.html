@@ -26,13 +26,14 @@ input:focus-visible+span,button:focus-visible,select:focus-visible,a:focus-visib
 summary{min-height:32px;cursor:pointer;font-size:14px;color:var(--soft)}
 .opt{display:flex;flex-wrap:wrap;gap:0 22px}.opt label{display:flex;align-items:center;gap:8px;min-height:44px}.opt input{flex:none;width:20px;height:20px;accent-color:var(--pick)}
 .res{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px}.res p{margin:0}#count{font-weight:700;font-size:19px}#near{color:var(--soft);flex:1 1 300px}
-.scroll{overflow:auto;max-height:85vh;border-block:1px solid var(--ink)}
+.scroll{overflow-x:auto;overflow-y:hidden;border-block:1px solid var(--ink)}
 table{border-collapse:separate;border-spacing:0;font-size:15px;min-width:100%}
 th,td{padding:7px 10px;border-bottom:1px solid light-dark(#d5d5d5,#33333f);text-align:center;background:var(--win)}
 td{min-width:118px;max-width:190px}
-thead th{position:sticky;top:0;z-index:2;background:var(--bar);border-bottom:1px solid var(--ink);vertical-align:top}
+thead{position:relative;z-index:3}thead th{background:var(--bar);border-bottom:1px solid var(--ink);vertical-align:top}
 tbody th,thead th:first-child{position:sticky;left:0;z-index:1;text-align:left;font-weight:400;min-width:190px;border-right:1px solid var(--line)}
-thead th:first-child{z-index:3}
+thead th:first-child{z-index:2}
+.var{margin:0;padding:0;list-style:none;font-size:13px;line-height:1.35;text-align:left}.var li{margin:0 0 3px;padding-left:20px;text-indent:-20px}.var b{display:inline-block;width:20px;text-indent:0;font-size:15px}.var i{color:var(--soft);font-style:normal}
 tr.g th{position:sticky;font-weight:700;background:var(--bar)}tr.g td{background:var(--bar)}
 tr.need th,tr.need td{background:var(--hit)}
 .no{color:var(--soft)}td b{font-size:17px}td small{display:block;font-size:13px;line-height:1.3}
@@ -43,9 +44,9 @@ section{padding:18px 16px}section+section{border-top:1px solid var(--line)}ul{ma
 </style></head><body>
 <main><header><h1>Find a classic Mac emulator</h1></header>
 <form id="f">
- <fieldset><legend>Your system</legend><div class="seg" id="host"></div></fieldset>
+ <fieldset><legend>Host OS</legend><div class="seg" id="host"></div></fieldset>
  <div class="top">
-  <fieldset id="archs"><legend>Processor</legend><div class="seg" id="arch"></div></fieldset>
+  <fieldset id="archs"><legend>Host CPU</legend><div class="seg" id="arch"></div></fieldset>
   <fieldset><legend>Mac to emulate</legend><div class="seg" id="mac"></div></fieldset>
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
   <div><label class="lab" for="kind">Kind of emulator</label><select id="kind"><option value="">All kinds</option><option value="replacement">BasiliskII, SheepShaver and similar</option><option value="hardware">Emulators of the hardware</option></select></div>
@@ -60,7 +61,7 @@ section{padding:18px 16px}section+section{border-top:1px solid var(--line)}ul{ma
 </form>
 <div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" id="unhide" style="display:none">Show hidden</button><button type="button" id="reset">Reset</button></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table id="t"></table></div>
-<section><p style="margin:0">✓ yes &nbsp; ◐ partly &nbsp; – no or not documented &nbsp; ? not checked yet</p></section>
+<section><p style="margin:0">✓ yes &nbsp; ◐ partly &nbsp; – no or not documented &nbsp; ? not checked yet &nbsp; empty: does not apply</p></section>
 <section><h2>Notes</h2><ul id="notes"></ul><ul>
  <li><b>Kinds of emulators:</b> BasiliskII, SheepShaver and similar emulators replace parts of the Mac with their own code, which makes them fast and easy to use. Emulators of the hardware recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.</li>
  <li><b>JIT</b> translates the Mac's program code for your processor, which is much faster than interpreting it.</li>
@@ -76,8 +77,10 @@ section{padding:18px 16px}section+section{border-top:1px solid var(--line)}ul{ma
 const $=i=>document.getElementById(i),KEY='mac-emulator-finder-2';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
-const HOSTS={windows:['Windows',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['None, starts by itself',{x86_64:'Intel or AMD, 64-bit',aarch64:'Raspberry Pi'}]};
-const FACTS=[['available_as','Available as'],['also','Also for'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models']];
+const HOSTS={windows:['Windows',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'Intel or AMD, 64-bit',aarch64:'Raspberry Pi'}]};
+const CPU={x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'};
+const SHORT={x86_64:'x86-64',i386:'x86 32-bit',aarch64:'ARM64',arm32:'ARM 32-bit',any:'any CPU','68k':'68k',ppc:'PowerPC'};
+const FACTS=[['available_as','Available as'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models']];
 // column, label, and the kind of Mac if the row makes sense for only one
 const GROUPS=[['',FACTS],
 ['Speed',[['jit','JIT'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc'],['3d','3D','ppc']]],
@@ -85,6 +88,7 @@ const GROUPS=[['',FACTS],
 ['Devices',[['printer','Built-in printer'],['sound_input','Sound input'],['several_monitors','Several monitors','68k'],['gamepad','Gamepad'],['scanner','Scanner','68k'],['usb','USB pass-through']]],
 ['Handling',[['settings_window','Settings window'],['settings_while_running','Settings while running'],['several_macs','Manages several Macs'],['save_states','Save states'],['sandbox','Sandbox'],['freeze_help','Helps when Mac OS freezes'],['remote_control','Remote control'],['debugger','Debugger']]]];
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
+OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
 const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],part:true,source:true,expert:false,diff:false,hidden:[]};
 let E=[],S={...START};
@@ -97,39 +101,69 @@ function csv(t){const out=[];let row=[''],q=false;
  const h=out.shift();return out.filter(r=>r.length===h.length).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])))}
 
 // A cell holds "value; qualifier: value; ...". The value with the most fitting qualifiers counts.
+// A place is one combination of host OS, host CPU and Mac: [host, arch, mac].
 const TAGS=new Set([...Object.keys(HOSTS),...Object.keys(ID),'68k','ppc']);
-function get(e,col,host=S.host,arch=S.arch){let best=-1,v='';
+function get(e,col,at){let best=-1,v='';
  for(const p of (e[col]||'').split(/;\s*/)){
   const m=p.match(/^([\w+]+):(?:\s+|$)(.*)$/),q=m&&m[1].split('+').every(x=>TAGS.has(x))?m[1].split('+'):[];
-  if(q.every(x=>x===host||x===arch||x===S.mac)&&q.length>best){best=q.length;v=q.length?m[2]:p}}
+  if(q.every(x=>at.includes(x))&&q.length>best){best=q.length;v=q.length?m[2]:p}}
  return v.trim()}
-const build=(e,host=S.host,arch=S.arch)=>get(e,host,host,arch).split(/,\s*/).find(x=>x.split(' ')[0]===arch);
-const level=(e,c)=>{const v=get(e,c);return /^yes\b/.test(v)?'yes':/^partly\b/.test(v)?'part':/^no\b/.test(v)?'no':'unknown'};
-const runs=(e,v)=>{if(v==='x')return level(e,'mac_os_x')==='yes';
- const s=get(e,'mac_os'),n=(s.match(/\d+(?:\.[\dx]+)*/g)||[]).map(a=>parseInt(a));
+const build=(e,at)=>get(e,at[0],at).split(/,\s*/).find(x=>x.split(' ')[0]===at[1]);
+function places(e,host=S.host,arch=S.arch,source=S.source){const out=[];
+ for(const h of host==='any'?Object.keys(HOSTS):[host])for(const a of Object.keys(HOSTS[h][1]))for(const m of e.mac.split(' ')){
+  if(arch!=='any'&&a!==arch&&a!=='any'||S.mac!=='any'&&m!==S.mac)continue;
+  const b=build(e,[h,a,m]);if(b&&(source||!/source/.test(b)))out.push([h,a,m])}
+ return out}
+const fits=(c,at)=>{const r=ROWS[c];return!r||!r[2]||r[2]===at[2]};
+const level=(e,c,at)=>{const v=get(e,c,at);return!fits(c,at)?'no':/^yes\b/.test(v)?'yes':/^partly\b/.test(v)?'part':/^no\b/.test(v)?'no':'unknown'};
+const runs=(e,v,at)=>{if(v==='x')return at[2]==='ppc'&&level(e,'mac_os_x',at)==='yes';
+ const s=get(e,'mac_os',at),n=(s.match(/\d+(?:\.[\dx]+)*/g)||[]).map(a=>parseInt(a));
  if(!n.length)return s.startsWith('differs');
- const hi=n[n.length-1],lo=s.startsWith('up to')?0:n[0];return v==='6'?lo<=6:lo<=+v&&+v<=hi};
-const here=e=>e.mac.split(' ').includes(S.mac)&&build(e);
-const base=e=>here(e)&&(S.expert||e.stage==='current')&&(!S.kind||e.kind===S.kind)&&(!S.os||runs(e,S.os))&&(S.source||!/source/.test(build(e)));
-const lacks=e=>S.needs.filter(n=>{const l=level(e,n);return!(l==='yes'||l==='part'&&S.part)});
-const rowsFor=()=>GROUPS.map(([g,r])=>[g,r.filter(x=>!x[2]||x[2]===S.mac)]);
-const label=c=>GROUPS.flatMap(g=>g[1]).find(r=>r[0]===c)[1];
-function text(e,c){
- if(c==='also')return Object.keys(HOSTS).filter(h=>h!==S.host&&Object.keys(HOSTS[h][1]).some(a=>build(e,h,a))).map(h=>h==='bare'?'computers without a system':HOSTS[h][0]).join(', ')||'–';
- if(c==='available_as'){const b=build(e),x=(b.match(/\((.*)\)/)||[])[1];return x==='source'?'source':get(e,c)+(x?` (${x})`:'')}
- return get(e,c)}
-const cell=v=>{if(!v)return'<span class="no">?</span>';if(v==='no'||v==='–')return'<span class="no">–</span>';
- const m=v.match(/^(yes|partly)\b\s*(?:\((.*)\))?$/);return m?`<b>${m[1]==='yes'?'✓':'◐'}</b>${m[2]?`<small>${esc(m[2])}</small>`:''}`:esc(v)};
-const radios=(n,o)=>o.map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
+ const hi=n[n.length-1],lo=s.startsWith('up to')?0:n[0];return v==='6'?at[2]==='68k'&&lo<=6:lo<=+v&&+v<=hi};
+// What is missing in the best place, or null if there is no place for it at all
+function lacks(e){if(S.kind&&e.kind!==S.kind)return null;let best=null;
+ for(const at of places(e)){if(S.os&&!runs(e,S.os,at))continue;
+  const l=S.needs.filter(n=>{const x=level(e,n,at);return!(x==='yes'||x==='part'&&S.part)}).map(n=>[n,level(e,n,at)]);
+  if(!best||l.length<best.length)best=l}
+ return best}
+const ROWS={};for(const g of GROUPS)for(const r of g[1])ROWS[r[0]]=r;
+const rowsFor=()=>GROUPS.map(([g,r])=>[g,r.filter(x=>!x[2]||S.mac==='any'||x[2]===S.mac)]);
+const label=c=>ROWS[c][1];
+const uniq=a=>[...new Set(a)];
+const name=(x,i)=>i?SHORT[x]:HOSTS[x][0];
+function one(e,c,at){
+ if(c==='available_as'){const x=(build(e,at).match(/\((.*)\)/)||[])[1];return x==='source'?'source':get(e,c,at)+(x&&!(x==='32-bit'&&S.arch==='any')?` (${x})`:'')}
+ return get(e,c,at)}
+// Returns [[value, where], ...], with as little detail about where as the values need
+function values(e,c){
+ const ps=places(e).filter(at=>fits(c,at)),by=new Map(ps.map(at=>[at,one(e,c,at)]));
+ if(uniq(by.values()).length<2)return ps.length?[[by.get(ps[0]),'']]:[];
+ for(const d of[[2],[0],[1],[0,2],[1,2],[0,1],[0,1,2]]){
+  const m=new Map();let ok=true;
+  for(const[at,v]of by){const k=d.map(i=>name(at[i],i)).join(' ');if(m.has(k)&&m.get(k)!==v)ok=false;m.set(k,v)}
+  if(ok)return uniq(m.values()).map(v=>[v,[...m].filter(x=>x[1]===v).map(x=>x[0]).join(', ')])}}
+function fact(e,c){const i={hosts:0,cpus:1,macs:2}[c];
+ if(c==='hosts'&&S.host!=='any')return uniq(places(e,'any','any').map(p=>p[0])).filter(h=>h!==S.host).map(h=>HOSTS[h][0]).join(', ')||'–';
+ return uniq(places(e).map(p=>p[i])).map(x=>name(x,i)).join(', ')}
+const sign=v=>{const m=v.match(/^(yes|partly|no)\b\s*(?:\((.*)\))?$/);return m?[{yes:'✓',partly:'◐',no:'–'}[m[1]],m[2]||'']:v===''?['?','']:v==='–'?['–','']:['',v]};
+const draw1=v=>{const[s,t]=sign(v);return s?(s==='?'||s==='–'?`<span class="no">${s}</span>`:`<b>${s}</b>`)+(t?`<small>${esc(t)}</small>`:''):esc(t)};
+function cell(e,c){
+ if(['hosts','cpus','macs'].includes(c))return draw1(fact(e,c));
+ const vs=values(e,c);if(!vs.length)return'';if(vs.length===1)return draw1(vs[0][0]);
+ return'<ul class="var">'+vs.map(([v,w])=>{const[s,t]=sign(v);return`<li${s?'':' style="padding:0;text-indent:0"'}>${s?`<b>${s}</b>`:''}${t?esc(t)+' ':''}<i>${s&&!t?'':'– '}${esc(w)}</i></li>`}).join('')+'</ul>'}
+function head(e){const u=values(e,'url');
+ return u.length<2?`<a href="${esc(u[0][0])}">${esc(e.name)}</a>`:esc(e.name)+'<small>'+u.map(([v,w])=>`<a href="${esc(v)}">${esc(w)}</a>`).join('<br>')+'</small>'}
+const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
+const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
 
 function tidy(){ // keeps the choices valid for each other
- if(!HOSTS[S.host])S.host=START.host;
- if(!HOSTS[S.host][1][S.arch])S.arch=Object.keys(HOSTS[S.host][1])[0];
- if(!OS[S.mac])S.mac=START.mac;
+ if(S.host!=='any'&&!HOSTS[S.host])S.host='any';
+ if(!cpus()[S.arch]||Object.keys(cpus()).length<2)S.arch='any';
+ if(!OS[S.mac])S.mac='any';
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
  const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n))}
 function controls(){tidy();
- const a=Object.entries(HOSTS[S.host][1]);
+ const a=Object.entries(cpus());
  $('host').innerHTML=radios('host',Object.entries(HOSTS).map(([k,v])=>[k,v[0]]));
  $('archs').style.display=a.length>1?'':'none';$('arch').innerHTML=radios('arch',a);
  $('mac').innerHTML=radios('mac',[['68k','68k'],['ppc','PowerPC']]);
@@ -138,29 +172,35 @@ function controls(){tidy();
  for(const c of['part','source','expert','diff'])$(c).checked=S[c];
  $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<label><input type="checkbox" name="need" id="need-${c}" value="${c}" ${S.needs.includes(c)?'checked':''}><span>${l}</span></label>`).join('')}
 function draw(){
- const all=E.filter(e=>here(e)&&(S.expert||e.stage==='current')),fit=all.filter(e=>base(e)&&!lacks(e).length),show=fit.filter(e=>!S.hidden.includes(e.name)),gone=fit.length-show.length;
+ const all=E.filter(e=>(S.expert||e.stage==='current')&&places(e,S.host,S.arch,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0),show=fit.filter(e=>!S.hidden.includes(e.name)),gone=fit.length-show.length;
  $('count').textContent=`${fit.length} of ${all.length} emulators match`+(gone?`, ${gone} hidden`:'');
- const near=S.needs.length?all.filter(e=>base(e)&&lacks(e).length===1).slice(0,4):[];
- $('near').textContent=near.length?'Close: '+near.map(e=>`${e.name} (${level(e,lacks(e)[0])==='unknown'?'not checked':'lacks'}: ${label(lacks(e)[0])})`).join(', '):'';
+ const near=all.filter(e=>miss.get(e)?.length===1).slice(0,4);
+ $('near').textContent=near.length?'Close: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
  $('unhide').style.display=gone?'':'none';
  $('picked').textContent=S.needs.length?': '+S.needs.map(label).join(', '):'';
- let h='<thead><tr><th scope="col">Feature</th>'+show.map(e=>`<th scope="col"><a href="${esc(get(e,'url'))}">${esc(e.name)}</a><button type="button" class="x" data-hide="${esc(e.name)}" aria-label="Hide ${esc(e.name)}">Hide</button></th>`).join('')+'</tr></thead><tbody>';
+ let h='<thead><tr><th scope="col">Feature</th>'+show.map(e=>`<th scope="col">${head(e)}<button type="button" class="x" data-hide="${esc(e.name)}" aria-label="Hide ${esc(e.name)}">Hide</button></th>`).join('')+'</tr></thead><tbody>';
  if(show.length)for(const[g,rs]of rowsFor()){
   let part='';
-  for(const[c,l]of rs){const vs=show.map(e=>text(e,c));
-   if(vs.every(v=>!v)||S.diff&&show.length>1&&vs.every(v=>v===vs[0]))continue;
-   part+=`<tr class="${S.needs.includes(c)?'need':''}"><th scope="row">${l}</th>${vs.map(v=>`<td>${cell(v)}</td>`).join('')}</tr>`}
+  for(let[c,l]of rs){
+   if(c==='hosts'&&S.host!=='any')l='Also for';
+   if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
+   const vs=show.map(e=>cell(e,c));
+   if(vs.every(v=>!v||v===draw1(''))||S.diff&&show.length>1&&vs.every(v=>v===vs[0]))continue;
+   part+=`<tr class="${S.needs.includes(c)?'need':''}"><th scope="row">${l}</th>${vs.map(v=>`<td>${v}</td>`).join('')}</tr>`}
   if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${show.length}"></td></tr>`:'')+part}
- else h+='<tr><td style="max-width:none;text-align:left">'+(fit.length?'All matching emulators are hidden.':all.length?'No emulator has all of this. Remove one of the requirements.':`We know of no such emulator for this system. The web browser has emulators for ${S.mac==='68k'?'68k':'PowerPC'} Macs, too.`)+'</td></tr>';
- $('t').innerHTML=h+'</tbody>';
+ else h+='<tr><td style="max-width:none;text-align:left">'+(fit.length?'All matching emulators are hidden.':all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host. Try the web browser as the host OS.')+'</td></tr>';
+ $('t').innerHTML=h+'</tbody>';stick();
  $('notes').innerHTML=show.filter(e=>e.note).map(e=>`<li>${md(e.note)}</li>`).join('');
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+// Keeps the names in sight while the page scrolls. CSS cannot do that in an area which scrolls sideways.
+function stick(){const t=$('t'),h=t.tHead;if(!h)return;const b=t.getBoundingClientRect(),y=Math.min(Math.max(0,-b.top),b.height-h.offsetHeight-80);h.style.transform=y>0?`translateY(${y}px)`:''}
+addEventListener('scroll',stick,{passive:true});addEventListener('resize',stick);
 const link=()=>{try{history.replaceState(null,'',`#${S.host}-${ID[S.arch]}-${S.mac}`)}catch{}};
 function fromHash(){const[h,a,m]=location.hash.slice(1).split('-'),arch=Object.keys(ID).find(k=>ID[k]===a);
- if(!HOSTS[h]||!HOSTS[h][1][arch])return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
+ if(h!=='any'&&!HOSTS[h]||!arch)return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
 async function detect(){const u=navigator.userAgent,d=navigator.userAgentData;
  S.host=/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android|CrOS/.test(u)?'web':/Windows/.test(u)?'windows':/Mac OS X/.test(u)?'macos':/Haiku/.test(u)?'haiku':'linux';
- S.arch=S.host==='macos'?'aarch64':/aarch64|arm64/i.test(u)?'aarch64':/armv/.test(u)?'arm32':/i[3-6]86(?! on x86_64)/.test(u)?'i386':'x86_64';
+ S.arch=S.host==='macos'?'any':/aarch64|arm64/i.test(u)?'aarch64':/armv/.test(u)?'arm32':/i[3-6]86(?! on x86_64)/.test(u)?'i386':'x86_64';
  try{const a=await d.getHighEntropyValues(['architecture','bitness']);
   if(a.architecture==='arm')S.arch=a.bitness==='32'?'arm32':'aarch64';else if(a.architecture==='x86')S.arch=a.bitness==='32'?'i386':'x86_64'}catch{}}
 

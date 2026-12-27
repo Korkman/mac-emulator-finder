@@ -10,7 +10,7 @@ One line per emulator, in the order of the columns on the page.
 - `mac`: `68k`, `ppc` or both, separated by a space.
 - `kind`: `replacement` (like BasiliskII and SheepShaver) or `hardware`.
 - `stage`: `current`, or `expert` and `discontinued`, which are hidden at first.
-- `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` means that it starts without a system. Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
+- `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` ("Baremetal") means that it starts without a host system. Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
 - Features: `yes`, `no`, `partly`, with an optional short remark: `partly (PDF)`. An empty field means that nobody has checked yet and shows as "?".
 - `note`: shown below the table. `**bold**` and `[links](https://...)` work.
 
