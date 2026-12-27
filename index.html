@@ -78,7 +78,7 @@ header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(m
 </main>
 <div id="pop" popover="manual"></div>
 <script>{
-const $=i=>document.getElementById(i),KEY='mac-emulator-finder-4';
+const $=i=>document.getElementById(i),KEY='mac-emulator-finder-5';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}],android:['Android, ChromeOS',{}]};
@@ -96,7 +96,7 @@ const GROUPS=[['',FACTS],
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
-const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',ease:'',needs:[],nots:['discontinued'],part:true,extra:true,source:true,diff:false};
+const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',ease:'',needs:[],nots:['discontinued'],part:true,extra:true,source:null,diff:false};
 const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv) are welcome as an [issue](https://github.com/Korkman/macemu-appimage-builder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
@@ -105,6 +105,8 @@ printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or open
 ease_of_use:'**Ease of use**\n**GUI:** you choose disks and settings in a window, a menu or a web page. Usually there is a config file as well.\n**Configfile:** you have to write a text file. Some of these can also be set up on the command line.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
 discontinued:'**Discontinued** means that the author has ended or archived the project, or that nothing has changed for more than five years.'};
 let E=[],S={...START},found={}; // found: the detected host and arch
+// Few people build programs on Windows and iOS, so it is off there unless chosen (null: not chosen)
+const source=()=>S.source??!['windows','ios'].includes(S.host);
 
 function csv(t){const out=[];let row=[''],q=false;
  for(let i=0;i<t.length;i++){const c=t[i];
@@ -122,10 +124,10 @@ function get(e,col,at){let best=-1,v='';
   if(q.every(x=>at.includes(x))&&q.length>best){best=q.length;v=q.length?m[2]:p}}
  return v.trim()}
 const build=(e,at)=>get(e,at[0],at).split(/,\s*/).find(x=>x.split(' ')[0]===at[1]);
-function places(e,host=S.host,arch=S.arch,source=S.source,extra=S.extra){const out=[];
+function places(e,host=S.host,arch=S.arch,src=source(),extra=S.extra){const out=[];
  for(const h of[...host==='any'?Object.keys(HOSTS).filter(h=>!EXTRA.includes(h)):[host],...extra?EXTRA:[]])for(const a of Object.keys(HOSTS[h][1]))for(const m of e.mac.split(' ')){
   if(arch!=='any'&&a!==arch&&a!=='any'||S.mac!=='any'&&m!==S.mac)continue;
-  const b=build(e,[h,a,m]);if(b&&(source||!/source/.test(b)))out.push([h,a,m])}
+  const b=build(e,[h,a,m]);if(b&&(src||!/source/.test(b)))out.push([h,a,m])}
  return out}
 const fits=(c,at)=>{const r=ROWS[c];return!r||!r[2]||r[2]===at[2]};
 const level=(e,c,at)=>{const v=get(e,c,at);return!fits(c,at)?'no':/^yes\b/.test(v)?'yes':/^partly\b/.test(v)?'part':/^no\b/.test(v)?'no':'unknown'};
@@ -157,7 +159,7 @@ function values(e,c){
   for(const[at,v]of by){const k=d.map(i=>name(at[i],i)).join(' ');if(m.has(k)&&m.get(k)!==v)ok=false;m.set(k,v)}
   if(ok)return Object.assign(uniq(m.values()).map(v=>[v,[...m].filter(x=>x[1]===v).map(x=>x[0]).join(', ')]),{by:d.length>1?'varies':['by host OS','by host CPU','by Mac'][d[0]]})}}
 function fact(e,c){const i={hosts:0,cpus:1,macs:2}[c];
- if(c==='hosts'&&S.host!=='any')return uniq(places(e,'any','any',S.source,true).map(p=>p[0])).map(h=>HOSTS[h][0]).join(', ');
+ if(c==='hosts'&&S.host!=='any')return uniq(places(e,'any','any',source(),true).map(p=>p[0])).map(h=>HOSTS[h][0]).join(', ');
  return uniq(places(e).map(p=>p[i])).map(x=>name(x,i)).join(', ')}
 const sign=v=>{const m=v.match(/^(yes|partly|no)\b\s*(?:\((.*)\))?$/);return m?[{yes:'✓',partly:'◐',no:'–'}[m[1]],m[2]||'']:v===''?['?','']:v==='–'?['–','']:['',v]};
 const draw1=v=>{const[s,t]=sign(v);return s?(s==='?'||s==='–'?`<span class="no">${s}</span>`:`<b>${s}</b>`)+(t?`<small>${esc(t)}</small>`:''):esc(t)};
@@ -195,7 +197,7 @@ function controls(){tidy();
  $('mac').innerHTML=radios('mac',[['68k','68k'],['ppc','PowerPC']]);
  $('os').innerHTML='<option value="">Any version</option>'+OS[S.mac].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  $('os').value=S.os;$('kind').value=S.kind;$('ease').value=S.ease;
- for(const c of['part','extra','source','diff'])$(c).checked=S[c];
+ for(const c of['part','extra','source','diff'])$(c).checked=c==='source'?source():S[c];
  $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<button type="button" id="need-${c}" data-need="${c}">${l}</button>`).join('');marks()}
 function marks(){for(const b of $('needs').children){const c=b.dataset.need,s=S.needs.includes(c)?'need':S.nots.includes(c)?'not':'';
  b.className=s;b.textContent={need:'✓ ',not:'✕ ','':''}[s]+label(c);b.setAttribute('aria-label',label(c)+{need:': must have',not:': must not have','':''}[s])}
@@ -203,7 +205,7 @@ function marks(){for(const b of $('needs').children){const c=b.dataset.need,s=S.
 function draw(){closePop();
  const all=E.filter(e=>places(e,S.host,S.arch,true,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
  $('count').textContent=`${fit.length} of ${all.length} emulators match`;$('show').disabled=!fit.length;
- const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,!S.extra,!S.source].filter(Boolean).length+S.needs.length+S.nots.length;
+ const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,!S.extra,!source()].filter(Boolean).length+S.needs.length+S.nots.length;
  $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
  const near=all.filter(e=>miss.get(e)?.length===1&&miss.get(e)[0][1]!=='has').slice(0,4);
  $('near').textContent=near.length?'Close: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
