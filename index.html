@@ -144,6 +144,7 @@ bare:'**Baremetal** emulators start a computer directly into the Mac, without Wi
 '3d':'**3D support** means that games and other programs in Mac OS can use a 3D graphics card. Where it says "no GPU", the processor of your computer does the work of its graphics card, which is slower.',
 original_speed:'**Original CPU speed** means that the emulator can run as slowly as the original Mac. Some old games are too fast otherwise.',
 altivec:'**AltiVec** is the part of the G4 and G5 processors which speeds up graphics, sound and video. Apple called it "Velocity Engine". Some later programs need it.',
+save_states:'**Save states** mean that you can save the running Mac and later continue exactly where you were. Copies of the disk alone do not count.',
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
 ease_of_use:'**GUI:** you choose disks and settings in a window, a menu or a web page. Usually there is a config file as well.\n**Configfile:** you have to write a text file. Some of these can also be set up on the command line.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
 insert_disks:'**Insert disks while running** means that you can insert images of floppy disks or CDs while Mac OS is running, for example from a menu or by dropping them on the window.',
@@ -222,10 +223,11 @@ function cell(e,c){
  const fixed=['hosts','cpus','macs'].includes(c),vs=fixed?[[fact(e,c),'']]:values(e,c),signs=vs.map(v=>sign(v[0])[0]);
  if(vs.length>1&&signs.every(Boolean))return more(c,`<b>${['✓','◐','–','?'].filter(s=>signs.includes(s)).join(' / ')}</b><small>${vs.by}</small>`);
  const t=uniq(vs.flatMap(v=>(['available_as','ease_of_use'].includes(c)&&vs.length>1?v[0].replace(/ \([^)]*\)/g,''):v[0]).split(', '))).join(', ');
+ if(c==='available_as'&&t)return`<button type="button" class="more pop" data-name="${esc(e.name)}" aria-haspopup="dialog"><span class="clip">${esc(t)}</span></button>`; // the links are more useful there
  return vs.length&&!signs[0]&&c!=='mac_os'&&(vs.length>1||t.length>30)?more(c,`<span class="clip">${esc(t)}</span>`):full(e,c)}
 const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}" aria-haspopup="dialog">${esc(e.name)}</button>`;
-// The popup of an emulator: "label URL; label URL" as a list, then the note
-const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
+// The popup of an emulator: "label URL; label URL" as a list, what it is available as if that differs, then the note
+const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(values(e,'available_as').length>1?`<p><b>Available as:</b></p>${full(e,'available_as')}`:'')+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
 const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}${v===found[n]&&v!=='any'&&(n==='host'||S.host===found.host)?' (detected)':''}</option>`).join('');$(n).value=S[n]};
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
