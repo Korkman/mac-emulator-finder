@@ -8,26 +8,29 @@
 :root{color-scheme:light dark;--desk:light-dark(#8f8fc4,#23233a);--win:light-dark(#fff,#17171f);--bar:light-dark(#dcdcdc,#2c2c38);--line:light-dark(#8a8a8a,#55556a);--ink:light-dark(#111,#eeeef4);--soft:light-dark(#555,#b0b0c0);--pick:light-dark(#33339c,#b9b9ff);--on:light-dark(#fff,#16162a);--hit:light-dark(#e9e9fa,#2a2a48)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;padding:clamp(12px,2.5vw,32px) max(12px,2vw) 10px;background:var(--desk);color:var(--ink);font:16px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;overflow-x:clip}
-main{max-width:1500px;margin:auto;background:var(--win);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006}
+html,body{height:100%}
+body{margin:0;padding:clamp(0px,1.2vw,16px);background:var(--desk);color:var(--ink);font:16px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+.work{flex:1;min-height:0;display:flex}.view{flex:1;display:flex;flex-direction:column}
+main{display:flex;flex-direction:column;height:100%;background:var(--win);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006}
 header{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:repeating-linear-gradient(var(--bar) 0 3px,var(--line) 3px 4px);border-bottom:1px solid var(--ink);text-align:center}
 h1{display:inline-block;margin:0;padding:0 16px;background:var(--bar);font-size:clamp(19px,3vw,28px);line-height:1.3}
 h2{font-size:19px;margin:0 0 8px}
-form{display:grid;gap:14px;padding:16px;background:var(--bar);border-bottom:1px solid var(--ink)}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
+form{flex:none;width:310px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;padding:14px 16px;background:var(--bar);border-right:1px solid var(--ink)}form select{width:100%}
+.top{display:grid;gap:12px}
 fieldset{border:0;margin:0;padding:0}legend,.lab{padding:0;font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
 .seg{display:flex;flex-wrap:wrap}.seg label{position:relative;margin-right:-1px}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span,button,select{display:flex;align-items:center;min-height:44px;padding:6px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);font:inherit}
 button,select{cursor:pointer;border-radius:6px}
-.hint{margin:0 0 6px;font-size:14px;color:var(--soft)}.chips button{border-radius:22px;font-size:15px}.chips .need{background:var(--pick);color:var(--on)}.chips .not{background:var(--ink);color:var(--win)}
+.hint{margin:0 0 6px;font-size:14px;color:var(--soft)}.chips button{border-radius:20px;font-size:14px;min-height:38px;padding:4px 12px;text-align:left}.chips .need{background:var(--pick);color:var(--on)}.chips .not{background:var(--ink);color:var(--win)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 input:checked+span{background:var(--pick);color:var(--on)}
 input:focus-visible+span,button:focus-visible,select:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
 summary{min-height:32px;cursor:pointer;font-size:14px;color:var(--soft)}
-.opt{display:flex;flex-wrap:wrap;gap:0 22px}.opt label{display:flex;align-items:center;gap:8px;min-height:44px}.opt input{flex:none;width:20px;height:20px;accent-color:var(--pick)}
-.res{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px}.res p{margin:0}#count{font-weight:700;font-size:19px}#near{color:var(--soft);flex:1 1 300px}
-.scroll{overflow:auto;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-top:1px solid var(--ink)}
+.opt{display:grid;font-size:15px;line-height:1.3}.opt label{display:flex;align-items:center;gap:8px;min-height:44px}.opt input{flex:none;width:20px;height:20px;accent-color:var(--pick)}
+.res{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--ink)}.res p{margin:0}.res button{min-height:38px}#count{font-weight:700;font-size:18px}#near{color:var(--soft);font-size:14px;line-height:1.35;flex:1 1 260px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#near:empty{display:none}#reset{margin-left:auto}#fold[aria-expanded=true]{background:var(--pick);color:var(--on)}
+.scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--ink)}
 table{border-collapse:separate;border-spacing:0;font-size:15px;min-width:100%}
 th,td{padding:7px 10px;border-bottom:1px solid light-dark(#d5d5d5,#33333f);text-align:center;background:var(--win)}
 td{min-width:118px;max-width:190px}
@@ -41,13 +44,16 @@ tr.need th,tr.need td{background:var(--hit)}
 a{color:var(--pick)}thead a{display:inline-block;padding:4px 0}thead small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .x{min-height:32px;padding:2px 10px;margin:4px auto 0;font-size:13px}
 header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(min-width:760px){header{position:relative}header button{position:absolute;right:16px}}
-.key{font-size:14px;color:var(--soft)}
+.key{margin:0;padding:6px 16px;font-size:14px;color:var(--soft)}
 .i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;margin-left:6px;border-radius:50%;font:italic 700 14px Georgia,serif;vertical-align:middle;position:relative}.i::after{content:"";position:absolute;inset:-9px}
 .act{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:4px}.act .x{margin:0}.act .i{margin:0}
 #pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;overflow:auto;padding:12px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006;font:15px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;text-align:left;white-space:pre-line}
+@media(max-width:800px){.res{gap:6px 10px;padding:8px 10px}#count{font-size:15px}.res button{padding:6px 10px}form{width:100%;border-right:0}.open .view{display:none}}
 @media(max-width:600px){table{font-size:14px}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}}
 </style></head><body>
 <main><header><h1>Find a classic Mac emulator</h1><button type="button" class="pop" data-info="about">About</button></header>
+<div class="res"><button type="button" id="fold" aria-controls="f">Filters</button><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" id="unhide" style="display:none">Show hidden</button><button type="button" id="reset">Reset</button></div>
+<div class="work">
 <form id="f">
  <div class="top">
   <div><label class="lab" for="host">Host OS</label><select id="host" name="host"></select></div>
@@ -63,9 +69,11 @@ header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(m
   <label><input type="checkbox" id="diff"> Show only rows that differ</label>
  </div>
 </form>
-<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" id="unhide" style="display:none">Show hidden</button><button type="button" id="reset">Reset</button></div>
-<p class="key" style="margin:0;padding:0 16px 10px">✓ yes &nbsp; ◐ partly &nbsp; – no or not documented &nbsp; ? not checked yet &nbsp; empty: does not apply</p>
+<div class="view">
+<p class="key">✓ yes &nbsp; ◐ partly &nbsp; – no or not documented &nbsp; ? not checked yet &nbsp; empty: does not apply</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Comparison table"><table id="t"></table></div>
+</div>
+</div>
 </main>
 <div id="pop" popover="manual"></div>
 <script>{
@@ -208,7 +216,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)ret
  p.showPopover();opener=b});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.pop'))closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
-for(const x of[window,document.querySelector('.scroll')])x.addEventListener('scroll',closePop,{passive:true});
+for(const x of[window,$('f'),document.querySelector('.scroll')])x.addEventListener('scroll',closePop,{passive:true});
 const link=()=>{try{history.replaceState(null,'',`#${S.host}-${ID[S.arch]}-${S.mac}`)}catch{}};
 function fromHash(){const[h,a,m]=location.hash.slice(1).split('-'),arch=Object.keys(ID).find(k=>ID[k]===a);
  if(h!=='any'&&!HOSTS[h]||!arch)return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
@@ -218,6 +226,12 @@ async function detect(){const u=navigator.userAgent,d=navigator.userAgentData;
  try{const a=await d.getHighEntropyValues(['architecture','bitness']);
   if(a.architecture==='arm')S.arch=a.bitness==='32'?'arm32':'aarch64';else if(a.architecture==='x86')S.arch=a.bitness==='32'?'i386':'x86_64'}catch{}}
 
+// The filters are beside the table, and in narrow windows in its place
+const narrow=matchMedia('(max-width:800px)');
+function fold(open){$('f').hidden=!open;document.querySelector('.work').classList.toggle('open',open);$('fold').setAttribute('aria-expanded',open);$('fold').textContent=open&&narrow.matches?'Table':'Filters';closePop()}
+$('fold').onclick=()=>fold($('f').hidden);
+narrow.addEventListener('change',()=>fold(!narrow.matches));
+fold(!narrow.matches);
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('change',e=>{const t=e.target;
  if(['host','arch','mac'].includes(t.name)){S[t.name]=t.value;controls();$(t.id).focus();link()}
@@ -236,6 +250,5 @@ addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}});
  let saved;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(saved)S={...S,...saved};else await detect();
  fromHash();
- if(innerWidth<600)$('must').open=false;
  controls();draw();document.body.dataset.ready=1})();
 }</script></body></html>
