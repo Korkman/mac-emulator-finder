@@ -1,0 +1,40 @@
+# Updates the dates of the last activity in emulators.csv once a month.
+name: Last activity
+
+on:
+  schedule:
+    - cron: "23 4 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: activity
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      # Fails if a project cannot be read, for example because it was deleted. The other dates are still saved.
+      - name: Update the dates
+        run: python3 update-activity.py
+      - name: Commit and publish
+        if: ${{ !cancelled() }}
+        run: |
+          if git diff --quiet -- emulators.csv; then
+            echo "Nothing has changed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the last activity" -- emulators.csv
+          git pull --rebase
+          git push
+          # GitHub does not publish the page by itself after a push from a workflow
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
