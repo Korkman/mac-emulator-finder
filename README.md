@@ -13,6 +13,6 @@ One line per emulator, in the order of the columns on the page.
 - `discontinued`: `yes` if the author has ended or archived the project, or if nothing has changed for more than five years. The page leaves these out at first.
 - `windows`, `macos`, `linux`, `haiku`, `ios`, `web`, `bare`: the processors it is available for on this system: `x86_64`, `i386`, `aarch64`, `arm32`, for `web` always `any`. `bare` ("Baremetal") means that it starts without a host system. Add `(source)` if it has to be built from source. Leave the field empty if it is not available.
 - Features: `yes`, `no`, `partly`, with an optional short remark: `partly (PDF)`. An empty field means that nobody has checked yet and shows as "?".
-- `note`: shown below the table. `**bold**` and `[links](https://...)` work.
+- `note`: shown in a popup at the name. `**bold**` and `[links](https://...)` work.
 
 If a value differs by system, processor or kind of Mac, add the exceptions after the general value: `yes; linux: no; macos+aarch64: partly`. The value with the most fitting conditions counts.
