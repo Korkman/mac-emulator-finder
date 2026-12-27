@@ -48,11 +48,11 @@ form{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;disp
 .top{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 18px}
 fieldset{border:0;margin:0;padding:0}legend,.lab{display:flex;align-items:center;min-height:24px;padding:0;font-family:var(--ui)}
 .seg{display:flex;flex-wrap:wrap;gap:0 16px;min-height:26px;align-items:center}label:has(input){display:flex;align-items:center;gap:7px;min-height:26px}
-.chips label{line-height:1.2}
+.chips div{display:flex;align-items:center}.chips label{line-height:1.2}.chips .i{flex:none}
 details{border:1px solid var(--lo);box-shadow:1px 1px #fff,inset 1px 1px #fff;padding:0 12px 10px}
 summary{display:flex;align-items:center;width:fit-content;max-width:100%;margin:-10px 0 0 -4px;padding:0 5px;background:var(--face);font-family:var(--ui);list-style:none;cursor:default}summary::-webkit-details-marker{display:none}
 summary::before{content:"";flex:none;width:12px;height:12px;margin-right:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M3.5 1.5v9l5-4.5z' fill='%2399f' stroke='%23000' shape-rendering='auto'/%3E%3C/svg%3E")}[open]>summary::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath d='M1.5 3.5h9l-4.5 5z' fill='%2399f' stroke='%23000' shape-rendering='auto'/%3E%3C/svg%3E")}
-.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:0 12px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:0 4px}
 .opt{display:grid;margin-top:-6px}
 .res{flex:none;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 10px 6px}.res p{margin:0}#count{font:700 14px var(--ui);flex:1 1 auto}#near{order:-1;flex:1 0 100%;color:#444;font-size:13px;line-height:1.35}#near:empty{display:none}
 /* Step 2: like a list in the Finder */
@@ -229,6 +229,7 @@ function tidy(){ // keeps the choices valid for each other
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
  const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n));
  if(!['','6','12','24','36','48','60'].includes(S.active))S.active='60'}
+const infoButton=(c,l)=>INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:'';
 function controls(){tidy();
  const a=Object.entries(cpus());
  options('host',Object.entries(HOSTS).filter(([k])=>!EXTRA.includes(k)&&(k!=='android'||[S.host,found.host].includes(k))).map(([k,v])=>[k,v[0]]));
@@ -237,7 +238,7 @@ function controls(){tidy();
  $('os').innerHTML='<option value="">Any version</option>'+OS[S.mac].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  $('os').value=S.os;$('kind').value=S.kind;$('ease').value=S.ease;$('active').value=S.active;
  for(const c of['part','extra','source','diff'])$(c).checked=c==='source'?source():S[c];
- $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<label><input type="checkbox" id="need-${c}" data-need="${c}" ${S.needs.includes(c)?'checked':''}>${l}</label>`).join('');marks()}
+ $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<div><label><input type="checkbox" id="need-${c}" data-need="${c}" ${S.needs.includes(c)?'checked':''}>${l}</label>${infoButton(c,l)}</div>`).join('');marks()}
 const marks=()=>{$('picked').textContent=S.needs.length?': '+S.needs.map(label).join(', '):''};
 function draw(){closePop();
  const all=E.filter(e=>places(e,S.host,S.arch,true,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
@@ -253,7 +254,7 @@ function draw(){closePop();
    if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
    const vs=fit.map(e=>full(e,c));
    if(vs.every(v=>!v||v===draw1(''))||S.diff&&fit.length>1&&vs.every(v=>v===vs[0]))continue;
-   part+=`<tr class="${S.needs.includes(c)?'need':''}"><th scope="row">${l}${INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:''}</th>${fit.map(e=>`<td>${cell(e,c)}</td>`).join('')}</tr>`}
+   part+=`<tr class="${S.needs.includes(c)?'need':''}"><th scope="row">${l}${infoButton(c,l)}</th>${fit.map(e=>`<td>${cell(e,c)}</td>`).join('')}</tr>`}
   if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${fit.length}"></td></tr>`:'')+part}
  else h+='<tr><td style="max-width:none;text-align:left">'+(all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';
