@@ -102,7 +102,7 @@ jit:"**JIT** translates the Mac's program code for your processor, which is much
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
 ease_of_use:'**Ease of use**\n**GUI:** you choose disks and settings in a window, a menu or a web page. Usually there is a config file as well.\n**Configfile:** you have to write a text file. Some of these can also be set up on the command line.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
 discontinued:'**Discontinued** means that the author has ended or archived the project, or that nothing has changed for more than five years.'};
-let E=[],S={...START};
+let E=[],S={...START},found={}; // found: the detected host and arch
 
 function csv(t){const out=[];let row=[''],q=false;
  for(let i=0;i<t.length;i++){const c=t[i];
@@ -175,7 +175,7 @@ const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}"
 // The popup of an emulator: "label URL; label URL" as a list, then the note
 const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
-const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$(n).value=S[n]};
+const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}${v===found[n]&&v!=='any'&&(n==='host'||S.host===found.host)?' (detected)':''}</option>`).join('');$(n).value=S[n]};
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
 
 function tidy(){ // keeps the choices valid for each other
@@ -216,7 +216,7 @@ function draw(){closePop();
   if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${fit.length}"></td></tr>`:'')+part}
  else h+='<tr><td style="max-width:none;text-align:left">'+(all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host. Try the web browser as the host OS.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';
- try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+ try{localStorage.setItem(KEY,JSON.stringify({...S,host:undefined,arch:undefined}))}catch{}}
 // The popup opens below or above its button, whichever side has more room.
 let opener=null;
 const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
@@ -237,11 +237,16 @@ function step(table){closePop();main.classList.toggle('table',table);(table?docu
 const inHash=()=>location.hash.endsWith('-table');
 function fromHash(){const[h,a,m]=location.hash.slice(1).split('-'),arch=Object.keys(ID).find(k=>ID[k]===a);
  if(h!=='any'&&!HOSTS[h]||!arch)return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
-async function detect(){const u=navigator.userAgent,d=navigator.userAgentData;
- S.host=/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&navigator.maxTouchPoints>1?'ios':/Android|CrOS/.test(u)?'web':/Windows/.test(u)?'windows':/Mac OS X/.test(u)?'macos':/Haiku/.test(u)?'haiku':'linux';
- S.arch=S.host==='macos'?'any':/aarch64|arm64/i.test(u)?'aarch64':/armv/.test(u)?'arm32':/i[3-6]86(?! on x86_64)/.test(u)?'i386':'x86_64';
- try{const a=await d.getHighEntropyValues(['architecture','bitness']);
-  if(a.architecture==='arm')S.arch=a.bitness==='32'?'arm32':'aarch64';else if(a.architecture==='x86')S.arch=a.bitness==='32'?'i386':'x86_64'}catch{}}
+// Browsers tell little about the CPU, and some of it is wrong, so the name of the graphics chip helps
+function gpu(){try{const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch{return''}}
+async function detect(){const n=navigator,u=n.userAgent+' '+n.platform;let arch;
+ const host=/iPhone|iPad|iPod/.test(u)||/Macintosh/.test(u)&&n.maxTouchPoints>1?'ios':/Android|CrOS/.test(u)?'web':/Windows/.test(u)?'windows':/Mac OS X/.test(u)?'macos':/Haiku/.test(u)?'haiku':'linux';
+ try{const a=await n.userAgentData.getHighEntropyValues(['architecture','bitness']);
+  arch={arm:a.bitness==='32'?'arm32':'aarch64',x86:a.bitness==='32'?'i386':'x86_64'}[a.architecture]}catch{}
+ if(!arch){const g=host==='macos'||host==='windows'?gpu():'';
+  arch=/Apple M\d|Adreno|Qualcomm/.test(g)?'aarch64':host==='macos'?/Intel|AMD|Radeon|NVIDIA/.test(g)?'x86_64':'any':
+   /aarch64|arm64/i.test(u)?'aarch64':/armv/.test(u)?'arm32':/i[3-6]86(?! on x86_64)/.test(u)||host==='windows'&&!/Win64|WOW64/.test(u)?'i386':'x86_64'}
+ return{host,arch}}
 
 $('f').addEventListener('submit',e=>{e.preventDefault();if($('show').disabled)return;step(true);link('pushState')});
 $('change').onclick=e=>{e.preventDefault();step(false);link('pushState')};
@@ -258,7 +263,7 @@ addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}step(inHash(
  try{const r=await fetch('emulators.csv');if(!r.ok)throw 0;E=csv(await r.text())}
  catch{$('count').textContent='The list could not be loaded. Please reload the page.';return}
  let saved;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
- if(saved)S={...S,...saved};else await detect();
+ found=await detect();S={...S,...saved,...found};
  fromHash();
  controls();draw();if(inHash())step(true);document.body.dataset.ready=1})();
 }</script></body></html>
