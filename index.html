@@ -104,7 +104,7 @@ tr.need th,tr.need td{background:#ccf}
   <div id="archs"><label class="lab" for="arch">Host CPU</label><select id="arch" name="arch"></select></div>
   <fieldset><legend>Mac to emulate</legend><div class="seg" id="mac"></div></fieldset>
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
-  <div><span class="lab"><label for="kind">Level</label><button type="button" class="i pop" data-info="kind" aria-label="About the levels">i</button></span><select id="kind"><option value="">Any level</option><option value="hardware">Hardware-level</option><option value="os">OS-level</option><option value="app">App-level</option></select></div>
+  <div><span class="lab"><label for="kind">Level</label><button type="button" class="i pop" data-info="kind" aria-label="About the levels">i</button></span><select id="kind"><option value="">Any level</option><option value="hardware">Hardware</option><option value="os">OS</option><option value="app">App</option></select></div>
   <div><span class="lab"><label for="ease">Ease of use</label><button type="button" class="i pop" data-info="ease_of_use" aria-label="About the ease of use">i</button></span><select id="ease"><option value="">Any</option><option>GUI</option><option>Configfile</option><option>CLI only</option></select></div>
   <div><span class="lab"><label for="active">Last activity</label><button type="button" class="i pop" data-info="last_activity" aria-label="About the last activity">i</button></span><select id="active"><option value="">Any time</option><option value="6">6 months</option><option value="12">1 year</option><option value="24">2 years</option><option value="36">3 years</option><option value="48">4 years</option><option value="60">5 years</option></select></div>
  </div>
@@ -143,7 +143,7 @@ const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
 const START={host:'linux',arch:'x86_64',mac:'any',os:'',kind:'',ease:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false,sort:'ticks',view:'table'};
 const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nAll of them can open programs of your choice. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists more.\n\nCreated by [Korkman](https://github.com/Korkman) and Claude AI.',
-kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.\n\n**App-level** emulators start single programs directly, without a ROM or Mac OS, because they replace all of Mac OS with their own code. Not every program works.',
+kind:'**Hardware:** the emulator recreates real models. Such emulators run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS:** the emulator replaces parts of the Mac with its own code, like BasiliskII and SheepShaver. This makes it fast and easy to use.\n\n**App:** the emulator starts single programs directly, without a ROM or Mac OS, because it replaces all of Mac OS with its own code. Not every program works.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 web:'**Browser-based** emulators run in a web page, so there is nothing to install.',
 bare:'**Baremetal** emulators start a computer directly into the Mac, without Windows, macOS or Linux. Installing one usually erases the disk or memory card.',
@@ -203,7 +203,7 @@ const label=c=>ROWS[c][1];
 const uniq=a=>[...new Set(a)];
 const name=(x,i)=>i?SHORT[x]:HOSTS[x][0];
 function one(e,c,at){
- if(c==='kind')return{hardware:'Hardware-level',os:'OS-level',app:'App-level'}[e[c]];
+ if(c==='kind')return{hardware:'Hardware',os:'OS',app:'App'}[e[c]];
  if(c==='available_as'){const x=(build(e,at).match(/\((.*)\)/)||[])[1];return x==='source'?'source':get(e,c,at)+(x&&!(x==='32-bit'&&S.arch==='any')?` (${x})`:'')}
  if(c==='last_activity')return new Date(e[c]).toLocaleDateString('en',{month:'short',year:'numeric',timeZone:'UTC'});
  return get(e,c,at)}
