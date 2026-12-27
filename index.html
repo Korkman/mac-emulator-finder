@@ -62,6 +62,7 @@ header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(m
   <fieldset><legend>Mac to emulate</legend><div class="seg" id="mac"></div></fieldset>
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
   <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i pop" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="hardware">Hardware-level</option><option value="os">OS-level</option></select></div>
+  <div><span class="lab"><label for="ease">Ease of use</label><button type="button" class="i pop" data-info="ease_of_use" aria-label="About the ease of use">i</button></span><select id="ease"><option value="">Any</option><option>GUI</option><option>Configfile only</option><option>CLI only</option></select></div>
  </div>
  <details id="must" open><summary>Features<span id="picked"></span></summary><p class="hint">Click once for "must have", twice for "must not have".</p><div class="chips" id="needs" role="group" aria-label="Features"></div></details>
  <div class="opt">
@@ -82,24 +83,24 @@ const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]
 const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}]};
 const CPU={x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'};
 const SHORT={x86_64:'x86-64',i386:'x86 32-bit',aarch64:'ARM64',arm32:'ARM 32-bit',any:'any CPU','68k':'68k',ppc:'PowerPC'};
-const FACTS=[['available_as','Available as'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models']];
+const FACTS=[['available_as','Available as'],['ease_of_use','Ease of use'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models']];
 // column, label, and the kind of Mac if the row makes sense for only one
 const GROUPS=[['',FACTS],
-['Status',[['hard_to_set_up','Hard to set up'],['discontinued','Discontinued']]],
-['Speed',[['jit','JIT'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc'],['3d','3D','ppc']]],
 ['Sharing with your computer',[['shared_folder','Shared folder'],['clipboard','Clipboard'],['internet','Internet without setup'],['drop_images','Drop disk images on the window']]],
-['Devices',[['printer','Built-in printer'],['sound_input','Sound input'],['several_monitors','Several monitors','68k'],['gamepad','Gamepad'],['scanner','Scanner','68k'],['usb','USB pass-through']]],
-['Handling',[['settings_window','Settings window'],['settings_while_running','Settings while running'],['several_macs','Manages several Macs'],['save_states','Save states'],['sandbox','Sandbox'],['freeze_help','Helps when Mac OS freezes'],['remote_control','Remote control'],['debugger','Debugger']]]];
+['Speed',[['jit','JIT'],['3d','3D','ppc'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc']]],
+['Devices',[['printer','Built-in printer'],['sound_input','Sound input'],['gamepad','Gamepad'],['several_monitors','Several monitors','68k'],['usb','USB pass-through'],['scanner','Scanner','68k']]],
+['Handling',[['settings_while_running','Settings while running'],['several_macs','Manages several Macs'],['save_states','Save states'],['debugger','Debugger']]],
+['Status',[['discontinued','Discontinued']]]];
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
-const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false};
+const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',ease:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false};
 const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv) are welcome as an [issue](https://github.com/Korkman/macemu-appimage-builder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
-hard_to_set_up:'**Hard to set up** means that you have to write a text file or a command line, because there is no settings window or similar. Building from source comes on top of that and has a filter of its own.',
+ease_of_use:'**Ease of use**\n**GUI:** you choose disks and settings in a window, a menu or a web page.\n**Configfile only:** you have to write a text file.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
 discontinued:'**Discontinued** means that the author has ended or archived the project, or that nothing has changed for more than five years.'};
 let E=[],S={...START};
 
@@ -132,7 +133,7 @@ const runs=(e,v,at)=>{if(v==='x')return at[2]==='ppc'&&level(e,'mac_os_x',at)===
  const hi=n[n.length-1],lo=s.startsWith('up to')?0:n[0];return v==='6'?at[2]==='68k'&&lo<=6:lo<=+v&&+v<=hi};
 // What is missing in the best place, or null if there is no place for it at all
 function lacks(e){if(S.kind&&e.kind!==S.kind)return null;let best=null;
- for(const at of places(e)){if(S.os&&!runs(e,S.os,at))continue;
+ for(const at of places(e)){if(S.os&&!runs(e,S.os,at)||S.ease&&!get(e,'ease_of_use',at).startsWith(S.ease))continue;
   const has=n=>{const x=level(e,n,at);return x==='yes'||x==='part'&&S.part};
   const l=[...S.needs.filter(n=>!has(n)).map(n=>[n,level(e,n,at)]),...S.nots.filter(has).map(n=>[n,'has'])];
   if(!best||l.length<best.length)best=l}
@@ -168,11 +169,11 @@ const more=(c,s)=>`<button type="button" class="more pop" data-cell="${c}" aria-
 function cell(e,c){
  const fixed=['hosts','cpus','macs'].includes(c),vs=fixed?[[fact(e,c),'']]:values(e,c),signs=vs.map(v=>sign(v[0])[0]);
  if(vs.length>1&&signs.every(Boolean))return more(c,`<b>${['✓','◐','–','?'].filter(s=>signs.includes(s)).join(' / ')}</b><small>${vs.by}</small>`);
- const t=uniq(vs.flatMap(v=>(c==='available_as'&&vs.length>1?v[0].replace(/ \([^)]*\)/g,''):v[0]).split(', '))).join(', ');
+ const t=uniq(vs.flatMap(v=>(['available_as','ease_of_use'].includes(c)&&vs.length>1?v[0].replace(/ \([^)]*\)/g,''):v[0]).split(', '))).join(', ');
  return vs.length&&!signs[0]&&c!=='mac_os'&&(vs.length>1||t.length>30)?more(c,`<span class="clip">${esc(t)}</span>`):full(e,c)}
 const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}" aria-haspopup="dialog">${esc(e.name)}</button>`;
 // The popup of an emulator: "label URL; label URL" as a list, then the note
-const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(e.note?`<p>${md(e.note)}</p>`:'');
+const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
 const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');$(n).value=S[n]};
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
@@ -182,6 +183,7 @@ function tidy(){ // keeps the choices valid for each other
  if(!cpus()[S.arch]||Object.keys(cpus()).length<2)S.arch='any';
  if(!OS[S.mac])S.mac='any';
  if(!['hardware','os'].includes(S.kind))S.kind='';
+ if(!['GUI','Configfile only','CLI only'].includes(S.ease))S.ease='';
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
  const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n));S.nots=S.nots.filter(n=>ok.includes(n))}
 function controls(){tidy();
@@ -190,7 +192,7 @@ function controls(){tidy();
  $('archs').style.display=a.length>1?'':'none';options('arch',a);
  $('mac').innerHTML=radios('mac',[['68k','68k'],['ppc','PowerPC']]);
  $('os').innerHTML='<option value="">Any version</option>'+OS[S.mac].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
- $('os').value=S.os;$('kind').value=S.kind;
+ $('os').value=S.os;$('kind').value=S.kind;$('ease').value=S.ease;
  for(const c of['part','source','diff'])$(c).checked=S[c];
  $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<button type="button" id="need-${c}" data-need="${c}">${l}</button>`).join('');marks()}
 function marks(){for(const b of $('needs').children){const c=b.dataset.need,s=S.needs.includes(c)?'need':S.nots.includes(c)?'not':'';
@@ -199,9 +201,9 @@ function marks(){for(const b of $('needs').children){const c=b.dataset.need,s=S.
 function draw(){closePop();
  const all=E.filter(e=>places(e,S.host,S.arch,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
  $('count').textContent=`${fit.length} of ${all.length} emulators match`;$('show').disabled=!fit.length;
- const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,!S.source].filter(Boolean).length+S.needs.length+S.nots.length;
+ const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,!S.source].filter(Boolean).length+S.needs.length+S.nots.length;
  $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
- const near=all.filter(e=>miss.get(e)?.length===1&&miss.get(e)[0][1]!=='has'&&!['hard_to_set_up','discontinued'].includes(miss.get(e)[0][0])).slice(0,4);
+ const near=all.filter(e=>miss.get(e)?.length===1&&miss.get(e)[0][1]!=='has').slice(0,4);
  $('near').textContent=near.length?'Close: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
  let h='<thead><tr><th scope="col">Feature<button type="button" class="i pop" data-info="symbols" aria-label="Meaning of the symbols">i</button></th>'+fit.map(e=>`<th scope="col">${head(e)}</th>`).join('')+'</tr></thead><tbody>';
  if(fit.length)for(const[g,rs]of rowsFor()){
