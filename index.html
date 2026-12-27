@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding:clamp(12px,2.5vw,32px) max(12px,2vw) 10px;background:var(--desk);color:var(--ink);font:16px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;overflow-x:clip}
 main{max-width:1500px;margin:auto;background:var(--win);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006}
-header{padding:10px 16px;background:repeating-linear-gradient(var(--bar) 0 3px,var(--line) 3px 4px);border-bottom:1px solid var(--ink);text-align:center}
+header{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:repeating-linear-gradient(var(--bar) 0 3px,var(--line) 3px 4px);border-bottom:1px solid var(--ink);text-align:center}
 h1{display:inline-block;margin:0;padding:0 16px;background:var(--bar);font-size:clamp(19px,3vw,28px);line-height:1.3}
 h2{font-size:19px;margin:0 0 8px}
 form{display:grid;gap:14px;padding:16px;background:var(--bar);border-bottom:1px solid var(--ink)}
@@ -40,22 +40,21 @@ tr.need th,tr.need td{background:var(--hit)}
 .no{color:var(--soft)}td b{font-size:17px}td small{display:block;font-size:13px;line-height:1.3}
 a{color:var(--pick)}thead a{display:inline-block;padding:4px 0}thead small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .x{min-height:32px;padding:2px 10px;margin:4px auto 0;font-size:13px}
-.about{margin:0;padding:12px 16px;border-bottom:1px solid var(--ink);font-size:15px}.about span{display:block;max-width:110ch}
+header button{flex:none;min-height:36px;padding:4px 12px;font-size:15px}@media(min-width:760px){header{position:relative}header button{position:absolute;right:16px}}
 .key{font-size:14px;color:var(--soft)}
 .i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;margin-left:6px;border-radius:50%;font:italic 700 14px Georgia,serif;vertical-align:middle;position:relative}.i::after{content:"";position:absolute;inset:-9px}
 .act{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:4px}.act .x{margin:0}.act .i{margin:0}
-#pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;overflow:auto;padding:12px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006;font:15px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;text-align:left}
+#pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;overflow:auto;padding:12px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);box-shadow:3px 3px 0 #0006;font:15px/1.5 Geneva,Verdana,"DejaVu Sans",system-ui,sans-serif;text-align:left;white-space:pre-line}
 @media(max-width:600px){table{font-size:14px}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}}
 </style></head><body>
-<main><header><h1>Find a classic Mac emulator</h1></header>
-<p class="about"><span>This list is based on the documentation and partly on the source code of the emulators as of December 2026. Most of it has not been tested by us, least of all on systems other than Linux. Corrections to <a href="https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv">the data</a> are welcome as an <a href="https://github.com/Korkman/macemu-appimage-builder/issues">issue</a> or pull request. Programs which run Mac applications without Mac OS are not included. The <a href="https://www.emaculation.com/forum/viewtopic.php?t=12844">2026 Emulator Rollup</a> in the E-Maculation forum lists these and more.</span></p>
+<main><header><h1>Find a classic Mac emulator</h1><button type="button" class="pop" data-info="about">About</button></header>
 <form id="f">
  <div class="top">
   <div><label class="lab" for="host">Host OS</label><select id="host" name="host"></select></div>
   <div id="archs"><label class="lab" for="arch">Host CPU</label><select id="arch" name="arch"></select></div>
   <fieldset><legend>Mac to emulate</legend><div class="seg" id="mac"></div></fieldset>
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
-  <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="replacement">BasiliskII, SheepShaver and similar</option><option value="hardware">Emulators of the hardware</option></select></div>
+  <div><span class="lab"><label for="kind">Kind of emulator</label><button type="button" class="i pop" data-info="kind" aria-label="About the kinds of emulators">i</button></span><select id="kind"><option value="">All kinds</option><option value="replacement">BasiliskII, SheepShaver and similar</option><option value="hardware">Emulators of the hardware</option></select></div>
  </div>
  <details id="must" open><summary>Features<span id="picked"></span></summary><p class="hint">Click once for "must have", twice for "must not have".</p><div class="chips" id="needs" role="group" aria-label="Features"></div></details>
  <div class="opt">
@@ -88,7 +87,8 @@ const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],pp
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
 const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false,hidden:[]};
-const INFO={kind:'**BasiliskII, SheepShaver and similar** emulators replace parts of the Mac with their own code, which makes them fast and easy to use. **Emulators of the hardware** recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.',
+const INFO={about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/macemu-appimage-builder/blob/main/docs/emulators.csv) are welcome as an [issue](https://github.com/Korkman/macemu-appimage-builder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
+kind:'**BasiliskII, SheepShaver and similar** emulators replace parts of the Mac with their own code, which makes them fast and easy to use. **Emulators of the hardware** recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
 hard_to_set_up:'**Hard to set up** means that you have to write a text file or a command line, because there is no settings window or similar. Building from source comes on top of that and has a filter of its own.',
@@ -184,14 +184,14 @@ function draw(){closePop();
  const near=all.filter(e=>miss.get(e)?.length===1&&miss.get(e)[0][1]!=='has'&&!['hard_to_set_up','discontinued'].includes(miss.get(e)[0][0])).slice(0,4);
  $('near').textContent=near.length?'Close: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
  $('unhide').style.display=gone?'':'none';
- let h='<thead><tr><th scope="col">Feature</th>'+show.map(e=>`<th scope="col">${head(e)}<div class="act"><button type="button" class="x" data-hide="${esc(e.name)}" aria-label="Hide ${esc(e.name)}">Hide</button>${e.note?`<button type="button" class="i" data-note="${esc(e.name)}" aria-label="Note on ${esc(e.name)}">i</button>`:''}</div></th>`).join('')+'</tr></thead><tbody>';
+ let h='<thead><tr><th scope="col">Feature</th>'+show.map(e=>`<th scope="col">${head(e)}<div class="act"><button type="button" class="x" data-hide="${esc(e.name)}" aria-label="Hide ${esc(e.name)}">Hide</button>${e.note?`<button type="button" class="i pop" data-note="${esc(e.name)}" aria-label="Note on ${esc(e.name)}">i</button>`:''}</div></th>`).join('')+'</tr></thead><tbody>';
  if(show.length)for(const[g,rs]of rowsFor()){
   let part='';
   for(const[c,l]of rs){
    if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
    const vs=show.map(e=>cell(e,c));
    if(vs.every(v=>!v||v===draw1(''))||S.diff&&show.length>1&&vs.every(v=>v===vs[0]))continue;
-   part+=`<tr class="${S.needs.includes(c)||S.nots.includes(c)?'need':''}"><th scope="row">${l}${INFO[c]?`<button type="button" class="i" data-info="${c}" aria-label="About: ${l}">i</button>`:''}</th>${vs.map(v=>`<td>${v}</td>`).join('')}</tr>`}
+   part+=`<tr class="${S.needs.includes(c)||S.nots.includes(c)?'need':''}"><th scope="row">${l}${INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:''}</th>${vs.map(v=>`<td>${v}</td>`).join('')}</tr>`}
   if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${show.length}"></td></tr>`:'')+part}
  else h+='<tr><td style="max-width:none;text-align:left">'+(fit.length?'All matching emulators are hidden.':all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host. Try the web browser as the host OS.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';
@@ -199,13 +199,13 @@ function draw(){closePop();
 // The popup opens below or above its button, whichever side has more room.
 let opener=null;
 const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
-document.addEventListener('click',e=>{const b=e.target.closest('.i');if(!b)return;const again=b===opener;closePop();if(again)return;
+document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)return;const again=b===opener;closePop();if(again)return;
  const p=$('pop'),r=b.getBoundingClientRect(),low=r.top>innerHeight/2;
  p.innerHTML=md(b.dataset.info?INFO[b.dataset.info]:E.find(x=>x.name===b.dataset.note).note);
  p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
  p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
  p.showPopover();opener=b});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.i'))closePop()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.pop'))closePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
 for(const x of[window,document.querySelector('.scroll')])x.addEventListener('scroll',closePop,{passive:true});
 const link=()=>{try{history.replaceState(null,'',`#${S.host}-${ID[S.arch]}-${S.mac}`)}catch{}};
