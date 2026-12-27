@@ -44,7 +44,7 @@ input{appearance:none;flex:none;width:15px;height:15px;margin:0;border:1px solid
 input[type=radio]{border-radius:50%}
 input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath d='M3 7l3 4 6-8' fill='none' stroke='%23000' stroke-width='2' shape-rendering='auto'/%3E%3C/svg%3E")}
 input[type=radio]:checked{background:radial-gradient(#000 0 3px,#0000 4px),#eee}
-input:active{background-color:#999}
+input:active:enabled{background-color:#999}input:disabled{opacity:.45}label:has(:disabled){color:#888}
 .i{display:inline-flex;width:18px;height:18px;min-height:0;padding:0;margin-left:6px;border-radius:50%;font:italic 700 12px Georgia,serif;vertical-align:middle;position:relative}.i::after{content:"";position:absolute;inset:-9px}
 /* Step 1 */
 form{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:18px;padding:14px 16px;background:var(--face)}form>*{flex:none}
@@ -129,7 +129,8 @@ const GROUPS=[['',FACTS],
 ['Sharing with your computer',[['shared_folder','Shared folder'],['clipboard','Clipboard'],['internet','Internet without setup'],['insert_disks','Insert disks while running']]],
 ['Speed',[['jit','JIT'],['3d','3D support','ppc'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc']]],
 ['Devices',[['printer','Built-in printer'],['sound_input','Sound input'],['gamepad','Gamepad support'],['several_monitors','Several monitors','68k'],['usb','USB pass-through'],['scanner','Scanner support','68k']]],
-['Handling',[['several_macs','Manages several Macs'],['save_states','Save states'],['debugger','Debugger']]]];
+['Handling',[['several_macs','Manages several Macs'],['save_states','Save states'],['debugger','Debugger']]],
+['Other ways to run',[['web','Browser-based'],['bare','Baremetal']]]];
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
@@ -138,6 +139,8 @@ const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checke
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
+web:'**Browser-based** emulators run in a web page, so there is nothing to install.',
+bare:'**Baremetal** emulators start a computer directly into the Mac, without Windows, macOS or Linux. Installing one usually erases the disk or memory card.',
 '3d':'**3D support** means that games and other programs in Mac OS can use a 3D graphics card. Where it says "no GPU", the processor of your computer does the work of its graphics card, which is slower.',
 original_speed:'**Original CPU speed** means that the emulator can run as slowly as the original Mac. Some old games are too fast otherwise.',
 altivec:'**AltiVec** is the part of the G4 and G5 processors which speeds up graphics, sound and video. Apple called it "Velocity Engine". Some later programs need it.',
@@ -166,12 +169,13 @@ function get(e,col,at){let best=-1,v='';
  return v.trim()}
 const build=(e,at)=>get(e,at[0],at).split(/,\s*/).find(x=>x.split(' ')[0]===at[1]);
 function places(e,host=S.host,arch=S.arch,src=source(),extra=S.extra){const out=[];
- for(const h of[...host==='any'?Object.keys(HOSTS).filter(h=>!EXTRA.includes(h)):[host],...extra?EXTRA:[]])for(const a of Object.keys(HOSTS[h][1]))for(const m of e.mac.split(' ')){
+ for(const h of[...host==='any'?Object.keys(HOSTS).filter(h=>!EXTRA.includes(h)):[host],...EXTRA.filter(h=>extra||S.needs.includes(h))])for(const a of Object.keys(HOSTS[h][1]))for(const m of e.mac.split(' ')){
   if(arch!=='any'&&a!==arch&&a!=='any'||S.mac!=='any'&&m!==S.mac)continue;
   const b=build(e,[h,a,m]);if(b&&(src||!/source/.test(b)))out.push([h,a,m])}
  return out}
 const fits=(c,at)=>{const r=ROWS[c];return!r||!r[2]||r[2]===at[2]};
-const level=(e,c,at)=>{const v=get(e,c,at);return!fits(c,at)?'no':/^yes\b/.test(v)?'yes':/^partly\b/.test(v)?'part':/^no\b/.test(v)?'no':'unknown'};
+// The features "web" and "bare" come from the columns of these hosts
+const level=(e,c,at)=>{if(EXTRA.includes(c))return at[0]===c?'yes':'no';const v=get(e,c,at);return!fits(c,at)?'no':/^yes\b/.test(v)?'yes':/^partly\b/.test(v)?'part':/^no\b/.test(v)?'no':'unknown'};
 const runs=(e,v,at)=>{if(v==='x')return at[2]==='ppc'&&level(e,'mac_os_x',at)==='yes';
  const s=get(e,'mac_os',at),n=(s.match(/\d+(?:\.[\dx]+)*/g)||[]).map(a=>parseInt(a));
  if(!n.length)return s.startsWith('differs');
@@ -245,18 +249,22 @@ function controls(){tidy();
  $('os').value=S.os;$('kind').value=S.kind;$('ease').value=S.ease;$('active').value=S.active;
  for(const c of['part','extra','source','diff'])$(c).checked=c==='source'?source():S[c];
  $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<div><label><input type="checkbox" id="need-${c}" data-need="${c}" ${S.needs.includes(c)?'checked':''}>${l}</label>${infoButton(c,l)}</div>`).join('');marks()}
-const marks=()=>{$('picked').textContent=S.needs.length?': '+S.needs.map(label).join(', '):''};
+// Searching for browser-based or baremetal ones includes them anyway
+const wantsExtra=()=>S.needs.some(n=>EXTRA.includes(n));
+const marks=()=>{$('extra').disabled=wantsExtra();$('extra').checked=wantsExtra()||S.extra;
+ $('picked').textContent=S.needs.length?': '+S.needs.map(label).join(', '):''};
 function draw(){closePop();
  const all=E.filter(e=>places(e,S.host,S.arch,true,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
  $('count').textContent=`${fit.length} of ${all.length} emulators match`;$('show').disabled=!fit.length;
- const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,S.active,!S.extra,!source()].filter(Boolean).length+S.needs.length;
+ const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,S.active,!S.extra&&!wantsExtra(),!source()].filter(Boolean).length+S.needs.length;
  $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
- const near=all.filter(e=>miss.get(e)?.length===1).slice(0,4);
+ const near=all.filter(e=>miss.get(e)?.length===1&&!EXTRA.includes(miss.get(e)[0][0])).slice(0,4);
  $('near').textContent=near.length?'Almost: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
  let h='<thead><tr><th scope="col">Feature<button type="button" class="i pop" data-info="symbols" aria-label="Meaning of the symbols">i</button></th>'+fit.map(e=>`<th scope="col">${head(e)}</th>`).join('')+'</tr></thead><tbody>';
  if(fit.length)for(const[g,rs]of rowsFor()){
   let part='';
   for(const[c,l]of rs){
+   if(EXTRA.includes(c))continue; // the row "Host OS" shows them
    if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
    const vs=fit.map(e=>full(e,c));
    if(vs.every(v=>!v||v===draw1(''))||S.diff&&fit.length>1&&vs.every(v=>v===vs[0]))continue;
