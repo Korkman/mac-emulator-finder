@@ -124,7 +124,7 @@ const FACTS=[['available_as','Available as'],['ease_of_use','Ease of use'],['hos
 // column, label, and the kind of Mac if the row makes sense for only one
 const GROUPS=[['',FACTS],
 ['Sharing with your computer',[['shared_folder','Shared folder'],['clipboard','Clipboard'],['internet','Internet without setup'],['insert_disks','Insert disks while running']]],
-['Speed',[['jit','JIT'],['3d','3D','ppc'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc']]],
+['Speed',[['jit','JIT'],['3d','3D support','ppc'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc']]],
 ['Devices',[['printer','Built-in printer'],['sound_input','Sound input'],['gamepad','Gamepad support'],['several_monitors','Several monitors','68k'],['usb','USB pass-through'],['scanner','Scanner support','68k']]],
 ['Handling',[['several_macs','Manages several Macs'],['save_states','Save states'],['debugger','Debugger']]]];
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
@@ -135,6 +135,7 @@ const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checke
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.',
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
+'3d':'**3D support** means that games and other programs in Mac OS can use a 3D graphics card. Where it says "no GPU", the processor of your computer does the work of its graphics card, which is slower.',
 original_speed:'**Original CPU speed** means that the emulator can run as slowly as the original Mac. Some old games are too fast otherwise.',
 altivec:'**AltiVec** is the part of the G4 and G5 processors which speeds up graphics, sound and video. Apple called it "Velocity Engine". Some later programs need it.',
 printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.',
