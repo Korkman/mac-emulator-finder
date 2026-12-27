@@ -79,8 +79,8 @@ section{padding:18px 16px}section+section{border-top:1px solid var(--line)}ul{ma
 const $=i=>document.getElementById(i),KEY='mac-emulator-finder-3';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
-const HOSTS={windows:['Windows',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'Intel or AMD, 64-bit',aarch64:'Raspberry Pi'}]};
-const CPU={x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'};
+const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}]};
+const CPU={x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'};
 const SHORT={x86_64:'x86-64',i386:'x86 32-bit',aarch64:'ARM64',arm32:'ARM 32-bit',any:'any CPU','68k':'68k',ppc:'PowerPC'};
 const FACTS=[['available_as','Available as'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models']];
 // column, label, and the kind of Mac if the row makes sense for only one
