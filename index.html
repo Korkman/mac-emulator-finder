@@ -83,6 +83,7 @@ tr.need th,tr.need td{background:#ccf}
 #pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;padding:0 4px 4px;color:#000;font:14px/1.45 var(--text);text-align:left;overflow:visible}#pop:not(:popover-open){display:none}
 #pop .tb{height:14px;gap:3px;padding:0 1px;touch-action:none}#pop .tb::before,#pop .tb::after{height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0z' fill='%23fff'/%3E%3Cpath d='M1 1h1v1H1z' fill='%23777'/%3E%3C/svg%3E")}#pop .tb span{flex:none;max-width:calc(100% - 20px);text-align:center;font-size:11px;padding:0 1px}#pop .close{width:8px;height:8px}
 #body{flex:1;min-height:0;overflow:auto;padding:10px 12px;background:#fff;border:1px solid #000;box-shadow:-1px -1px var(--lo),1px 1px #fff;white-space:pre-line}
+#body dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;padding-top:8px;border-top:1px solid #aaa;font-size:13px}#body dt{color:#555}#body dd{margin:0}#body dd small{margin-left:5px;font-size:12px}
 #body ul{margin:0;padding:0;list-style:none}#body li a{display:block;padding:4px 0}#body p{margin:8px 0 0;padding-top:8px;border-top:1px solid #aaa}
 /* Scroll bars: Chrome and Safari can show all of it, Firefox only the colors */
 @supports not selector(::-webkit-scrollbar){*{scrollbar-color:var(--acc) #bbb}}
@@ -234,8 +235,12 @@ function cell(e,c){
  if(c==='available_as'&&t)return`<button type="button" class="more pop" data-name="${esc(e.name)}" aria-haspopup="dialog"><span class="clip">${esc(t)}</span></button>`; // the links are more useful there
  return vs.length&&!signs[0]&&c!=='mac_os'&&(vs.length>1||t.length>30)?more(c,`<span class="clip">${esc(t)}</span>`):full(e,c)}
 const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}" aria-haspopup="dialog">${esc(e.name)}</button>`;
-// The popup of an emulator: "label URL; label URL" as a list, what it is available as if that differs, then the note
-const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(values(e,'available_as').length>1?`<p><b>Available as:</b></p>${full(e,'available_as')}`:'')+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
+// Not needed if the filters leave only one
+const single=c=>c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any';
+// The first rows of the table, for the popup in the list view, which does not show them
+const facts=e=>'<dl>'+rowsFor()[0][1].filter(([c])=>c!=='last_activity'&&!single(c)).map(([c,l])=>[l,full(e,c)]).filter(x=>x[1]).map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')+'</dl>';
+// The popup of an emulator: "label URL; label URL" as a list, the facts or what it is available as if that differs, then the note
+const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(S.view==='list'?facts(e):values(e,'available_as').length>1?`<p><b>Available as:</b></p>${full(e,'available_as')}`:'')+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
 const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}${v===found[n]&&v!=='any'&&(n==='host'||S.host===found.host)?' (detected)':''}</option>`).join('');$(n).value=S[n]};
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
@@ -291,7 +296,7 @@ function draw(){closePop();
   let part='';
   for(const[c,l]of rs){
    if(EXTRA.includes(c))continue; // the row "Host OS" shows them
-   if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
+   if(single(c))continue;
    const vs=fit.map(e=>full(e,c));
    if(vs.every(v=>!v||v===draw1(''))||S.diff&&fit.length>1&&vs.every(v=>v===vs[0]))continue;
    part+=`<tr class="${S.needs.includes(c)?'need':''}"><th scope="row">${l}${infoButton(c,l)}</th>${fit.map(e=>`<td>${cell(e,c)}</td>`).join('')}</tr>`}
