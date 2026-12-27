@@ -116,7 +116,7 @@ tr.need th,tr.need td{background:#ccf}
 </main>
 <div id="pop" popover="manual" role="dialog" aria-labelledby="ptitle"><div class="tb"><button type="button" class="close" aria-label="Close"></button><span id="ptitle"></span></div><div id="body"></div></div>
 <script>{
-const $=i=>document.getElementById(i),KEY='mac-emulator-finder-6';
+const $=i=>document.getElementById(i),KEY='mac-emulator-finder-7';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}],android:['Android, ChromeOS',{}]};
@@ -134,7 +134,7 @@ const GROUPS=[['',FACTS],
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
-const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',ease:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false};
+const START={host:'linux',arch:'x86_64',mac:'any',os:'',kind:'',ease:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false};
 const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nPrograms which run Mac applications without Mac OS are not included. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists these and more.\n\nCreated by [Korkman](https://github.com/Korkman) and Claude AI.',
 kind:'**Hardware-level** emulators recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS-level** emulators, such as BasiliskII and SheepShaver, replace parts of the Mac with their own code, which makes them fast and easy to use.',
