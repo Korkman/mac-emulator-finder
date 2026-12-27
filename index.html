@@ -17,10 +17,11 @@ form{display:grid;gap:14px;padding:16px;background:var(--bar);border-bottom:1px 
 .top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end}
 fieldset{border:0;margin:0;padding:0}legend,.lab{padding:0;font-size:14px;color:var(--soft);display:block;margin-bottom:4px}
 .seg{display:flex;flex-wrap:wrap}.seg label{position:relative;margin-right:-1px}
-.seg input,.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span,.chips span,button,select{display:flex;align-items:center;min-height:44px;padding:6px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);font:inherit}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span,button,select{display:flex;align-items:center;min-height:44px;padding:6px 14px;background:var(--win);color:var(--ink);border:1px solid var(--ink);font:inherit}
 button,select{cursor:pointer;border-radius:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{position:relative}.chips span{border-radius:22px;font-size:15px}
+.hint{margin:0 0 6px;font-size:14px;color:var(--soft)}.chips button{border-radius:22px;font-size:15px}.chips .need{background:var(--pick);color:var(--on)}.chips .not{background:var(--ink);color:var(--win)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
 input:checked+span{background:var(--pick);color:var(--on)}
 input:focus-visible+span,button:focus-visible,select:focus-visible,a:focus-visible,.scroll:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
 summary{min-height:32px;cursor:pointer;font-size:14px;color:var(--soft)}
@@ -51,11 +52,10 @@ section{padding:18px 16px}section+section{border-top:1px solid var(--line)}ul{ma
   <div><label class="lab" for="os">Mac OS to run</label><select id="os"></select></div>
   <div><label class="lab" for="kind">Kind of emulator</label><select id="kind"><option value="">All kinds</option><option value="replacement">BasiliskII, SheepShaver and similar</option><option value="hardware">Emulators of the hardware</option></select></div>
  </div>
- <details id="must" open><summary>Must have<span id="picked"></span></summary><div class="chips" id="needs" role="group" aria-label="Must have"></div></details>
+ <details id="must" open><summary>Features<span id="picked"></span></summary><p class="hint">Click once for "must have", twice for "must not have".</p><div class="chips" id="needs" role="group" aria-label="Features"></div></details>
  <div class="opt">
   <label><input type="checkbox" id="part"> Partly supported (◐) is enough</label>
   <label><input type="checkbox" id="source"> Include those I have to build from source</label>
-  <label><input type="checkbox" id="expert"> Include those which are hard to set up or discontinued</label>
   <label><input type="checkbox" id="diff"> Show only rows that differ</label>
  </div>
 </form>
@@ -64,6 +64,8 @@ section{padding:18px 16px}section+section{border-top:1px solid var(--line)}ul{ma
 <section><p style="margin:0">✓ yes &nbsp; ◐ partly &nbsp; – no or not documented &nbsp; ? not checked yet &nbsp; empty: does not apply</p></section>
 <section><h2>Notes</h2><ul id="notes"></ul><ul>
  <li><b>Kinds of emulators:</b> BasiliskII, SheepShaver and similar emulators replace parts of the Mac with their own code, which makes them fast and easy to use. Emulators of the hardware recreate real models, so they run more versions of Mac OS and act more like the original, but often need more setup.</li>
+ <li><b>Hard to set up</b> means that you have to write a text file or a command line, because there is no settings window or similar. Building from source comes on top of that and has a filter of its own.</li>
+ <li><b>Discontinued</b> means that the author has ended or archived the project, or that nothing has changed for more than five years.</li>
  <li><b>JIT</b> translates the Mac's program code for your processor, which is much faster than interpreting it.</li>
  <li><b>Built-in printer:</b> where it says PDF or PNG, pages are saved or opened as such a file instead of being sent to a printer.</li>
 </ul></section>
@@ -74,7 +76,7 @@ section{padding:18px 16px}section+section{border-top:1px solid var(--line)}ul{ma
 </ul></section>
 </main>
 <script>{
-const $=i=>document.getElementById(i),KEY='mac-emulator-finder-2';
+const $=i=>document.getElementById(i),KEY='mac-emulator-finder-3';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const HOSTS={windows:['Windows',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'Intel or AMD, 64-bit',i386:'Intel or AMD, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'Intel or AMD, 64-bit',aarch64:'Raspberry Pi'}]};
@@ -83,6 +85,7 @@ const SHORT={x86_64:'x86-64',i386:'x86 32-bit',aarch64:'ARM64',arm32:'ARM 32-bit
 const FACTS=[['available_as','Available as'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models']];
 // column, label, and the kind of Mac if the row makes sense for only one
 const GROUPS=[['',FACTS],
+['Status',[['hard_to_set_up','Hard to set up'],['discontinued','Discontinued']]],
 ['Speed',[['jit','JIT'],['original_speed','Original CPU speed'],['altivec','AltiVec','ppc'],['3d','3D','ppc']]],
 ['Sharing with your computer',[['shared_folder','Shared folder'],['clipboard','Clipboard'],['internet','Internet without setup'],['drop_images','Drop disk images on the window']]],
 ['Devices',[['printer','Built-in printer'],['sound_input','Sound input'],['several_monitors','Several monitors','68k'],['gamepad','Gamepad'],['scanner','Scanner','68k'],['usb','USB pass-through']]],
@@ -90,7 +93,7 @@ const GROUPS=[['',FACTS],
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
-const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],part:true,source:true,expert:false,diff:false,hidden:[]};
+const START={host:'linux',arch:'x86_64',mac:'68k',os:'',kind:'',needs:[],nots:['discontinued'],part:true,source:true,diff:false,hidden:[]};
 let E=[],S={...START};
 
 function csv(t){const out=[];let row=[''],q=false;
@@ -123,7 +126,8 @@ const runs=(e,v,at)=>{if(v==='x')return at[2]==='ppc'&&level(e,'mac_os_x',at)===
 // What is missing in the best place, or null if there is no place for it at all
 function lacks(e){if(S.kind&&e.kind!==S.kind)return null;let best=null;
  for(const at of places(e)){if(S.os&&!runs(e,S.os,at))continue;
-  const l=S.needs.filter(n=>{const x=level(e,n,at);return!(x==='yes'||x==='part'&&S.part)}).map(n=>[n,level(e,n,at)]);
+  const has=n=>{const x=level(e,n,at);return x==='yes'||x==='part'&&S.part};
+  const l=[...S.needs.filter(n=>!has(n)).map(n=>[n,level(e,n,at)]),...S.nots.filter(has).map(n=>[n,'has'])];
   if(!best||l.length<best.length)best=l}
  return best}
 const ROWS={};for(const g of GROUPS)for(const r of g[1])ROWS[r[0]]=r;
@@ -161,7 +165,7 @@ function tidy(){ // keeps the choices valid for each other
  if(!cpus()[S.arch]||Object.keys(cpus()).length<2)S.arch='any';
  if(!OS[S.mac])S.mac='any';
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
- const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n))}
+ const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n));S.nots=S.nots.filter(n=>ok.includes(n))}
 function controls(){tidy();
  const a=Object.entries(cpus());
  $('host').innerHTML=radios('host',Object.entries(HOSTS).map(([k,v])=>[k,v[0]]));
@@ -169,15 +173,17 @@ function controls(){tidy();
  $('mac').innerHTML=radios('mac',[['68k','68k'],['ppc','PowerPC']]);
  $('os').innerHTML='<option value="">Any version</option>'+OS[S.mac].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  $('os').value=S.os;$('kind').value=S.kind;
- for(const c of['part','source','expert','diff'])$(c).checked=S[c];
- $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<label><input type="checkbox" name="need" id="need-${c}" value="${c}" ${S.needs.includes(c)?'checked':''}><span>${l}</span></label>`).join('')}
+ for(const c of['part','source','diff'])$(c).checked=S[c];
+ $('needs').innerHTML=rowsFor().slice(1).flatMap(g=>g[1]).map(([c,l])=>`<button type="button" id="need-${c}" data-need="${c}">${l}</button>`).join('');marks()}
+function marks(){for(const b of $('needs').children){const c=b.dataset.need,s=S.needs.includes(c)?'need':S.nots.includes(c)?'not':'';
+ b.className=s;b.textContent={need:'✓ ',not:'✕ ','':''}[s]+label(c);b.setAttribute('aria-label',label(c)+{need:': must have',not:': must not have','':''}[s])}
+ $('picked').textContent=[...S.needs.map(label),...S.nots.map(n=>'not '+label(n).toLowerCase())].map((x,i)=>(i?', ':': ')+x).join('')}
 function draw(){
- const all=E.filter(e=>(S.expert||e.stage==='current')&&places(e,S.host,S.arch,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0),show=fit.filter(e=>!S.hidden.includes(e.name)),gone=fit.length-show.length;
+ const all=E.filter(e=>places(e,S.host,S.arch,true).length),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0),show=fit.filter(e=>!S.hidden.includes(e.name)),gone=fit.length-show.length;
  $('count').textContent=`${fit.length} of ${all.length} emulators match`+(gone?`, ${gone} hidden`:'');
- const near=all.filter(e=>miss.get(e)?.length===1).slice(0,4);
+ const near=all.filter(e=>miss.get(e)?.length===1&&miss.get(e)[0][1]!=='has'&&!['hard_to_set_up','discontinued'].includes(miss.get(e)[0][0])).slice(0,4);
  $('near').textContent=near.length?'Close: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
  $('unhide').style.display=gone?'':'none';
- $('picked').textContent=S.needs.length?': '+S.needs.map(label).join(', '):'';
  let h='<thead><tr><th scope="col">Feature</th>'+show.map(e=>`<th scope="col">${head(e)}<button type="button" class="x" data-hide="${esc(e.name)}" aria-label="Hide ${esc(e.name)}">Hide</button></th>`).join('')+'</tr></thead><tbody>';
  if(show.length)for(const[g,rs]of rowsFor()){
   let part='';
@@ -186,7 +192,7 @@ function draw(){
    if(c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any')continue;
    const vs=show.map(e=>cell(e,c));
    if(vs.every(v=>!v||v===draw1(''))||S.diff&&show.length>1&&vs.every(v=>v===vs[0]))continue;
-   part+=`<tr class="${S.needs.includes(c)?'need':''}"><th scope="row">${l}</th>${vs.map(v=>`<td>${v}</td>`).join('')}</tr>`}
+   part+=`<tr class="${S.needs.includes(c)||S.nots.includes(c)?'need':''}"><th scope="row">${l}</th>${vs.map(v=>`<td>${v}</td>`).join('')}</tr>`}
   if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${show.length}"></td></tr>`:'')+part}
  else h+='<tr><td style="max-width:none;text-align:left">'+(fit.length?'All matching emulators are hidden.':all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host. Try the web browser as the host OS.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';stick();
@@ -207,12 +213,14 @@ async function detect(){const u=navigator.userAgent,d=navigator.userAgentData;
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('change',e=>{const t=e.target;
  if(['host','arch','mac'].includes(t.name)){S[t.name]=t.value;controls();$(t.id).focus();link()}
- else if(t.name==='need')S.needs=t.checked?[...S.needs,t.value]:S.needs.filter(n=>n!==t.value);
  else S[t.id]=t.type==='checkbox'?t.checked:t.value;
  draw()});
+$('needs').addEventListener('click',e=>{const c=e.target.dataset.need;if(!c)return;
+ if(S.needs.includes(c)){S.needs=S.needs.filter(n=>n!==c);S.nots=[...S.nots,c]}else if(S.nots.includes(c))S.nots=S.nots.filter(n=>n!==c);else S.needs=[...S.needs,c];
+ marks();draw()});
 $('t').addEventListener('click',e=>{const b=e.target.closest('[data-hide]');if(b){S.hidden=[...S.hidden,b.dataset.hide];draw()}});
 $('unhide').onclick=()=>{S.hidden=[];draw()};
-$('reset').onclick=()=>{S={...START,host:S.host,arch:S.arch,mac:S.mac,needs:[],hidden:[]};controls();draw()};
+$('reset').onclick=()=>{S={...START,host:S.host,arch:S.arch,mac:S.mac,hidden:[]};controls();draw()};
 addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}});
 (async()=>{
  try{const r=await fetch('emulators.csv');if(!r.ok)throw 0;E=csv(await r.text())}
