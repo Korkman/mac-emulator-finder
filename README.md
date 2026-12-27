@@ -17,7 +17,7 @@ To try it locally, run `python3 -m http.server` in this directory and open <http
 ## emulators.csv
 One line per emulator. Their order does not matter, the page sorts them. An emulator has to be able to run programs of the user's choice, not only a fixed selection.
 
-- `name`: forks of BasiliskII and SheepShaver without a name of their own are called `BII-` or `SS-` plus their author or project, or `BII/SS-` if one entry covers both. The `note` spells it out.
+- `name`: forks of BasiliskII and SheepShaver without a name of their own are called `BII-` or `SS-` plus their author or project, with an entry for each of the two. The `note` spells it out.
 - `links`: the destinations in the popup at the name, each with a label: `Homepage https://...; Downloads https://...`.
 - `mac`: `68k`, `ppc` or both, separated by a space.
 - `kind`: `hardware` (recreates real models), `os` (replaces parts of the Mac with its own code, like BasiliskII and SheepShaver) or `app` (starts single programs without Mac OS, like Executor). Those of the kind `app` never match the filter "Mac OS to run".
