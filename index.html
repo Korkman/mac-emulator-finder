@@ -2,6 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mac emulator finder</title>
+<link rel="icon" href="icon.png" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Interactive comparison of classic Mac emulators for Windows, macOS, Linux, Haiku, iPhone, iPad and web browsers. Choose your system and processor, 68k or PowerPC and the features you need, and the table shows only the emulators that match, side by side. Also known as a feature matrix or product finder. Styled like Mac OS 8 (Platinum).">
 <meta name="description" content="Find a classic Mac emulator for your computer: compare features for Windows, macOS, Linux and more.">
 <style>
@@ -23,7 +26,7 @@ main.table{max-width:none;height:100%}
 .tb{flex:none;display:flex;align-items:center;gap:6px;height:24px;padding:0 1px;user-select:none;cursor:default}
 .tb::before,.tb::after,.tb .close{flex:none}
 .tb::before,.tb::after{content:"";flex:1;height:12px;background:repeating-linear-gradient(#fff 0 1px,#777 1px 2px)}
-.tb .close{order:-1}
+.tb .close{order:-1}.tb img{flex:none;margin-right:-4px}
 .tb h1,.tb span{margin:0;font:700 14px/1 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px}
 .close{position:relative;width:13px;height:13px;min-height:0;padding:0;border:1px solid #222;border-radius:0;background:linear-gradient(135deg,#999,#fff);box-shadow:-1px -1px var(--lo),1px 1px #fff,inset 1px 1px #fff9,inset -1px -1px #7779;cursor:default}
 .close::after{content:"";position:absolute;inset:-9px}
@@ -88,7 +91,7 @@ tr.need th,tr.need td{background:#ccf}
 @media(max-width:600px){main{padding:0 3px 3px}form{padding:10px}#count{flex-basis:100%}#show{flex:1}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}}
 </style></head><body>
 <main>
-<header class="tb"><button type="button" class="close" id="back" aria-label="Close the table and change the filters"></button><h1 id="title">Find a classic Mac emulator</h1></header>
+<header class="tb"><button type="button" class="close" id="back" aria-label="Close the table and change the filters"></button><img src="icon.svg" width="16" height="16" alt=""><h1 id="title">Find a classic Mac emulator</h1></header>
 <form id="f">
  <div class="top">
   <div><label class="lab" for="host">Host OS</label><select id="host" name="host"></select></div>
