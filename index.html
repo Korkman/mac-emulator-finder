@@ -320,7 +320,8 @@ $('f').addEventListener('change',e=>{const t=e.target;
  else if(t.dataset.need){S.needs=[...$('needs').querySelectorAll(':checked')].map(x=>x.dataset.need);marks()}
  else S[t.id]=t.type==='checkbox'?t.checked:t.value;
  draw()});
-$('reset').onclick=()=>{S={...START,host:S.host,arch:S.arch,mac:S.mac};controls();draw()};
+// Back to how the page opens on the first visit, so the address must not hold another system either
+$('reset').onclick=()=>{S={...START,...found};controls();draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}};
 addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}step(inHash())});
 (async()=>{
  try{const r=await fetch('emulators.csv');if(!r.ok)throw 0;E=csv(await r.text())}
