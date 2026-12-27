@@ -1,6 +1,16 @@
 # Mac emulator finder
 
-`index.html` is the comparison page, published with GitHub Pages at <https://korkman.github.io/macemu-appimage-builder/>. It reads everything from `emulators.csv` when it is opened, so there is nothing to build.
+**[Open the finder](https://korkman.github.io/mac-emulator-finder/)**
+
+It compares emulators of classic Macs, both 68k and PowerPC, for Windows, macOS, Linux, Haiku, iPhone and iPad, web browsers and computers without a system. Choose your computer and the features you need, and it shows the emulators which have them, side by side.
+
+## Corrections
+Something is wrong, outdated or missing? Please open an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or a pull request which changes `emulators.csv`. A link to where it is documented helps a lot.
+
+The values come from the documentation and partly from the source code of the emulators.
+
+## How it works
+`index.html` is the whole page. It reads everything from `emulators.csv` when it is opened, so there is nothing to build. GitHub Pages publishes both from the branch `main`.
 
 To try it locally, run `python3 -m http.server` in this directory and open <http://localhost:8000/>. Opening the file directly does not work, because browsers do not let it load the CSV file then.
 
@@ -18,3 +28,6 @@ One line per emulator, in the order of the columns on the page.
 - `note`: shown in the popup at the name, below the links. `**bold**` and `[links](https://...)` work.
 
 If a value differs by system, processor or kind of Mac, add the exceptions after the general value: `yes; linux: no; macos+aarch64: partly`. The value with the most fitting conditions counts.
+
+## License
+[GNU General Public License, version 3](LICENSE)
