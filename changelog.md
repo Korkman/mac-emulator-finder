@@ -5,7 +5,6 @@
 - **Ptolemy-Ports p9** is the first one for the Raspberry Pi 5, and **p11** takes disks as well as CDs while it runs.
 - **POM68K 0.3.7** has a JIT for the 68030, too.
 - **sdlmac2** (source code of 2026-12-30, it has no releases) has internet access on the Mac II.
-- New on this page: this list of changes.
 
 ## 2026-12-27
-- First version of this page, with 54 emulators.
+- First version of the list, with 54 emulators.

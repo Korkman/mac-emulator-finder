@@ -41,6 +41,7 @@ select{width:100%;padding:0 30px 0 10px;line-height:24px;appearance:none;backgro
 #show:active{box-shadow:inset 1px 1px #444,0 0 0 1px #eee,0 0 0 3px #aaa,0 0 0 4px #000}
 #show:focus-visible{outline-offset:5px}
 #show:disabled{color:#888;background:var(--face);border-color:#888;box-shadow:0 0 0 1px #eee,0 0 0 3px #ccc,0 0 0 4px #888}
+#all:disabled{color:#888}
 input{appearance:none;flex:none;width:15px;height:15px;margin:0;border:1px solid #000;background:#eee center/15px no-repeat;box-shadow:inset 1px 1px #fff,inset -1px -1px #bbb}
 input[type=radio]{border-radius:50%}
 input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' shape-rendering='crispEdges'%3E%3Cpath d='M3 7l3 4 6-8' fill='none' stroke='%23000' stroke-width='2' shape-rendering='auto'/%3E%3C/svg%3E")}
@@ -120,7 +121,7 @@ tr.need th,tr.need td{background:#ccf}
   <label><input type="checkbox" id="diff"> Show only rows that differ</label>
  </div>
 </form>
-<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" class="pop" id="changes" data-info="changes" hidden>Changes…</button><button type="button" id="reset">Reset</button><button type="submit" form="f" id="show" disabled>Show emulators</button></div>
+<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" class="pop" id="changes" data-info="changes" hidden>Updates</button><button type="button" id="reset">Reset</button><button type="button" id="all" disabled>List all</button><button type="submit" form="f" id="show" disabled>Show matches</button></div>
 <div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a><label class="pick">View <select id="view"><option value="table">Table</option><option value="list">List</option></select></label><label class="pick">Sort by <select id="sort"><option value="ticks">Most features</option><option value="activity">Last activity</option><option value="name">Name</option></select></label></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Emulators"><table id="t"></table></div>
 </main>
@@ -145,7 +146,7 @@ const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],pp
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
 const START={host:'linux',arch:'x86_64',mac:'any',os:'',kind:'',ease:'',maturity:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false,sort:'ticks',view:'table'};
-const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? not checked yet\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
+const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? unknown\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nAll of them can open programs of your choice. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists more.\n\nCreated by [Korkman](https://github.com/Korkman) and Claude AI.',
 kind:'**Hardware:** the emulator recreates real models. Such emulators run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS:** the emulator replaces parts of the Mac with its own code, like BasiliskII and SheepShaver. This makes it fast and easy to use.\n\n**App:** the emulator starts single programs directly, without a ROM or Mac OS, because it replaces all of Mac OS with its own code. Not every program works.',
 jit:"**JIT** translates the Mac's program code for your processor, which is much faster than interpreting it.",
@@ -295,7 +296,7 @@ function draw(){closePop();
  const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,S.maturity,S.active,!S.extra&&!wantsExtra(),!source()].filter(Boolean).length+S.needs.length;
  $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
  const near=all.filter(e=>miss.get(e)?.length===1&&!EXTRA.includes(miss.get(e)[0][0])).slice(0,4);
- $('near').textContent=near.length?'Almost: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'not checked':'lacks'}: ${label(c)})`}).join(', '):'';
+ $('near').textContent=near.length?'Almost: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'unknown':'lacks'}: ${label(c)})`}).join(', '):'';
  $('t').className=S.view==='list'&&fit.length?'list':'';
  let h=$('t').className?list(fit):'<thead><tr><th scope="col">Feature<button type="button" class="i pop" data-info="symbols" aria-label="Meaning of the symbols">i</button></th>'+fit.map(e=>`<th scope="col">${head(e)}</th>`).join('')+'</tr></thead><tbody>';
  if($('t').className);
@@ -310,14 +311,14 @@ function draw(){closePop();
   if(part)h+=(g?`<tr class="g"><th scope="rowgroup">${g}</th><td colspan="${fit.length}"></td></tr>`:'')+part}
  else h+='<tr><td style="max-width:none;text-align:left">'+(all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';
- try{localStorage.setItem(KEY,JSON.stringify({...S,host:undefined,arch:undefined}))}catch{}}
+ try{localStorage.setItem(KEY,JSON.stringify({...S,...own,host:undefined,arch:undefined}))}catch{}}
 // The popup opens below or above its button, whichever side has more room.
 let opener=null;
 const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
 document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)return;const again=b===opener;closePop();if(again)return;
  const p=$('pop'),r=b.getBoundingClientRect(),low=r.top>innerHeight/2;
  const e1=E.find(x=>x.name===(b.dataset.name||b.dataset.cell&&$('t').rows[0].cells[b.closest('td').cellIndex].firstChild.dataset.name)),c=b.dataset.cell;
- $('ptitle').textContent=e1?e1.name+(c?': '+label(c):''):{about:'About',changes:'Changes',symbols:'Symbols',kind:'Level'}[b.dataset.info]||label(b.dataset.info);
+ $('ptitle').textContent=e1?e1.name+(c?': '+label(c):''):{about:'About',changes:'Updates to the emulators',symbols:'Symbols',kind:'Level'}[b.dataset.info]||label(b.dataset.info);
  $('body').innerHTML=c?full(e1,c):e1?about(e1):md(INFO[b.dataset.info]);
  p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
  p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
@@ -337,9 +338,12 @@ $('pop').firstChild.addEventListener('pointerdown',e=>{if(e.target.closest('.clo
 for(const x of[window,$('f'),document.querySelector('.scroll')])x.addEventListener('scroll',closePop,{passive:true});
 // The address holds the system and the step, so that Back, reload and links work
 const main=document.querySelector('main');
-const link=(how='replaceState')=>{try{history[how](null,'',`#${S.host}-${ID[S.arch]}-${S.mac}${main.classList.contains('table')?'-table':''}`)}catch{}};
+const link=(how='replaceState',state=null)=>{try{history[how](state,'',`#${S.host}-${ID[S.arch]}-${S.mac}${main.classList.contains('table')?'-table':''}`)}catch{}};
 function step(table){closePop();main.classList.toggle('table',table);$('title').textContent=table?'Classic Mac emulators':'Find a classic Mac emulator';(table?document.querySelector('.scroll'):$('host')).focus({preventScroll:true})}
 const inHash=()=>location.hash.endsWith('-table');
+// "List all" has a view and order of its own. They are kept in the history only, for Back and reload, and the visitor's own ones return afterwards
+let own=null;
+function views(v){if(own)Object.assign(S,own);own=v?.view?{sort:S.sort,view:S.view}:null;if(own)Object.assign(S,{sort:v.sort,view:v.view})}
 function fromHash(){const[h,a,m]=location.hash.slice(1).split('-'),arch=Object.keys(ID).find(k=>ID[k]===a);
  if(h!=='any'&&!HOSTS[h]||EXTRA.includes(h)||!arch)return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
 // Browsers tell little about the CPU, and some of it is wrong, so the name of the graphics chip helps
@@ -354,8 +358,8 @@ async function detect(){const n=navigator,u=n.userAgent+' '+n.platform;let arch;
  return{host,arch}}
 
 $('f').addEventListener('submit',e=>{e.preventDefault();if($('show').disabled)return;step(true);link('pushState')});
-$('change').onclick=$('back').onclick=e=>{e.preventDefault();step(false);link('pushState')};
-for(const k of['sort','view'])$(k).onchange=e=>{S[k]=e.target.value;draw();document.querySelector('.scroll').scrollTo(0,0)};
+$('change').onclick=$('back').onclick=e=>{e.preventDefault();if(own){views();controls();draw()}step(false);link('pushState')};
+for(const k of['sort','view'])$(k).onchange=e=>{S[k]=e.target.value;if(own)link('replaceState',{sort:S.sort,view:S.view});draw();document.querySelector('.scroll').scrollTo(0,0)};
 // As in the Finder, a click on the head of a column sorts by it
 $('t').addEventListener('click',e=>{const k=e.target.dataset.sort;if(!k)return;$('sort').value=k;$('sort').onchange({target:$('sort')});$('t').querySelector(`[data-sort=${k}]`).focus({preventScroll:true})});
 $('f').addEventListener('change',e=>{const t=e.target;
@@ -365,7 +369,9 @@ $('f').addEventListener('change',e=>{const t=e.target;
  draw()});
 // Back to how the page opens on the first visit, so the address must not hold another system either
 $('reset').onclick=()=>{S={...START,...found};controls();draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}};
-addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}step(inHash())});
+// No filters at all, not even the detected system, and straight to the list
+$('all').onclick=()=>{S={...START,host:'any',arch:'any',active:'',source:true,sort:S.sort,view:S.view};const v={sort:'name',view:'list'};views(v);controls();draw();link();document.querySelector('.scroll').scrollTo(0,0);step(true);link('pushState',v)};
+addEventListener('hashchange',()=>{fromHash();views(inHash()&&history.state);controls();draw();step(inHash())});
 // The changelog is not essential: without it, its button stays hidden
 fetch('changelog.md',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{INFO.changes=t.trim().replace(/\r/g,'').replace(/^## (.*)$/gm,'**$1**').replace(/^- /gm,'• ');$('changes').hidden=false}).catch(()=>{});
 (async()=>{
@@ -373,6 +379,6 @@ fetch('changelog.md',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject())
  catch{$('count').textContent='The list could not be loaded. Please reload the page.';return}
  let saved;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
  found=await detect();S={...S,...saved,...found};
- fromHash();
- controls();draw();if(inHash())step(true);document.body.dataset.ready=1})();
+ fromHash();views(inHash()&&history.state);
+ controls();draw();$('all').disabled=false;if(inHash())step(true);document.body.dataset.ready=1})();
 }</script></body></html>
