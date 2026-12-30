@@ -10,7 +10,7 @@ Something is wrong, outdated or missing? Please open an [issue](https://github.c
 The values come from the documentation and partly from the source code of the emulators.
 
 ## How it works
-`index.html` is the whole page. It reads everything from `emulators.csv` when it is opened, so there is nothing to build. GitHub Pages publishes both from the branch `main`.
+`index.html` is the whole page. It reads the emulators from `emulators.csv` and the list behind the button "Changes…" from `changelog.md` when it is opened, so there is nothing to build. GitHub Pages publishes all of them from the branch `main`.
 
 To try it locally, run `python3 -m http.server` in this directory and open <http://localhost:8000/>. Opening the file directly does not work, because browsers do not let it load the CSV file then.
 
@@ -30,6 +30,9 @@ One line per emulator. Their order does not matter, the page sorts them. An emul
 - `note`: shown in the popup at the name, below the links. `**bold**` and `[links](https://...)` work.
 
 If a value differs by system, processor or kind of Mac, add the exceptions after the general value: `yes; linux: no; macos+aarch64: partly`. The value with the most fitting conditions counts.
+
+## changelog.md
+What visitors of the page should know about: new emulators, changed features and new functions of the page, but not mere updates of `last_activity`. The newest day comes first, as `## 2026-12-30`, followed by one line per change which starts with `- `. Name the version of the emulator which brought the change, or the date of the source code if it has no releases. `**bold**` and `[links](https://...)` work.
 
 ## License
 [GNU General Public License, version 3](LICENSE)

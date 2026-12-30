@@ -96,7 +96,7 @@ tr.need th,tr.need td{background:#ccf}
 @media(pointer:coarse){button,select,label:has(input),.seg{min-height:38px}.i,.close,.name{min-height:0}#body li a{padding:8px 0}.bar a{padding:9px 0}.close::after{inset:-16px}
  /* Firefox gives a tap on something without the hand cursor to the nearest checkbox */
  #must{position:relative}summary{cursor:pointer}summary::after{content:"";position:absolute;top:-17px;left:0;right:0;height:37px}.chips{margin-top:4px}}
-@media(max-width:600px){main{padding:0 3px 3px}form{padding:10px}#count{flex-basis:100%}#show{flex:1}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}
+@media(max-width:600px){main{padding:0 3px 3px}form{padding:10px}#count{flex-basis:100%}#show{flex:1 0 auto}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}
  .list tbody th,.list thead th:first-child{min-width:0;width:27vw;max-width:none;padding:6px;overflow-wrap:normal}.list thead th:first-child{padding:0}.list th .name{font-size:13px;white-space:normal;text-align:left}.list td,.list td:last-child{min-width:0;padding:6px;font-size:13px;white-space:normal}.list td span,.list thead button{white-space:normal}.list thead button{padding:3px 6px;font-size:13px;text-align:left}}
 </style></head><body>
 <main>
@@ -120,7 +120,7 @@ tr.need th,tr.need td{background:#ccf}
   <label><input type="checkbox" id="diff"> Show only rows that differ</label>
  </div>
 </form>
-<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" id="reset">Reset</button><button type="submit" form="f" id="show" disabled>Show emulators</button></div>
+<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" class="pop" id="changes" data-info="changes" hidden>Changes…</button><button type="button" id="reset">Reset</button><button type="submit" form="f" id="show" disabled>Show emulators</button></div>
 <div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a><label class="pick">View <select id="view"><option value="table">Table</option><option value="list">List</option></select></label><label class="pick">Sort by <select id="sort"><option value="ticks">Most features</option><option value="activity">Last activity</option><option value="name">Name</option></select></label></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Emulators"><table id="t"></table></div>
 </main>
@@ -317,7 +317,7 @@ const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
 document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)return;const again=b===opener;closePop();if(again)return;
  const p=$('pop'),r=b.getBoundingClientRect(),low=r.top>innerHeight/2;
  const e1=E.find(x=>x.name===(b.dataset.name||b.dataset.cell&&$('t').rows[0].cells[b.closest('td').cellIndex].firstChild.dataset.name)),c=b.dataset.cell;
- $('ptitle').textContent=e1?e1.name+(c?': '+label(c):''):{about:'About',symbols:'Symbols',kind:'Level'}[b.dataset.info]||label(b.dataset.info);
+ $('ptitle').textContent=e1?e1.name+(c?': '+label(c):''):{about:'About',changes:'Changes',symbols:'Symbols',kind:'Level'}[b.dataset.info]||label(b.dataset.info);
  $('body').innerHTML=c?full(e1,c):e1?about(e1):md(INFO[b.dataset.info]);
  p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
  p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
@@ -366,6 +366,8 @@ $('f').addEventListener('change',e=>{const t=e.target;
 // Back to how the page opens on the first visit, so the address must not hold another system either
 $('reset').onclick=()=>{S={...START,...found};controls();draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}};
 addEventListener('hashchange',()=>{if(fromHash()){controls();draw()}step(inHash())});
+// The changelog is not essential: without it, its button stays hidden
+fetch('changelog.md',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{INFO.changes=t.trim().replace(/\r/g,'').replace(/^## (.*)$/gm,'**$1**').replace(/^- /gm,'• ');$('changes').hidden=false}).catch(()=>{});
 (async()=>{
  try{const r=await fetch('emulators.csv');if(!r.ok)throw 0;E=csv(await r.text())}
  catch{$('count').textContent='The list could not be loaded. Please reload the page.';return}
