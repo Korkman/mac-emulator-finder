@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Updates the column last_activity of emulators.csv from GitHub.
+"""Updates the columns last_activity and stars of emulators.csv from GitHub.
 
 Looks at every GitHub project in the column "links" and takes the date of the newest commit to its
 default branch or of the newest release. Commits which change nothing but the README do not count.
+The stars are those of the first project, because the main one comes first.
 Dates only move forward, and emulators without a link to GitHub keep theirs.
 
 Usage: update-activity.py [file]. GH_TOKEN raises GitHub's limit of 60 requests per hour.
 """
 import csv, datetime, io, json, os, re, sys, urllib.request
 
-OWN = "korkman/"  # the AppImage builders do not count as activity of the emulator
+OWN = "korkman/"  # the AppImage builders do not count as activity of the emulator, nor do their stars
 TODAY = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
 
 
@@ -44,14 +45,18 @@ def main():
     with open(path, encoding="utf-8", newline="") as f:
         text = f.read()
     rows = list(csv.reader(io.StringIO(text)))
-    links, activity = rows[0].index("links"), rows[0].index("last_activity")
-    failed, cache = [], {}
+    links, activity, stars = (rows[0].index(c) for c in ("links", "last_activity", "stars"))
+    failed, cache, counts = [], {}, {}
     for row in rows[1:]:
         before = row[activity]
-        for repo in dict.fromkeys(re.findall(r"https://github\.com/([\w.-]+/[\w.-]+)", row[links])):
-            if repo.lower().startswith(OWN):
-                continue
+        repos = [r for r in dict.fromkeys(re.findall(r"https://github\.com/([\w.-]+/[\w.-]+)", row[links]))
+                 if not r.lower().startswith(OWN)]
+        for repo in repos:
             try:
+                if repo == repos[0]:
+                    if repo not in counts:
+                        counts[repo] = str(api(repo)["stargazers_count"])
+                    row[stars] = counts[repo]
                 if repo not in cache:
                     cache[repo] = newest(repo, before)
                 row[activity] = max(row[activity], cache[repo])

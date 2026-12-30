@@ -1,4 +1,4 @@
-# Updates the dates of the last activity in emulators.csv once a month.
+# Updates the dates of the last activity and the GitHub stars in emulators.csv once a month.
 name: Last activity
 
 on:
@@ -20,8 +20,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
-      # Fails if a project cannot be read, for example because it was deleted. The other dates are still saved.
-      - name: Update the dates
+      # Fails if a project cannot be read, for example because it was deleted. The other projects are still saved.
+      - name: Update the dates and stars
         run: python3 update-activity.py
       - name: Commit
         if: ${{ !cancelled() }}
@@ -32,6 +32,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update the last activity" -- emulators.csv
+          git commit -m "Update the last activity and the stars" -- emulators.csv
           git pull --rebase
           git push

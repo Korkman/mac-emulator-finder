@@ -72,7 +72,7 @@ tbody th{background:var(--face)}thead th:first-child{z-index:3}
 tr.g th{font-weight:700;background:var(--frame)}tr.g td{background:var(--frame)}
 tr.need th,tr.need td{background:#ccf}
 /* The list view: one line per emulator, the column it is sorted by is darker */
-.list td{text-align:left;max-width:none;line-height:1.5}.list td:last-child{white-space:nowrap;min-width:0}.list thead th{padding:0;text-align:left}.list tbody th{min-width:170px}.list .name{white-space:nowrap}
+.list td{text-align:left;max-width:none;line-height:1.5}.list td.last_activity,.list td.active_since,.list td.stars{white-space:nowrap;min-width:0}.list td.stars{text-align:right}.list td.features{min-width:min(260px,34vw)}.list td .var,.list td b{font-size:14px}.list td small{display:inline;margin-left:5px;font-size:13px}.list thead span{display:block;padding:3px 10px;font-weight:400;white-space:nowrap}#cols{min-height:20px;padding:0 10px;font-size:12px}#body .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.list thead th{padding:0;text-align:left}.list tbody th{min-width:170px}.list .name{white-space:nowrap}
 .list thead button{width:100%;min-height:26px;padding:3px 10px;justify-content:flex-start;border:0;background:none;box-shadow:none;white-space:nowrap}.list [aria-sort]{background:#bbb}
 .list td span{white-space:nowrap}.list mark{background:#ccf;color:inherit;box-shadow:0 0 0 2px #ccf}
 .name{display:inline;min-height:0;padding:3px 0;border:0;background:none;box-shadow:none;font:700 14px/1.3 var(--ui);text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
@@ -98,7 +98,7 @@ tr.need th,tr.need td{background:#ccf}
  /* Firefox gives a tap on something without the hand cursor to the nearest checkbox */
  #must{position:relative}summary{cursor:pointer}summary::after{content:"";position:absolute;top:-17px;left:0;right:0;height:37px}.chips{margin-top:4px}}
 @media(max-width:600px){main{padding:0 3px 3px}form{padding:10px}#count{flex-basis:100%}#show{flex:1 0 auto}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}
- .list tbody th,.list thead th:first-child{min-width:0;width:27vw;max-width:none;padding:6px;overflow-wrap:normal}.list thead th:first-child{padding:0}.list th .name{font-size:13px;white-space:normal;text-align:left}.list td,.list td:last-child{min-width:0;padding:6px;font-size:13px;white-space:normal}.list td span,.list thead button{white-space:normal}.list thead button{padding:3px 6px;font-size:13px;text-align:left}}
+ .list tbody th,.list thead th:first-child{min-width:0;width:27vw;max-width:none;padding:6px;overflow-wrap:normal}.list thead th:first-child{padding:0}.list th .name{font-size:13px;white-space:normal;text-align:left}.list td.features{min-width:28vw}.list td,.list td.last_activity,.list td.active_since,.list td.stars{min-width:0;padding:6px;font-size:13px;white-space:normal}.list td span,.list thead button,.list thead span{white-space:normal}.list thead button,.list thead span{padding:3px 6px;font-size:13px;text-align:left}}
 </style></head><body>
 <main>
 <header class="tb"><button type="button" class="close" id="back" aria-label="Close the table and change the filters"></button><img src="icon.svg" width="16" height="16" alt=""><h1 id="title">Find a classic Mac emulator</h1></header>
@@ -122,7 +122,7 @@ tr.need th,tr.need td{background:#ccf}
  </div>
 </form>
 <div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" class="pop" id="changes" data-info="changes" hidden>Updates</button><button type="button" id="reset">Reset</button><button type="button" id="all" disabled>List all</button><button type="submit" form="f" id="show" disabled>Show matches</button></div>
-<div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a><label class="pick">View <select id="view"><option value="table">Table</option><option value="list">List</option></select></label><label class="pick">Sort by <select id="sort"><option value="ticks">Most features</option><option value="activity">Last activity</option><option value="name">Name</option></select></label></div>
+<div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a><label class="pick">View <select id="view"><option value="table">Table</option><option value="list">List</option></select></label><button type="button" class="pop" id="cols" data-info="columns" hidden>Columns</button><label class="pick">Sort by <select id="sort"><option value="ticks">Most features</option><option value="activity">Last activity</option><option value="stars">GitHub stars</option><option value="since">Active since</option><option value="name">Name</option></select></label></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Emulators"><table id="t"></table></div>
 </main>
 <div id="pop" popover="manual" role="dialog" aria-labelledby="ptitle"><div class="tb"><button type="button" class="close" aria-label="Close"></button><span id="ptitle"></span></div><div id="body"></div></div>
@@ -130,11 +130,11 @@ tr.need th,tr.need td{background:#ccf}
 const $=i=>document.getElementById(i),KEY='mac-emulator-finder-7';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
-const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}],android:['Android, ChromeOS',{}]};
-const EXTRA=['web','bare']; // have a checkbox instead of an entry in "Host OS". Android has no emulators of its own and is only listed there.
+const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],android:['Android, ChromeOS',{any:'Any'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}]};
+const EXTRA=['web','bare']; // have a checkbox. "Host OS" lists only Baremetal, too, for a computer without a system.
 const CPU={x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'};
 const SHORT={x86_64:'x86-64',i386:'x86 32-bit',aarch64:'ARM64',arm32:'ARM 32-bit',any:'any CPU','68k':'68k',ppc:'PowerPC'};
-const FACTS=[['available_as','Available as'],['kind','Level'],['ease_of_use','Ease of use'],['maturity','Maturity'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models'],['last_activity','Last activity']];
+const FACTS=[['available_as','Available as'],['kind','Level'],['ease_of_use','Ease of use'],['maturity','Maturity'],['hosts','Host OS'],['cpus','Host CPU'],['macs','Mac'],['mac_os','Mac OS'],['mac_os_x','Mac OS X','ppc'],['models','Models'],['active_since','Active since'],['last_activity','Last activity'],['stars','GitHub stars']];
 // column, label, and the kind of Mac if the row makes sense for only one
 const GROUPS=[['',FACTS],
 ['Sharing with your computer',[['shared_folder','Shared folder'],['clipboard','Clipboard'],['internet','Internet without setup'],['insert_disks','Insert disks while running']]],
@@ -145,7 +145,7 @@ const GROUPS=[['',FACTS],
 const OS={'68k':[['6','System 6 or older'],['7','System 7'],['8','Mac OS 8']],ppc:[['7','System 7'],['8','Mac OS 8'],['9','Mac OS 9'],['x','Mac OS X']]};
 OS.any=[OS['68k'][0],...OS.ppc];
 const ID={x86_64:'x64',aarch64:'arm64',i386:'x86',arm32:'arm32',any:'any'};
-const START={host:'linux',arch:'x86_64',mac:'any',os:'',kind:'',ease:'',maturity:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false,sort:'ticks',view:'table'};
+const START={host:'linux',arch:'x86_64',mac:'any',os:'',kind:'',ease:'',maturity:'',active:'60',needs:[],part:true,extra:true,source:null,diff:false,sort:'ticks',view:'table',cols:['features','stars','last_activity']};
 const INFO={symbols:'✓ yes\n◐ partly\n– no or not documented\n? unknown\nempty: does not apply\n\nDotted lines: click for details, for example where ✓ / – depends on your system.',
 about:'This list is based on the documentation and partly on the source code of the emulators as of December 2026. Corrections to [the data](https://github.com/Korkman/mac-emulator-finder/blob/main/emulators.csv) are welcome as an [issue](https://github.com/Korkman/mac-emulator-finder/issues) or pull request.\n\nAll of them can open programs of your choice. The [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum lists more.\n\nCreated by [Korkman](https://github.com/Korkman) and Claude AI.',
 kind:'**Hardware:** the emulator recreates real models. Such emulators run more versions of Mac OS and act more like the original, but often need more setup.\n\n**OS:** the emulator replaces parts of the Mac with its own code, like BasiliskII and SheepShaver. This makes it fast and easy to use.\n\n**App:** the emulator starts single programs directly, without a ROM or Mac OS, because it replaces all of Mac OS with its own code. Not every program works.',
@@ -160,10 +160,12 @@ printer:'**Built-in printer:** where it says PDF or PNG, pages are saved or open
 ease_of_use:'**GUI:** you choose disks and settings in a window, a menu or a web page. Usually there is a config file as well.\n**Configfile:** you have to write a text file. Some of these can also be set up on the command line.\n**CLI only:** you have to write a command line.\n\nBuilding from source comes on top of that and has a filter of its own.',
 maturity:'**Experimental:** its author calls it a test version, such as alpha, beta or work in progress, or it is still at a low version number or without a regular release.\n**Young:** it has regular releases, but only for less than a year.\n**Mature:** it has been around for more than a year and is past the test versions.\n\nThis says nothing about how good an emulator is. Some experimental ones can do more than mature ones, but expect more bugs and changes.',
 insert_disks:'**Insert disks while running** means that you can insert images of floppy disks or CDs while Mac OS is running, for example from a menu or by dropping them on the window.',
+active_since:'**Active since** is the first release or the first change to the source code, whichever we found to be older. For a version of another emulator, it is the date when this version was started, not the original.',
+stars:'**GitHub stars** show how many people have marked the project on GitHub, so they say more about how well known it is than how good. New projects have few. The numbers are updated once a month. Emulators which come from the same project have the same number.',
 last_activity:'**Last activity** is the last change to the source code or the last release. The dates are updated once a month. The filter shows the emulators which have changed within the chosen time.'};
 let E=[],S={...START},found={}; // found: the detected host and arch
-// Few people build programs on Windows and iOS, so it is off there unless chosen (null: not chosen)
-const source=()=>S.source??!['windows','ios'].includes(S.host);
+// Few people build programs on Windows, iOS and Android, so it is off there unless chosen (null: not chosen)
+const source=()=>S.source??!['windows','ios','android'].includes(S.host);
 
 function csv(t){const out=[];let row=[''],q=false;
  for(let i=0;i<t.length;i++){const c=t[i];
@@ -182,9 +184,9 @@ function get(e,col,at){let best=-1,v='';
  return v.trim()}
 const build=(e,at)=>get(e,at[0],at).split(/,\s*/).find(x=>x.split(' ')[0]===at[1]);
 // Phones, tablets and Chromebooks cannot start another system, and those for ARM only start on a Raspberry Pi, which usually has Linux
-const boots=(host,a)=>a==='x86_64'?!['ios','android'].includes(host):['any','linux'].includes(host);
+const boots=(host,a)=>host==='bare'||a==='x86_64'?!['ios','android'].includes(host):['any','linux'].includes(host);
 function places(e,host=S.host,arch=S.arch,src=source(),extra=S.extra){const out=[];
- for(const h of[...host==='any'?Object.keys(HOSTS).filter(h=>!EXTRA.includes(h)):[host],...EXTRA.filter(h=>extra||S.needs.includes(h))])for(const a of Object.keys(HOSTS[h][1]))for(const m of e.mac.split(' ')){
+ for(const h of[...host==='any'?Object.keys(HOSTS).filter(h=>!EXTRA.includes(h)):[host],...EXTRA.filter(h=>host!=='bare'&&(extra||S.needs.includes(h)))])for(const a of Object.keys(HOSTS[h][1]))for(const m of e.mac.split(' ')){
   if(h==='bare'&&!boots(host,a)||arch!=='any'&&a!==arch&&a!=='any'||S.mac!=='any'&&m!==S.mac)continue;
   const b=build(e,[h,a,m]);if(b&&(src||!/source/.test(b)))out.push([h,a,m])}
  return out}
@@ -213,7 +215,9 @@ const name=(x,i)=>i?SHORT[x]:HOSTS[x][0];
 function one(e,c,at){
  if(c==='kind')return{hardware:'Hardware',os:'OS',app:'App'}[e[c]];
  if(c==='available_as'){const x=(build(e,at).match(/\((.*)\)/)||[])[1];return x==='source'?'source':get(e,c,at)+(x&&!(x==='32-bit'&&S.arch==='any')?` (${x})`:'')}
- if(c==='last_activity')return new Date(e[c]).toLocaleDateString('en',{month:'short',year:'numeric',timeZone:'UTC'});
+ if(c==='stars')return e[c]?Number(e[c]).toLocaleString('en'):'–';
+ if(c==='active_since'&&e[c].length===4)return e[c]; // only the year is known
+ if(c==='last_activity'||c==='active_since')return new Date(e[c]).toLocaleDateString('en',{month:'short',year:'numeric',timeZone:'UTC'});
  return get(e,c,at)}
 // Returns [[value, where], ...], with as little detail about where as the values need
 function values(e,c){
@@ -244,8 +248,8 @@ function cell(e,c){
 const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}" aria-haspopup="dialog">${esc(e.name)}</button>`;
 // Not needed if the filters leave only one
 const single=c=>c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any';
-// The first rows of the table, for the popup in the list view, which does not show them
-const facts=e=>'<dl>'+rowsFor()[0][1].filter(([c])=>c!=='last_activity'&&!single(c)).map(([c,l])=>[l,full(e,c)]).filter(x=>x[1]).map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')+'</dl>';
+// The first rows of the table, for the popup in the list view, except those which it shows as columns
+const facts=e=>'<dl>'+rowsFor()[0][1].filter(([c])=>!S.cols.includes(c)&&!single(c)).map(([c,l])=>[l,full(e,c)]).filter(x=>x[1]).map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')+'</dl>';
 // The popup of an emulator: "label URL; label URL" as a list, the facts or what it is available as if that differs, then the note
 const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(S.view==='list'?facts(e):values(e,'available_as').length>1?`<p><b>Available as:</b></p>${full(e,'available_as')}`:'')+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
@@ -253,7 +257,7 @@ const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option 
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
 
 function tidy(){ // keeps the choices valid for each other
- if(S.host!=='any'&&!HOSTS[S.host]||EXTRA.includes(S.host))S.host='any';
+ if(S.host!=='any'&&!HOSTS[S.host]||S.host==='web')S.host='any';
  if(!cpus()[S.arch]||Object.keys(cpus()).length<2)S.arch='any';
  if(!OS[S.mac])S.mac='any';
  if(!['hardware','os','app'].includes(S.kind))S.kind='';
@@ -262,12 +266,13 @@ function tidy(){ // keeps the choices valid for each other
  if(!OS[S.mac].some(o=>o[0]===S.os))S.os='';
  const ok=rowsFor().slice(1).flatMap(g=>g[1].map(r=>r[0]));S.needs=S.needs.filter(n=>ok.includes(n));
  if(!['','6','12','24','36','48','60'].includes(S.active))S.active='60';
- if(!['ticks','activity','name'].includes(S.sort))S.sort='ticks';
- if(!['table','list'].includes(S.view))S.view='table'}
+ if(!['ticks','activity','stars','since','name'].includes(S.sort))S.sort='ticks';
+ if(!['table','list'].includes(S.view))S.view='table';
+ S.cols=Array.isArray(S.cols)?COLUMNS.map(c=>c[0]).filter(c=>S.cols.includes(c)):START.cols}
 const infoButton=(c,l)=>INFO[c]?`<button type="button" class="i pop" data-info="${c}" aria-label="About: ${l}">i</button>`:'';
 function controls(){tidy();
  const a=Object.entries(cpus());
- options('host',Object.entries(HOSTS).filter(([k])=>!EXTRA.includes(k)&&(k!=='android'||[S.host,found.host].includes(k))).map(([k,v])=>[k,v[0]]));
+ options('host',Object.entries(HOSTS).filter(([k])=>k!=='web').map(([k,v])=>[k,v[0]]));
  $('archs').style.display=a.length>1?'':'none';options('arch',a);
  $('mac').innerHTML=radios('mac',[['68k','68k'],['ppc','PowerPC']]);
  $('os').innerHTML='<option value="">Any version</option>'+OS[S.mac].map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
@@ -281,23 +286,28 @@ const marks=()=>{$('extra').disabled=wantsExtra();$('extra').checked=wantsExtra(
 // The number of rows with a tick in the table
 const ticks=e=>{const ps=places(e);return rowsFor().flatMap(g=>g[1]).filter(([c])=>c in e&&!EXTRA.includes(c)&&ps.some(at=>level(e,c,at)==='yes')).length};
 // Emulators which are equal in the chosen order follow the other ones: ticks, last activity, name
-function sorted(l){const n=new Map(l.map(e=>[e,ticks(e)])),by={ticks:(a,b)=>n.get(b)-n.get(a),activity:(a,b)=>b.last_activity.localeCompare(a.last_activity),name:(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'})};
+function sorted(l){const n=new Map(l.map(e=>[e,ticks(e)])),by={ticks:(a,b)=>n.get(b)-n.get(a),activity:(a,b)=>b.last_activity.localeCompare(a.last_activity),stars:(a,b)=>(b.stars||-1)-(a.stars||-1),since:(a,b)=>a.active_since.localeCompare(b.active_since),name:(a,b)=>a.name.localeCompare(b.name,'en',{sensitivity:'base'})};
  return l.sort((a,b)=>by[S.sort](a,b)||by.ticks(a,b)||by.activity(a,b)||by.name(a,b))}
 // The list view: the features with a tick first, then the partly supported ones
-const COLUMNS=[['name','Name'],['ticks','Features'],['activity','Last activity']];
+// Its columns besides the name, with the order that a click on the head chooses. The button "Columns" shows and hides them.
+const LAST=['active_since','last_activity','stars'];
+const COLUMNS=[['features','Features','ticks'],...FACTS.filter(([c])=>!LAST.includes(c)),['active_since','Active since','since'],['stars','Stars','stars'],['last_activity','Last activity','activity']].map(([c,l,s])=>[c,l,LAST.includes(c)||c==='features'?s:'']);
+const picker=()=>'<div class="cols">'+COLUMNS.map(([c,l])=>`<label><input type="checkbox" data-col="${c}" ${S.cols.includes(c)?'checked':''}>${l}</label>`).join('')+'</div>';
 function list(fit){const rows=rowsFor().flatMap(g=>g[1]).filter(([c])=>c in E[0]&&!EXTRA.includes(c));
- return'<thead><tr>'+COLUMNS.map(([k,l])=>`<th scope="col"${S.sort===k?` aria-sort="${k==='name'?'ascending':'descending'}"`:''}><button type="button" data-sort="${k}">${l}</button></th>`).join('')+'</tr></thead><tbody>'+fit.map(e=>{
+ const cols=COLUMNS.filter(([c])=>S.cols.includes(c));
+ return'<thead><tr>'+[['name','Name','name'],...cols].map(([,l,k])=>`<th scope="col"${S.sort===k?` aria-sort="${['name','since'].includes(k)?'ascending':'descending'}"`:''}>${k?`<button type="button" data-sort="${k}">${l}</button>`:`<span>${l}</span>`}</th>`).join('')+'</tr></thead><tbody>'+fit.map(e=>{
   const ps=places(e),has=v=>rows.filter(([c])=>ps.some(at=>level(e,c,at)===v)),yes=has('yes'),part=has('part').filter(r=>!yes.includes(r));
   const item=(r,m)=>{const t=`<span>${m}${r[1]}</span>`;return S.needs.includes(r[0])?`<mark>${t}</mark>`:t};
-  return`<tr><th scope="row">${head(e)}</th><td>${[...yes.map(r=>item(r,'')),...part.map(r=>item(r,'◐ '))].join(', ')||'<span class="no">?</span>'}</td><td>${one(e,'last_activity')}</td></tr>`}).join('')}
-function draw(){closePop();
+  const features=()=>[...yes.map(r=>item(r,'')),...part.map(r=>item(r,'◐ '))].join(', ')||'<span class="no">?</span>';
+  return`<tr><th scope="row">${head(e)}</th>${cols.map(([c])=>`<td class="${c}">${c==='features'?features():LAST.includes(c)?one(e,c):full(e,c)}</td>`).join('')}</tr>`}).join('')}
+function draw(keep){if(!keep)closePop();
  const all=sorted(E.filter(e=>places(e,S.host,S.arch,true,true).length)),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
- $('count').textContent=`${fit.length} of ${all.length} emulators match`;$('show').disabled=!fit.length;
+ $('count').textContent=`${fit.length} of ${E.length} emulators match`;$('show').disabled=!fit.length;
  const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,S.maturity,S.active,!S.extra&&!wantsExtra(),!source()].filter(Boolean).length+S.needs.length;
  $('sum').textContent=`${fit.length} emulator${fit.length===1?'':'s'}, ${n||'no'} filter${n===1?'':'s'} applied`;
  const near=all.filter(e=>miss.get(e)?.length===1&&!EXTRA.includes(miss.get(e)[0][0])).slice(0,4);
  $('near').textContent=near.length?'Almost: '+near.map(e=>{const[c,l]=miss.get(e)[0];return`${e.name} (${l==='unknown'?'unknown':'lacks'}: ${label(c)})`}).join(', '):'';
- $('t').className=S.view==='list'&&fit.length?'list':'';
+ $('t').className=S.view==='list'&&fit.length?'list':'';$('cols').hidden=S.view!=='list';
  let h=$('t').className?list(fit):'<thead><tr><th scope="col">Feature<button type="button" class="i pop" data-info="symbols" aria-label="Meaning of the symbols">i</button></th>'+fit.map(e=>`<th scope="col">${head(e)}</th>`).join('')+'</tr></thead><tbody>';
  if($('t').className);
  else if(fit.length)for(const[g,rs]of rowsFor()){
@@ -318,8 +328,8 @@ const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
 document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)return;const again=b===opener;closePop();if(again)return;
  const p=$('pop'),r=b.getBoundingClientRect(),low=r.top>innerHeight/2;
  const e1=E.find(x=>x.name===(b.dataset.name||b.dataset.cell&&$('t').rows[0].cells[b.closest('td').cellIndex].firstChild.dataset.name)),c=b.dataset.cell;
- $('ptitle').textContent=e1?e1.name+(c?': '+label(c):''):{about:'About',changes:'Updates to the emulators',symbols:'Symbols',kind:'Level'}[b.dataset.info]||label(b.dataset.info);
- $('body').innerHTML=c?full(e1,c):e1?about(e1):md(INFO[b.dataset.info]);
+ $('ptitle').textContent=e1?e1.name+(c?': '+label(c):''):{about:'About',changes:'Updates to the emulators',symbols:'Symbols',columns:'Columns',kind:'Level'}[b.dataset.info]||label(b.dataset.info);
+ $('body').innerHTML=c?full(e1,c):e1?about(e1):b.id==='cols'?picker():md(INFO[b.dataset.info]);
  p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
  p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
  p.showPopover();opener=b;
@@ -335,7 +345,8 @@ $('pop').querySelector('.close').onclick=shut;
 $('pop').firstChild.addEventListener('pointerdown',e=>{if(e.target.closest('.close'))return;const p=$('pop'),t=e.currentTarget,r=p.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
  t.setPointerCapture(e.pointerId);t.onpointermove=m=>{p.style.bottom='auto';p.style.left=Math.max(40-r.width,Math.min(innerWidth-40,m.clientX-x))+'px';p.style.top=Math.max(0,Math.min(innerHeight-16,m.clientY-y))+'px'};
  t.onpointerup=t.onpointercancel=()=>{t.onpointermove=null}});
-for(const x of[window,$('f'),document.querySelector('.scroll')])x.addEventListener('scroll',closePop,{passive:true});
+for(const x of[window,$('f'),document.querySelector('.scroll')])x.addEventListener('scroll',()=>{if(opener!==$('cols'))closePop()},{passive:true}); // the list may scroll when its columns change
+$('body').addEventListener('change',()=>{S.cols=[...$('body').querySelectorAll(':checked')].map(x=>x.dataset.col);draw(true)});
 // The address holds the system and the step, so that Back, reload and links work
 const main=document.querySelector('main');
 const link=(how='replaceState',state=null)=>{try{history[how](state,'',`#${S.host}-${ID[S.arch]}-${S.mac}${main.classList.contains('table')?'-table':''}`)}catch{}};
@@ -345,7 +356,7 @@ const inHash=()=>location.hash.endsWith('-table');
 let own=null;
 function views(v){if(own)Object.assign(S,own);own=v?.view?{sort:S.sort,view:S.view}:null;if(own)Object.assign(S,{sort:v.sort,view:v.view})}
 function fromHash(){const[h,a,m]=location.hash.slice(1).split('-'),arch=Object.keys(ID).find(k=>ID[k]===a);
- if(h!=='any'&&!HOSTS[h]||EXTRA.includes(h)||!arch)return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
+ if(h!=='any'&&!HOSTS[h]||h==='web'||!arch)return false;S.host=h;S.arch=arch;if(OS[m])S.mac=m;return true}
 // Browsers tell little about the CPU, and some of it is wrong, so the name of the graphics chip helps
 function gpu(){try{const g=document.createElement('canvas').getContext('webgl'),x=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch{return''}}
 async function detect(){const n=navigator,u=n.userAgent+' '+n.platform;let arch;
@@ -370,7 +381,7 @@ $('f').addEventListener('change',e=>{const t=e.target;
 // Back to how the page opens on the first visit, so the address must not hold another system either
 $('reset').onclick=()=>{S={...START,...found};controls();draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}};
 // No filters at all, not even the detected system, and straight to the list
-$('all').onclick=()=>{S={...START,host:'any',arch:'any',active:'',source:true,sort:S.sort,view:S.view};const v={sort:'name',view:'list'};views(v);controls();draw();link();document.querySelector('.scroll').scrollTo(0,0);step(true);link('pushState',v)};
+$('all').onclick=()=>{S={...START,host:'any',arch:'any',active:'',source:true,sort:S.sort,view:S.view,cols:S.cols};const v={sort:'name',view:'list'};views(v);controls();draw();link();document.querySelector('.scroll').scrollTo(0,0);step(true);link('pushState',v)};
 addEventListener('hashchange',()=>{fromHash();views(inHash()&&history.state);controls();draw();step(inHash())});
 // The changelog is not essential: without it, its button stays hidden
 fetch('changelog.md',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{INFO.changes=t.trim().replace(/\r/g,'').replace(/^## (.*)$/gm,'**$1**').replace(/^- /gm,'• ');$('changes').hidden=false}).catch(()=>{});
