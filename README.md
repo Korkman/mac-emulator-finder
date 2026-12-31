@@ -15,6 +15,8 @@ The values come from the documentation and partly from the source code of the em
 To try it locally, run `python3 -m http.server` in this directory and open <http://localhost:8000/>. Opening the file directly does not work, because browsers do not let it load the CSV file then.
 
 ## emulators.csv
+[SOURCES.md](SOURCES.md) lists where to find information about each emulator and which version was checked last.
+
 One line per emulator. Their order does not matter, the page sorts them. An emulator has to be able to run programs of the user's choice, not only a fixed selection.
 
 - `name`: forks of BasiliskII and SheepShaver without a name of their own are called `BII-` or `SS-` plus their author or project, with an entry for each of the two. The `note` spells it out.
