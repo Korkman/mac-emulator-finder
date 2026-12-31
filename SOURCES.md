@@ -13,6 +13,7 @@ The workflow "New releases" does step 2 for releases every day: it runs `check-r
 - changes without a release, so emulators with a "–" below mostly have to be checked by hand
 - PCE, PearPC, Advanced Mac Substitute, the stable version of Mini vMac and the apps in the Play Store, which are published elsewhere
 - releases without downloads
+- builds of BasiliskII and SheepShaver, because the forum cannot be read from GitHub's servers. Running `check-releases.py` on your own computer checks them, but GitHub allows only 60 requests per hour without a `GH_TOKEN`.
 
 ### Ways to get at it
 - GitHub's API allows 60 requests per hour without a login, and 10 searches per minute. These do not count: `https://github.com/OWNER/REPO/releases.atom`, `commits.atom`, `releases/expanded_assets/TAG` (the list of downloads) and `https://raw.githubusercontent.com/OWNER/REPO/HEAD/FILE`.

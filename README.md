@@ -46,7 +46,7 @@ The latest releases of each emulator, one line per release. The page shows them 
 
 Only releases count, not changes to the source code. Emulators without releases have no lines here. "Added to the finder" is not a line either, it comes from the column `added` of `emulators.csv`.
 
-A workflow runs `check-releases.py` once a day and compares this file with the releases on GitHub and the builds in the forum. It keeps an issue with the number of emulators which need a reevaluation and a list of them, and closes it when there are none left.
+A workflow runs `check-releases.py` once a day and compares this file with the releases on GitHub. The forum cannot be read from there, so new builds of BasiliskII and SheepShaver are only found if the script is run on your own computer. It keeps an issue with the number of emulators which need a reevaluation and a list of them, and closes it when there are none left.
 
 ## License
 [GNU General Public License, version 3](LICENSE)

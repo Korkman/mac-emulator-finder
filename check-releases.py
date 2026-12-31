@@ -29,8 +29,10 @@ IGNORE = {
 }
 # Projects which only have tags, but no releases
 TAGS = {"qemu/qemu"}
-# Threads whose first post lists the builds with their dates
+# Threads whose first post lists the builds with their dates. The forum cannot be read from GitHub's servers,
+# so the workflow leaves them out.
 THREADS = {"BasiliskII": (5282, 7361), "SheepShaver": (5325, 7360)}
+ON_GITHUB = os.environ.get("GITHUB_ACTIONS") == "true"
 MONTHS = "January February March April May June July August September October November December".split()
 
 
@@ -114,7 +116,7 @@ def main():
     for row in read("emulators.csv"):
         repos = dict.fromkeys(re.findall(r"https://github\.com/([\w.-]+/[\w.-]+)", row["links"]))
         sources[row["name"]] = [(project, r) for r in repos if not r.lower().startswith(OWN)]
-        sources[row["name"]] += [(thread, t) for t in THREADS.get(row["name"], ())]
+        sources[row["name"]] += [(thread, t) for t in THREADS.get(row["name"], ()) if not ON_GITHUB]
         known.setdefault(row["name"], [(row["added"], "")])
 
     found, failed = {}, []
@@ -142,6 +144,8 @@ def main():
     if lines:
         print("| Emulator | In updates.csv | Newest release |\n|---|---|---|")
         print("\n".join(lines))
+    if ON_GITHUB:
+        print(f"\nNot checked, because their builds are announced in the forum: {', '.join(THREADS)}")
     if failed:
         print("\nCould not be read: " + ", ".join(sorted(failed)))
 
