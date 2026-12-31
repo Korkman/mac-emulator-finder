@@ -54,7 +54,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 |---|---|---|
 | BasiliskII, SheepShaver | – | The builds are announced in the forum: BasiliskII for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5282) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7361), SheepShaver for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5325) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7360). The releases on GitHub are from 2020. |
 | BII-cat7, SS-cat7 | 2026-12-22 | `README.md`, forum threads [12859](https://www.emaculation.com/forum/viewtopic.php?t=12859) and [12850](https://www.emaculation.com/forum/viewtopic.php?t=12850) |
-| ShapeShiftShaver, BII-SSS | r91 * | `docs/manual.txt`, `docs/release-notes/` |
+| ShapeShiftShaver, BII-SSS | r92 * | `docs/manual.txt`, `docs/release-notes/` |
 | Cockatrice III | v05_g | `README`, `ChangeLog` |
 | Basilisk68k | v3.3 | `docs/user_manual.md`, and the forum threads [12856](https://www.emaculation.com/forum/viewtopic.php?t=12856) for release notes and [12866](https://www.emaculation.com/forum/viewtopic.php?t=12866) for the AppImage |
 | Chameleon | chameleon-1.1 | `Chameleon/README.md`, forum thread [12870](https://www.emaculation.com/forum/viewtopic.php?t=12870). The project is called macemu and its other releases are not Chameleon. |
@@ -62,7 +62,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | BII-RandoOnSteam, SS-RandoOnSteam | 0.1 | `README.md`, forum thread [12816](https://www.emaculation.com/forum/viewtopic.php?t=12816) |
 | SheepRazor | v0.3.1 | `README.md` |
 | Blue | v2026.12.11 * | `docs/guide.md`, `docs/printing.md`, `docs/shared-folder.md`, `docs/input.md`, `docs/3d.md`, `docs/releases/` |
-| SheepStation | v1.0.0-rc.4 | `CHANGELOG.md`, `docs/FAQ.md`, `docs/RELEASE-NOTES.md`, `SheepShaver/docs/USER-HANDBOOK.md`; about other forks: `docs/FORK-ECOSYSTEM.md` |
+| SheepStation | v1.0.0-rc.5 * | `CHANGELOG.md`, `docs/FAQ.md`, `docs/RELEASE-NOTES.md`, `SheepShaver/docs/USER-HANDBOOK.md`; about other forks: `docs/FORK-ECOSYSTEM.md` |
 | PocketShaver, PocketShaverX | 1.0b20-jit, X-0.1b1 | `README.md`, forum threads [11719](https://www.emaculation.com/forum/viewtopic.php?t=11719) and [12860](https://www.emaculation.com/forum/viewtopic.php?t=12860). PocketShaverX is the branch `os-x`, its releases start with `X-`. |
 | PocketBasilisk | – | `README.md` (`docs/PocketShaver-README.md` is that of the original) |
 | Okapia | – | `docs/preferences.md`, `docs/topics/`, `docs/project/known-issues.md` |
@@ -82,7 +82,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | izmac | v1.6.0 * | `doc/manual.md`, `doc/options.md`, `doc/controls.md`, `doc/printing.md`, `doc/ethernet.md`, `doc/appletalk.md`; for Android `frontend/android/README.md` |
 | POM68K | v0.3.7 | `README.md`, `CHANGELOG.md`, `STATUS.md` |
 | Livadix | v0.37.27 | `README.md`, `docs/CHANGELOG.md`, `docs/NOTES.md` |
-| sdlmac 1, 2, 3 | – | `README.md` of each of the three projects. Parts are in rlucencic/sdlemu and rlucencic/esp32emu, which they include. |
+| sdlmac 1, 2, 3 | – * | `README.md` of each of the three projects, and the finished items in `TODO.md`, which are newer than the README. Parts are in rlucencic/sdlemu and rlucencic/esp32emu, which they include. |
 | OpenMac | v0.7.5 * | `README.md`; the menus are in `gui/MainWindow.xaml` |
 | Macxine | Macxine-0.1.0 * | `README.md`, `COMMAND_LINE.md` |
 | HappyMac | dev (1.0.2) * | `status.md` for the models, `README.md`. The tags `stable` and `dev` move to newer versions. |
@@ -102,7 +102,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | Ptolemy | v1.0-gold | `README.md`, `docs/systems.md`, forum thread [12836](https://www.emaculation.com/forum/viewtopic.php?t=12836) |
 | Ptolemy-Ports | p15 * | `docs/manual.txt`, `docs/release-notes/`, forum thread [12871](https://www.emaculation.com/forum/viewtopic.php?t=12871) |
 | vBlub | v1.0.0-beta.2 * | `README.md` ("What works"), `docs/RELEASE-1.0.md` |
-| G4MDD Emu | release (0.1.0) * | `README.md`. The source code is not published. |
+| G4MDD Emu | release-1.1 (0.1.1) * | `README.md`, and `firewire/readme.txt` in the download. The source code is not published, but the help text in `g4mdd-emu.exe` (`strings`) names all settings. |
 | Granny Smith | v0.10.1 | `docs/user/`, `USAGE.md`, `CHANGELOG.md` |
 
 ### Based on QEMU, or collections

@@ -1,4 +1,7 @@
 date,emulators,version,changes
+2026-12-31,SheepStation,1.0.0-rc.5,"Can upgrade Mac OS 9.2.2 to the author's own ""OS 9.3"" (beta), also on a copy of a Mac. Adds spare Macs to try something out and throw away, and AI assistants can read files in Mac OS 9 if you allow it."
+2026-12-31,G4MDD Emu,0.1.1,"Shares a folder with the Mac as a FireWire disk, and takes hard disk images as FireWire disks. Faster 3D in Mac OS X with the GeForce, and DVD films at full speed."
+2026-12-31,ShapeShiftShaver; BII-SSS,r92,"Recognizes Apple keyboards on Linux which r91 missed, so that Command and Option are where they are printed."
 2026-12-31,vBlub,1.0 beta 2,Closes a security hole with machines made by somebody else. Mac OS X 10.3 no longer keeps a whole processor busy.
 2026-12-31,Ptolemy-Ports,p15,"Can run some programs made only for the G5. The window's close box works with 3D support turned on, too."
 2026-12-31,Blue,2026.12.11,"First version for Haiku. Runs programs which need a G4 with AltiVec, and the speed can be limited in 22 steps."
