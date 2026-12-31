@@ -4,6 +4,9 @@
 - New for both: **HappyMac** (1.0.2) and **Platinum** (0.1.0), which contains Infinite Mac.
 - New for the Raspberry Pi: **PiMac** (0.6) and **RPi-Mac** (0.7.0).
 - New for phones and tablets: **Mini vMac for iOS** (2.6) and the first one for Android, **Mini vMac for Android** (1.7.3).
+- **ShapeShiftShaver r91** and **Ptolemy-Ports p13** show the battery of a laptop in the Mac's menu bar.
+- **Ptolemy-Ports p14** uses fewer processors on small computers.
+- **BII-SSS r90** corrects wrong results of calculations with the JIT on PCs and Intel Macs.
 
 ## 2026-12-30
 - **Behistun 1.1** also runs 68k and PowerPC programs for the classic Mac OS, and **1.2** runs 64-bit programs for Mac OS X.

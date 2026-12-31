@@ -48,7 +48,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 |---|---|---|
 | BasiliskII, SheepShaver | – | The builds are announced in the forum: BasiliskII for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5282) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7361), SheepShaver for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5325) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7360). The releases on GitHub are from 2020. |
 | BII-cat7, SS-cat7 | 2026-12-22 | `README.md`, forum threads [12859](https://www.emaculation.com/forum/viewtopic.php?t=12859) and [12850](https://www.emaculation.com/forum/viewtopic.php?t=12850) |
-| ShapeShiftShaver, BII-SSS | r90 | `docs/manual.txt`, `docs/release-notes/` |
+| ShapeShiftShaver, BII-SSS | r91 * | `docs/manual.txt`, `docs/release-notes/` |
 | Cockatrice III | v05_g | `README`, `ChangeLog` |
 | Basilisk68k | v3.3 | `docs/user_manual.md`, and the forum threads [12856](https://www.emaculation.com/forum/viewtopic.php?t=12856) for release notes and [12866](https://www.emaculation.com/forum/viewtopic.php?t=12866) for the AppImage |
 | Chameleon | chameleon-1.1 | `Chameleon/README.md`, forum thread [12870](https://www.emaculation.com/forum/viewtopic.php?t=12870). The project is called macemu and its other releases are not Chameleon. |
@@ -94,7 +94,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | RustyPPC | v0.1.0-alpha.1 | `README.md` |
 | PearPC | – | `README.md`, `ChangeLog` |
 | Ptolemy | v1.0-gold | `README.md`, `docs/systems.md`, forum thread [12836](https://www.emaculation.com/forum/viewtopic.php?t=12836) |
-| Ptolemy-Ports | p13 | `docs/manual.txt`, `docs/release-notes/`, forum thread [12871](https://www.emaculation.com/forum/viewtopic.php?t=12871) |
+| Ptolemy-Ports | p14 * | `docs/manual.txt`, `docs/release-notes/`, forum thread [12871](https://www.emaculation.com/forum/viewtopic.php?t=12871) |
 | vBlub | v1.0.0-beta.1 * | `README.md` ("What works"), `docs/RELEASE-1.0.md` |
 | G4MDD Emu | release (0.1.0) * | `README.md`. The source code is not published. |
 | Granny Smith | v0.10.1 | `docs/user/`, `USAGE.md`, `CHANGELOG.md` |
