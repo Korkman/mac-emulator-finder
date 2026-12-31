@@ -136,5 +136,6 @@ GitHub's date of creation is not enough if a project is older than its page ther
 ## After an update
 - Change "Checked" here, also if nothing in the table had to change.
 - Add new emulators to a table above, and those which were left out to "Looked at and left out".
-- Write changes that visitors should know about into `changelog.md`.
+- Add every new release to `updates.csv`, also those between the one under "Checked" and the newest. Keep the newest ten of each emulator.
+- Fill in the column `added` for new emulators.
 - Open the page locally and look at the changed emulators. Every line of the CSV file needs the same number of fields.

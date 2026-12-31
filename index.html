@@ -19,9 +19,9 @@ a{color:var(--link)}
 :focus-visible{outline:2px solid #66c;outline-offset:1px}
 /* Step 1 shows the filters, step 2 (main.table) the table */
 main:not(.table)>:is(.bar,.scroll),main.table>:is(form,.res),main:not(.table) .close{display:none}
-/* Windows: main is a document window, #pop a utility window with a thin title bar.
-   Sizes and colors of the title bars are from screenshots of Mac OS 8 and 9: 6 stripes, 3 rows of bumps, close boxes of 11 and 8 pixels */
-main,#pop{display:flex;flex-direction:column;background:var(--frame);border:1px solid #000;box-shadow:inset 1px 1px #fff,inset -1px -1px var(--lo),1px 1px #0008,2px 2px #0004}
+/* Windows: main is a document window, .win (a popup) a utility window with a thin title bar.
+   Sizes and colors of the title bars are from screenshots of Mac OS 8 and 9: 6 stripes, 3 rows of bumps, close boxes of 11 and 8 pixels (the larger one has 1 above it, to fit the 12 rows of the stripes) */
+main,.win{display:flex;flex-direction:column;background:var(--frame);border:1px solid #000;box-shadow:inset 1px 1px #fff,inset -1px -1px var(--lo),1px 1px #0008,2px 2px #0004}
 main{width:100%;max-width:900px;max-height:100%;margin:0 auto;padding:0 6px 6px}
 main.table{max-width:none;height:100%}
 .tb{flex:none;display:flex;align-items:center;gap:5px;height:20px;padding:0 1px 2px;user-select:none;cursor:default}
@@ -29,7 +29,7 @@ main.table{max-width:none;height:100%}
 .tb::before,.tb::after{content:"";flex:1;height:12px;background:repeating-linear-gradient(#fff 0 1px,#0000 1px 2px) 0 0/calc(100% - 1px) 100% no-repeat,repeating-linear-gradient(#0000 0 1px,#777 1px 2px) 1px 0/calc(100% - 1px) 100% no-repeat}
 .tb .close{order:-1}.tb img{flex:none;margin-right:-4px}
 .tb h1,.tb span{margin:0;font:700 14px/1 var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px}
-.close{position:relative;width:11px;height:11px;min-height:0;padding:0;border:1px solid #222;border-radius:0;background:linear-gradient(135deg,#999,#fff);box-shadow:-1px -1px var(--lo),0 -1px var(--lo),-1px 0 var(--lo),1px 1px #fff,0 1px #fff,1px 0 #fff,inset -1px -1px var(--lo),inset 1px 1px #ccc;cursor:default}
+.close{position:relative;width:11px;height:11px;margin-top:1px;min-height:0;padding:0;border:1px solid #222;border-radius:0;background:linear-gradient(135deg,#999,#fff);box-shadow:-1px -1px var(--lo),0 -1px var(--lo),-1px 0 var(--lo),1px 1px #fff,0 1px #fff,1px 0 #fff,inset -1px -1px var(--lo),inset 1px 1px #ccc;cursor:default}
 .close::after{content:"";position:absolute;inset:-10px}
 .close:active{background:linear-gradient(135deg,#444,#999)}
 form,.scroll{border:1px solid #000;box-shadow:-1px -1px var(--lo),1px 1px #fff}
@@ -72,7 +72,7 @@ tbody th{background:var(--face)}thead th:first-child{z-index:3}
 tr.g th{font-weight:700;background:var(--frame)}tr.g td{background:var(--frame)}
 tr.need th,tr.need td{background:#ccf}
 /* The list view: one line per emulator, the column it is sorted by is darker */
-.list td{text-align:left;max-width:none;line-height:1.5}.list td.last_activity,.list td.active_since,.list td.stars{white-space:nowrap;min-width:0}.list td.stars{text-align:right}.list td.features{min-width:min(260px,34vw)}.list td .var,.list td b{font-size:14px}.list td small{display:inline;margin-left:5px;font-size:13px}.list thead span{display:block;padding:3px 10px;font-weight:400;white-space:nowrap}#cols{min-height:20px;padding:0 10px;font-size:12px}#body .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.list thead th{padding:0;text-align:left}.list tbody th{min-width:170px}.list .name{white-space:nowrap}
+.list td{text-align:left;max-width:none;line-height:1.5}.list td.last_activity,.list td.active_since,.list td.stars{white-space:nowrap;min-width:0}.list td.stars{text-align:right}.list td.features{min-width:min(260px,34vw)}.list td .var,.list td b{font-size:14px}.list td small{display:inline;margin-left:5px;font-size:13px}.list thead span{display:block;padding:3px 10px;font-weight:400;white-space:nowrap}#cols{min-height:20px;padding:0 10px;font-size:12px}.text .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.list thead th{padding:0;text-align:left}.list tbody th{min-width:170px}.list .name{white-space:nowrap}
 .list thead button{width:100%;min-height:26px;padding:3px 10px;justify-content:flex-start;border:0;background:none;box-shadow:none;white-space:nowrap}.list [aria-sort]{background:#bbb}
 .list td span{white-space:nowrap}.list mark{background:#ccf;color:inherit;box-shadow:0 0 0 2px #ccf}
 .name{display:inline;min-height:0;padding:3px 0;border:0;background:none;box-shadow:none;font:700 14px/1.3 var(--ui);text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
@@ -81,11 +81,12 @@ tr.need th,tr.need td{background:#ccf}
 .var{margin:0;padding:0;list-style:none;font-size:12px;line-height:1.35;text-align:left}.var li{margin:0 0 3px;padding-left:20px;text-indent:-20px}.var b{display:inline-block;width:20px;text-indent:0;font-size:15px}.var i{color:#555;font-style:normal}
 .more{display:block;width:100%;min-height:32px;padding:2px 0;border:0;background:none;box-shadow:none;font:14px/1.45 var(--text);text-align:center;cursor:pointer}.more b,.clip{text-decoration:underline dotted;text-underline-offset:4px}.clip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;padding-bottom:2px}
 /* Popups */
-#pop{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;padding:0 4px 4px;color:#000;font:14px/1.45 var(--text);text-align:left;overflow:visible}#pop:not(:popover-open){display:none}
-#pop .tb{height:14px;gap:3px;padding:0 1px;touch-action:none}#pop .tb::before,#pop .tb::after{height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0z' fill='%23fff'/%3E%3Cpath d='M1 1h1v1H1z' fill='%23777'/%3E%3C/svg%3E")}#pop .tb span{flex:none;max-width:calc(100% - 20px);text-align:center;font-size:11px;padding:0 1px}#pop .close{width:8px;height:8px}
-#body{flex:1;min-height:0;overflow:auto;padding:10px 12px;background:#fff;border:1px solid #000;box-shadow:-1px -1px var(--lo),1px 1px #fff;white-space:pre-line}
-#body dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;padding-top:8px;border-top:1px solid #aaa;font-size:13px}#body dt{color:#555}#body dd{margin:0}#body dd small{margin-left:5px;font-size:12px}
-#body ul{margin:0;padding:0;list-style:none}#body li a{display:block;padding:4px 0}#body p{margin:8px 0 0;padding-top:8px;border-top:1px solid #aaa}
+.win{position:fixed;inset:auto;margin:0;width:min(360px,calc(100vw - 24px));max-height:46vh;padding:0 4px 4px;color:#000;font:14px/1.45 var(--text);text-align:left;overflow:visible}
+.win .tb{height:14px;gap:3px;padding:0 1px;touch-action:none}.win .tb::before,.win .tb::after{height:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='3' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0z' fill='%23fff'/%3E%3Cpath d='M1 1h1v1H1z' fill='%23777'/%3E%3C/svg%3E")}.win .tb span{flex:none;max-width:calc(100% - 20px);text-align:center;font-size:11px;padding:0 1px}.win .close{width:8px;height:8px;margin:0}
+.win.shade{padding-bottom:0}.shade .text{display:none}
+.text{flex:1;min-height:0;overflow:auto;padding:10px 12px;background:#fff;border:1px solid #000;box-shadow:-1px -1px var(--lo),1px 1px #fff;white-space:pre-line}
+.text dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;padding-top:8px;border-top:1px solid #aaa;font-size:13px}.text dt{color:#555}.text dd{margin:0}.text dd small{margin-left:5px;font-size:12px}
+.text ul{margin:0;padding:0;list-style:none}.text .log{margin-top:4px}.text .log li{margin:0 0 6px}.text .log small{color:#555;font-size:12px;margin-right:3px}.text .log li a{display:inline;padding:0}.text .name{padding:0;text-align:left}.text h2{margin:12px 0 0;font:700 14px/1.4 var(--ui)}.text h2:first-child{margin-top:0}.text li a{display:block;padding:4px 0}.text p{margin:8px 0 0;padding-top:8px;border-top:1px solid #aaa}
 /* Scroll bars: Chrome and Safari can show all of it, Firefox only the colors */
 @supports not selector(::-webkit-scrollbar){*{scrollbar-color:var(--acc) #bbb}}
 ::-webkit-scrollbar{width:16px;height:16px}::-webkit-scrollbar-track{background:#aaa;box-shadow:inset 1px 1px #777,inset -1px -1px #ccc}
@@ -94,7 +95,7 @@ tr.need th,tr.need td{background:#ccf}
 ::-webkit-scrollbar-corner{background:var(--face)}::-webkit-scrollbar-button:single-button{width:16px;height:16px;background:var(--face) center no-repeat;border:1px solid #000;box-shadow:var(--up)}
 ::-webkit-scrollbar-button:single-button:vertical:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M4 10h8l-4-4z'/%3E%3C/svg%3E")}::-webkit-scrollbar-button:single-button:vertical:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M4 6h8l-4 4z'/%3E%3C/svg%3E")}
 ::-webkit-scrollbar-button:single-button:horizontal:decrement{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M10 4v8l-4-4z'/%3E%3C/svg%3E")}::-webkit-scrollbar-button:single-button:horizontal:increment{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M6 4v8l4-4z'/%3E%3C/svg%3E")}
-@media(pointer:coarse){button,select,label:has(input),.seg{min-height:38px}.i,.close,.name{min-height:0}#body li a{padding:8px 0}.bar a{padding:9px 0}.close::after{inset:-16px}
+@media(pointer:coarse){button,select,label:has(input),.seg{min-height:38px}.i,.close,.name{min-height:0}.text li a{padding:8px 0}.bar a{padding:9px 0}.close::after{inset:-16px}
  /* Firefox gives a tap on something without the hand cursor to the nearest checkbox */
  #must{position:relative}summary{cursor:pointer}summary::after{content:"";position:absolute;top:-17px;left:0;right:0;height:37px}.chips{margin-top:4px}}
 @media(max-width:600px){main{padding:0 3px 3px}form{padding:10px}#count{flex-basis:100%}#show{flex:1 0 auto}tbody th,thead th:first-child{min-width:34vw;max-width:34vw;overflow-wrap:break-word}td{min-width:104px}
@@ -125,7 +126,6 @@ tr.need th,tr.need td{background:#ccf}
 <div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a><label class="pick">View <select id="view"><option value="table">Table</option><option value="list">List</option></select></label><button type="button" class="pop" id="cols" data-info="columns" hidden>Columns</button><label class="pick">Sort by <select id="sort"><option value="ticks">Most features</option><option value="activity">Last activity</option><option value="stars">GitHub stars</option><option value="since">Active since</option><option value="name">Name</option></select></label></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Emulators"><table id="t"></table></div>
 </main>
-<div id="pop" popover="manual" role="dialog" aria-labelledby="ptitle"><div class="tb"><button type="button" class="close" aria-label="Close"></button><span id="ptitle"></span></div><div id="body"></div></div>
 <script>{
 const $=i=>document.getElementById(i),KEY='mac-emulator-finder-7';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -163,7 +163,7 @@ insert_disks:'**Insert disks while running** means that you can insert images of
 active_since:'**Active since** is the first release or the first change to the source code, whichever we found to be older. For a version of another emulator, it is the date when this version was started, not the original.',
 stars:'**GitHub stars** show how many people have marked the project on GitHub, so they say more about how well known it is than how good. New projects have few. The numbers are updated once a month. Emulators which come from the same project have the same number.',
 last_activity:'**Last activity** is the last change to the source code or the last release. The dates are updated once a month. The filter shows the emulators which have changed within the chosen time.'};
-let E=[],S={...START},found={}; // found: the detected host and arch
+let E=[],U=[],S={...START},found={}; // found: the detected host and arch
 // Few people build programs on Windows, iOS and Android, so it is off there unless chosen (null: not chosen)
 const source=()=>S.source??!['windows','ios','android'].includes(S.host);
 
@@ -248,10 +248,20 @@ function cell(e,c){
 const head=e=>`<button type="button" class="name pop" data-name="${esc(e.name)}" aria-haspopup="dialog">${esc(e.name)}</button>`;
 // Not needed if the filters leave only one
 const single=c=>c==='cpus'&&(S.arch!=='any'||Object.keys(cpus()).length<2)||c==='macs'&&S.mac!=='any';
-// The first rows of the table, for the popup in the list view, except those which it shows as columns
-const facts=e=>'<dl>'+rowsFor()[0][1].filter(([c])=>!S.cols.includes(c)&&!single(c)).map(([c,l])=>[l,full(e,c)]).filter(x=>x[1]).map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')+'</dl>';
-// The popup of an emulator: "label URL; label URL" as a list, the facts or what it is available as if that differs, then the note
-const about=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+(S.view==='list'?facts(e):values(e,'available_as').length>1?`<p><b>Available as:</b></p>${full(e,'available_as')}`:'')+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'');
+// The first rows of the table, for the popup of an emulator
+const facts=e=>'<dl>'+FACTS.map(([c,l])=>[l,full(e,c)]).filter(x=>x[1]).map(([l,v])=>`<dt>${l}</dt><dd>${v}</dd>`).join('')+'</dl>';
+// The releases from updates.csv, newest first. The day when an emulator was added comes from emulators.csv, as a change of our own
+const line=(b,s)=>`<li><b>${b}</b>${s?' '+md(s):''}</li>`;
+const past=e=>{const l=U.filter(u=>u.emulators.split('; ').includes(e.name)).slice(0,10).map(u=>[u.date,line(esc(u.version),u.changes)]);
+ if(e.added)l.push([e.added,'<li>Added to the finder</li>']);
+ return'<ul class="log">'+l.sort((a,b)=>b[0].localeCompare(a[0])).map(([d,h])=>h.replace('<li>',`<li><small>${esc(d)}</small> `)).join('')+'</ul>'};
+const news=()=>[...new Set([...U.map(u=>u.date),...E.map(e=>e.added)])].filter(Boolean).sort().reverse().map(d=>{const a=E.filter(e=>e.added===d).map(e=>e.name).sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
+ return`<h2>${esc(d)}</h2><ul class="log">`+U.filter(u=>u.date===d).map(u=>line(u.emulators.split('; ').map(name=>head({name})).join(', ')+' '+esc(u.version),u.changes)).join('')+(a.length?`<li><b>Added to the finder:</b> ${a.map(name=>head({name})).join(', ')}</li>`:'')+'</ul>'}).join('');
+// The popup of an emulator: "label URL; label URL" as a list, the facts, what is special, the note and the updates
+const card=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+facts(e)+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'')+`<p><b>Updates:</b></p>${past(e)}`;
+// It is the same everywhere, whatever the filters are
+const OPEN={host:'any',arch:'any',active:'',source:true};
+const about=e=>{const s=S;S={...START,...OPEN};try{return card(e)}finally{S=s}};
 const radios=(n,o)=>[['any','Any'],...o].map(([v,l])=>`<label><input type="radio" name="${n}" id="${n}-${v}" value="${v}" ${S[n]===v?'checked':''}><span>${l}</span></label>`).join('');
 const options=(n,o)=>{$(n).innerHTML=[['any','Any'],...o].map(([v,l])=>`<option value="${v}">${l}${v===found[n]&&v!=='any'&&(n==='host'||S.host===found.host)?' (detected)':''}</option>`).join('');$(n).value=S[n]};
 const cpus=()=>S.host==='any'?CPU:HOSTS[S.host][1];
@@ -300,7 +310,7 @@ function list(fit){const rows=rowsFor().flatMap(g=>g[1]).filter(([c])=>c in E[0]
   const item=(r,m)=>{const t=`<span>${m}${r[1]}</span>`;return S.needs.includes(r[0])?`<mark>${t}</mark>`:t};
   const features=()=>[...yes.map(r=>item(r,'')),...part.map(r=>item(r,'◐ '))].join(', ')||'<span class="no">?</span>';
   return`<tr><th scope="row">${head(e)}</th>${cols.map(([c])=>`<td class="${c}">${c==='features'?features():LAST.includes(c)?one(e,c):full(e,c)}</td>`).join('')}</tr>`}).join('')}
-function draw(keep){if(!keep)closePop();
+function draw(keep){if(!keep)closeAll();
  const all=sorted(E.filter(e=>places(e,S.host,S.arch,true,true).length)),miss=new Map(all.map(e=>[e,lacks(e)])),fit=all.filter(e=>miss.get(e)?.length===0);
  $('count').textContent=`${fit.length} of ${E.length} emulators match`;$('show').disabled=!fit.length;
  const n=[S.host!=='any',S.arch!=='any',S.mac!=='any',S.os,S.kind,S.ease,S.maturity,S.active,!S.extra&&!wantsExtra(),!source()].filter(Boolean).length+S.needs.length;
@@ -322,35 +332,51 @@ function draw(keep){if(!keep)closePop();
  else h+='<tr><td style="max-width:none;text-align:left">'+(all.length?'No emulator has all of this. Remove one of the requirements.':'We know of no such emulator for this host.')+'</td></tr>';
  $('t').innerHTML=h+'</tbody>';
  try{localStorage.setItem(KEY,JSON.stringify({...S,...own,host:undefined,arch:undefined}))}catch{}}
-// The popup opens below or above its button, whichever side has more room.
-let opener=null;
-const closePop=()=>{if(opener){$('pop').hidePopover();opener=null}};
-document.addEventListener('click',e=>{const b=e.target.closest('.pop');if(!b)return;const again=b===opener;closePop();if(again)return;
- const p=$('pop'),r=b.getBoundingClientRect(),low=r.top>innerHeight/2;
- const e1=E.find(x=>x.name===(b.dataset.name||b.dataset.cell&&$('t').rows[0].cells[b.closest('td').cellIndex].firstChild.dataset.name)),c=b.dataset.cell;
- $('ptitle').textContent=e1?e1.name+(c?': '+label(c):''):{about:'About',changes:'Updates to the emulators',symbols:'Symbols',columns:'Columns',kind:'Level'}[b.dataset.info]||label(b.dataset.info);
- $('body').innerHTML=c?full(e1,c):e1?about(e1):b.id==='cols'?picker():md(INFO[b.dataset.info]);
- p.style.left=Math.max(12,Math.min(r.left,innerWidth-Math.min(360,innerWidth-24)-24))+'px';
- p.style.top=low?'auto':r.bottom+8+'px';p.style.bottom=low?innerHeight-r.top+8+'px':'auto';
- p.showPopover();opener=b;
+// The popups are small windows. The button which opened one is its "opener". A click which does not open another closes all of them,
+// but not a click inside one, so that it can be read, moved and used.
+let wins=[],pressed=null; // the last one is in front
+const front=w=>{wins=[...wins.filter(x=>x!==w),w];wins.forEach((x,i)=>x.style.zIndex=10+i)};
+const closeAll=()=>{for(const w of wins)w.remove();wins=[]};
+// Like the WindowShade of Mac OS: a double-click on the title bar folds a popup up to its title bar, and another one unfolds it
+const shade=(w,on)=>{const t=w.querySelector('.text');if(on===w.classList.contains('shade'))return;if(on)w.scrolled=t.scrollTop;w.classList.toggle('shade',on);if(!on)t.scrollTop=w.scrolled}; // hidden text forgets where it was scrolled to
+let tapped={},dragged=false;
+const tap=(w,e)=>{if(dragged){tapped={};return}const twice=tapped.w===w&&e.timeStamp-tapped.at<450;tapped=twice?{}:{w,at:e.timeStamp};if(twice)shade(w,!w.classList.contains('shade'))}; // "dblclick" is not reliable on phones
+const shut=w=>{wins=wins.filter(x=>x!==w);w.remove();w.opener.focus({preventScroll:true})};
+// Moves a new popup to the first of these spots, or beside one of the others, where it covers none. If there is no room, a little beside the last spot
+const place=(w,spots)=>{const{width,height}=w.getBoundingClientRect(),X=innerWidth-width-12,Y=innerHeight-height-4,others=wins.filter(o=>o!==w).map(o=>o.getBoundingClientRect());
+ const fit=(x,y)=>[Math.max(12,Math.min(x,X)),Math.max(4,Math.min(y,Y))],free=([x,y])=>others.every(o=>x>=o.right||x+width<=o.left||y>=o.bottom||y+height<=o.top);
+ let s=[...spots,...others.flatMap(o=>[[o.right+4,spots[0][1]],[o.left-width-4,spots[0][1]]])].map(s=>fit(...s)).find(free);
+ if(!s){s=fit(...spots.at(-1));for(let i=0;i<20&&others.some(o=>Math.abs(o.left-s[0])<9&&Math.abs(o.top-s[1])<9);i++)s=[s[0]+18>X?12:s[0]+18,s[1]+18>Y?4:s[1]+18]}
+ w.style.left=s[0]+'px';w.style.top=s[1]+'px'};
+function pop(b){const from=b.closest('.win'),c=b.dataset.cell,i=b.dataset.info,r=(from||b).getBoundingClientRect();
+ const e=E.find(x=>x.name===(b.dataset.name||c&&$('t').rows[0].cells[b.closest('td').cellIndex].firstChild.dataset.name));
+ const title=e?e.name+(c?': '+label(c):''):{about:'About',changes:'Updates to the emulators',symbols:'Symbols',columns:'Columns',kind:'Level'}[i]||label(i);
+ const open=wins.find(w=>w.key===title);
+ if(open){if(open.opener===b&&!from)closeAll();else{front(open);shade(open,false)}return}
+ const w=document.createElement('div');w.className='win';w.key=title;w.opener=b;w.setAttribute('role','dialog');w.setAttribute('aria-label',title);
+ w.innerHTML=`<div class="tb"><button type="button" class="close" aria-label="Close"></button><span>${esc(title)}</span></div><div class="text">${c?full(e,c):e?about(e):i==='columns'?picker():i==='changes'?news():md(INFO[i])}</div>`;
+ document.body.append(w);front(w);
+ // Below or above a button of the page, whichever side has more room, but beside the popup which has the button
+ const{width,height}=w.getBoundingClientRect();
+ place(w,from?[[r.right+4,r.top],[r.left-width-4,r.top],[r.left+18,r.top+18]]:[[r.left,r.top>innerHeight/2?r.top-8-height:r.bottom+8]]);
  // The title is widened a little, so that there are only whole bumps beside it (one every 3 pixels)
- const t=$('ptitle');t.style.width='';const side=parseFloat(getComputedStyle(t.parentNode,'::before').width);
+ const t=w.querySelector('.tb span'),side=parseFloat(getComputedStyle(t.parentNode,'::before').width);
  t.style.width=t.getBoundingClientRect().width+2*(side-Math.max(0,Math.floor((side-2)/3)*3+2))+'px';
- $('body').scrollTop=0;if(b.dataset.name)$('body').querySelector('a').focus({preventScroll:true})});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#pop,.pop'))closePop()});
-const shut=()=>{const b=opener;closePop();b?.focus({preventScroll:true})};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
-$('pop').querySelector('.close').onclick=shut;
-// Its title bar moves it, as it should
-$('pop').firstChild.addEventListener('pointerdown',e=>{if(e.target.closest('.close'))return;const p=$('pop'),t=e.currentTarget,r=p.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
- t.setPointerCapture(e.pointerId);t.onpointermove=m=>{p.style.bottom='auto';p.style.left=Math.max(40-r.width,Math.min(innerWidth-40,m.clientX-x))+'px';p.style.top=Math.max(0,Math.min(innerHeight-16,m.clientY-y))+'px'};
+ if(b.dataset.name)w.querySelector('.text a').focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('.pop'),w=e.target.closest('.win'),held=pressed;pressed=null;
+ if(b)pop(b);else if(w){if(e.target.closest('.close'))shut(w);else if(e.target.closest('.tb'))tap(w,e)}else if(!held)closeAll()}); // held: a drag which began in a popup and ended outside
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wins.length)shut(wins.at(-1))});
+// A popup comes to the front when it is touched, its title bar moves it
+document.addEventListener('pointerdown',e=>{const w=pressed=e.target.closest('.win'),t=e.target.closest('.win .tb');dragged=false;if(!w)return;front(w);
+ if(!t||e.target.closest('.close'))return;const r=w.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ t.setPointerCapture(e.pointerId);t.onpointermove=m=>{if(Math.hypot(m.clientX-e.clientX,m.clientY-e.clientY)>3)dragged=true;w.style.left=Math.max(40-r.width,Math.min(innerWidth-40,m.clientX-x))+'px';w.style.top=Math.max(0,Math.min(innerHeight-16,m.clientY-y))+'px'};
  t.onpointerup=t.onpointercancel=()=>{t.onpointermove=null}});
-for(const x of[window,$('f'),document.querySelector('.scroll')])x.addEventListener('scroll',()=>{if(opener!==$('cols'))closePop()},{passive:true}); // the list may scroll when its columns change
-$('body').addEventListener('change',()=>{S.cols=[...$('body').querySelectorAll(':checked')].map(x=>x.dataset.col);draw(true)});
+document.querySelector('main').addEventListener('click',()=>{}); // without it, Safari on iPhones reports no click on plain text
+document.addEventListener('change',e=>{const w=e.target.closest('.win');if(!w)return;S.cols=[...w.querySelectorAll(':checked')].map(x=>x.dataset.col);draw(true)});
 // The address holds the system and the step, so that Back, reload and links work
 const main=document.querySelector('main');
 const link=(how='replaceState',state=null)=>{try{history[how](state,'',`#${S.host}-${ID[S.arch]}-${S.mac}${main.classList.contains('table')?'-table':''}`)}catch{}};
-function step(table){closePop();main.classList.toggle('table',table);$('title').textContent=table?'Classic Mac emulators':'Find a classic Mac emulator';(table?document.querySelector('.scroll'):$('host')).focus({preventScroll:true})}
+function step(table){closeAll();main.classList.toggle('table',table);$('title').textContent=table?'Classic Mac emulators':'Find a classic Mac emulator';(table?document.querySelector('.scroll'):$('host')).focus({preventScroll:true})}
 const inHash=()=>location.hash.endsWith('-table');
 // "List all" has a view and order of its own. They are kept in the history only, for Back and reload, and the visitor's own ones return afterwards
 let own=null;
@@ -381,15 +407,15 @@ $('f').addEventListener('change',e=>{const t=e.target;
 // Back to how the page opens on the first visit, so the address must not hold another system either
 $('reset').onclick=()=>{S={...START,...found};controls();draw();try{history.replaceState(null,'',location.pathname+location.search)}catch{}};
 // No filters at all, not even the detected system, and straight to the list
-$('all').onclick=()=>{S={...START,host:'any',arch:'any',active:'',source:true,sort:S.sort,view:S.view,cols:S.cols};const v={sort:'name',view:'list'};views(v);controls();draw();link();document.querySelector('.scroll').scrollTo(0,0);step(true);link('pushState',v)};
+$('all').onclick=()=>{S={...START,...OPEN,sort:S.sort,view:S.view,cols:S.cols};const v={sort:'name',view:'list'};views(v);controls();draw();link();document.querySelector('.scroll').scrollTo(0,0);step(true);link('pushState',v)};
 addEventListener('hashchange',()=>{fromHash();views(inHash()&&history.state);controls();draw();step(inHash())});
-// The changelog is not essential: without it, its button stays hidden
-fetch('changelog.md',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{INFO.changes=t.trim().replace(/\r/g,'').replace(/^## (.*)$/gm,'**$1**').replace(/^- /gm,'• ');$('changes').hidden=false}).catch(()=>{});
+// The updates are not essential: without them, their button stays hidden
+const updates=fetch('updates.csv',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{U=csv(t).sort((a,b)=>b.date.localeCompare(a.date))}).catch(()=>{});
 (async()=>{
  try{const r=await fetch('emulators.csv');if(!r.ok)throw 0;E=csv(await r.text())}
  catch{$('count').textContent='The list could not be loaded. Please reload the page.';return}
  let saved;try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
  found=await detect();S={...S,...saved,...found};
  fromHash();views(inHash()&&history.state);
- controls();draw();$('all').disabled=false;if(inHash())step(true);document.body.dataset.ready=1})();
+ controls();draw();$('all').disabled=false;if(inHash())step(true);await updates;$('changes').hidden=!U.length;document.body.dataset.ready=1})();
 }</script></body></html>

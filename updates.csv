@@ -1,0 +1,150 @@
+date,emulators,version,changes
+2026-12-30,Ptolemy-Ports,p14,Uses fewer processors on small computers.
+2026-12-30,Ptolemy-Ports,p13,Shows the battery of a laptop in the Mac's menu bar. The mouse is smoother in Photoshop.
+2026-12-30,Ptolemy-Ports,p12,"Can keep its settings beside the program, to take it to another computer in one folder."
+2026-12-30,ShapeShiftShaver,r91,Shows the battery of a laptop in the Mac's menu bar. Apple keyboards on Linux have Command and Option where they are printed.
+2026-12-30,ShapeShiftShaver,r90,Images are no longer missing from pictures copied in PowerPC programs.
+2026-12-30,BII-SSS,r91,Apple keyboards on Linux have Command and Option where they are printed.
+2026-12-30,BII-SSS,r90,Corrects wrong results of calculations with the JIT on PCs and Intel Macs.
+2026-12-30,Chameleon,1.1,"Runs Mac OS up to 9.2.x and prints on the printers of macOS and Windows. Takes disks and CDs while the Mac runs, and can pass USB devices through if you build it yourself."
+2026-12-30,POM68K,0.3.7,"JIT for the 68030 on Apple silicon and Linux with ARM processors, faster 68040 Macs, and it reads external drives on macOS."
+2026-12-30,SheepStation,1.0.0-rc.4,"Faster JIT, a smaller program, and control by AI assistants if you allow it."
+2026-12-30,Blue,2026.12.10,"Runs System 7.1 to Mac OS 8.1, which is experimental. Old games can be slowed down, and there can be up to eight drives."
+2026-12-30,Basilisk68k,3.3,"File sharing works again together with a shared folder, and the source of the sound input can be chosen."
+2026-12-30,Behistun,1.2.0,"Runs 64-bit programs for Mac OS X, and Xcode 3.1.4. Network access can be limited for each program."
+2026-12-30,G4MDD Emu,0.1.0,First version.
+2026-12-29,Ptolemy-Ports,p11,"Takes more than one disk, also while the Mac runs. A disk image can be open in only one emulator at a time."
+2026-12-29,ShapeShiftShaver,r89,"Corrects mouse clicks which had no effect in r88. The window stays where it is when Mac OS changes the screen size, and a disk image can be open in only one emulator at a time."
+2026-12-29,BII-SSS,r89,"The window stays where it is when Mac OS changes the screen size, and a disk image can be open in only one emulator at a time."
+2026-12-29,vBlub,1.0 beta,First version.
+2026-12-29,Macintosh LC,1.0,First version.
+2026-12-29,BMMacintosh,0.4.2,"Better picture of the Mac II on the Raspberry Pi 4, and readable text when the Mac's screen is larger than yours."
+2026-12-29,CRTVMac,1.2,"Internet access through MacTCP, and the noise of a fan if you like."
+2026-12-29,CRTVMac,1.1,Remembers the ROM file.
+2026-12-29,CRTVMac,1.0,First version.
+2026-12-29,Blue,2026.12.9,No more black background on macOS when Mac OS windows are shown among your own.
+2026-12-29,Blue,2026.12.8,Mac OS 9.1 can be installed on new disks. The startup order of the drives can be changed.
+2026-12-29,Behistun,1.1.2,Starts on a test version of macOS 27.3 with some protections turned off.
+2026-12-29,Behistun,1.1.1,Corrects damaged fonts in macOS and programs for the classic Mac OS which froze.
+2026-12-29,Behistun,1.1.0,Runs 68k and PowerPC programs for the classic Mac OS.
+2026-12-28,Ptolemy-Ports,p10,"Checks files which are dropped on the settings window, so that only real disk images become disks."
+2026-12-28,Ptolemy-Ports,p9,"First version for the Raspberry Pi 5. Emulates up to four processors, and shared folders no longer need Ptolemy Tools."
+2026-12-28,Systemless,0.150.0,35 more games and programs on its website. In the browser it has an optional JIT.
+2026-12-28,Basilisk68k,3.2.5,"Up to eight shared folders, without the crashes when copying many files. The startup disk can be chosen."
+2026-12-28,HappyMac,1.0.2,"Adds many Power Macs and PowerBooks up to the G3, a JIT for PowerPC, and 3D on some models."
+2026-12-28,HappyMac,1.0.1,"Adds the first Power Macs (6100, 7100 and 8100), and is faster."
+2026-12-26,QEMU-cat7,2026-12-26,"Power Mac G4 and G5: runs on macOS 10.13 (Intel) or 11 (Apple silicon) and newer, not only on macOS 26. Effects in 3D programs no longer stall when they are drawn for the first time."
+2026-12-25,RetroBoot,7.7.4,Corrects the mouse pointer in Windows 95 and 98.
+2026-12-25,Systemless,0.149.0,"41 more games and programs on its website, and many corrections to windows and scroll bars."
+2026-12-24,RetroBoot,7.7.3,The graphics card can be chosen for each Windows disk.
+2026-12-24,RetroBoot,7.7.2,"Windows starts again on PCs, which failed in 7.7.1."
+2026-12-24,Chameleon,1.0,First version.
+2026-12-24,BMMacintosh,0.4.1,Newer versions of BasiliskII and SheepShaver.
+2026-12-23,Systemless,0.148.0,"23 more games and programs on its website, and corrections to windows."
+2026-12-23,POM68K,0.3.6,"17 more models, most of them PowerBooks, with sleep and external monitors. New processor core with a faster 68040, but a slower 68030 until 0.3.7."
+2026-12-22,BII-cat7; SS-cat7,2026-12-22,"Floppy disks of 400K and 800K can be erased correctly, and System 7 can use disks in the format of the first Macs (MFS)."
+2026-12-22,SheepRazor,0.3.1,"Mac OS 9.1 to 9.2.2 start on 64-bit Windows, and Quake III runs more than twice as fast there."
+2026-12-22,SheepRazor,0.3.0,Mac OS 9.1 to 9.2.2 start. First downloads for 32-bit Windows and for Linux on x86-64.
+2026-12-22,BMMacintosh,0.4.0,"Screenshots, smoother picture on the Raspberry Pi 4 and 5, and a mouse without delay on the Mac Plus."
+2026-12-21,ClassicMac,6.0.1,"More ready-made systems to download, among them a new Mac OS 9.2.2 with 158 games and programs."
+2026-12-21,SheepStation,1.0.0-rc.3,"Faster display for new Macs, and a preview of 3D with OpenGL."
+2026-12-21,Basilisk68k,3.05,Corrects the clock and the saved settings of the Macintosh IIci.
+2026-12-20,Macxine,0.1.0,"New name, before it was MacClassic. Adds the Macintosh Classic II, a JIT for the Quadra 700, more screen sizes and serial ports."
+2026-12-20,BII-cat7,2026-12-20,"Takes floppy disks and CDs while the Mac runs, and uses less of the processor when idle."
+2026-12-20,SS-cat7,2026-12-20,"Takes floppy disks and CDs while the Mac runs, uses less of the processor when idle, and corrects crashes with the JIT."
+2026-12-19,HappyMac,1.0.0,First version.
+2026-12-18,BeigeBox,0.0.6,"First version to download. Mac OS X 10.4 starts, video is smoother, and whole machines can be saved under a name."
+2026-12-18,ClassicMac,6.0.0,"Adds the Macintosh 512K, Plus, SE and Classic and the Power Macintosh 7500, and downloads from Macintosh Garden on macOS."
+2026-12-18,SheepStation,1.0.0-rc.2,Can show Linux programs such as Firefox in windows of Mac OS 9.
+2026-12-17,ppcosxkvm,1.0.1 (Windows),"The download contains the program with windows and buttons, not only the command line."
+2026-12-17,ppcosxkvm,1.0.0 (Windows),"First version for Windows, with 3D and sound."
+2026-12-17,DingusPPC,1.05 alpha,More programs run.
+2026-12-16,Ptolemy,1.0,"First finished version. The processor can be slowed down for old games, Mac OS 9 installs more reliably, and the program is in seven languages."
+2026-12-16,QEMU,11.2.0,OpenBSD starts on the Power Mac. The release notes name no other changes for Macs.
+2026-12-13,ClassicMac,5.6.0,Uses much less of the processor while Mac OS 9 is idle. Adds a proxy which lets old browsers open modern websites.
+2026-12-13,PocketShaver,1.0b20,"Two display modes for pixel art, adjustable CD speed, more buttons for the gamepad on the screen, and support for old iPhones again."
+2026-12-13,PocketShaverX,0.1b1,"First version, for Mac OS X 10.0 to 10.4."
+2026-12-13,QEMU-cat7,2026-12-13,Power Mac G4: Mac OS 9.2 starts with a shared folder and the exact mouse pointer together. No more repeated sounds on Windows.
+2026-12-13,SheepRazor,0.2.2,Mouse clicks land where they should in full screen.
+2026-12-11,QEMU-cat7,2026-12-11,"Power Mac G4 and G5: the pointer follows your mouse exactly, in Mac OS 9 (G4) and Mac OS X."
+2026-12-11,RustyPPC,0.1.0 alpha 1,First version.
+2026-12-10,QEMU-cat7,2026-12-10,"68k Macs: TV and radio card for the Quadra 840AV, and video and sound input from files, streams or a camera."
+2026-12-10,Ptolemy,1.0 beta 6,"Runs Mac OS 9.2.2, and emulates a 3dfx Voodoo 5."
+2026-12-09,BII-cat7; SS-cat7,2026-12-09,"Prints on the printers of macOS and Windows, or to PDF files."
+2026-12-06,QEMU-cat7,2026-12-06,"68k Macs: sound without gaps on the Mac II, IIx and IIcx, and the option to run each model at its original speed."
+2026-12-05,Mini vMac for Android,1.7.3,"Made for Android 16, needs Android 7 or newer, and drags better with a trackpad."
+2026-12-05,izmac,1.6.0,"Adds the Macintosh 128K, 512K and 512Ke, and more ready-made examples such as PageMaker."
+2026-12-01,izmac,1.5.0,"Ethernet, for internet access in Mac OS and Linux."
+2026-12-01,izmac,1.4.2,Better mouse support outside Mac OS.
+2026-11-29,ROMAW,1.1.1,"Can write to AppleShare servers, runs Acrobat Reader better, and has settings for each program."
+2026-11-29,ROMAW,1.1,"Connects to AppleShare servers, but only for reading."
+2026-11-28,Macxine,0.0.2,The Quadra 700 is about twice as fast.
+2026-11-28,Macxine,0.0.1,"First version, under the name MacClassic."
+2026-11-27,PiMac,0.6,"Sets the Mac's clock from the internet, with a network cable."
+2026-11-25,Ptolemy,1.0 beta 5,"Sharper 3D, screens of up to 4K, and faster H.264 video."
+2026-11-25,Livadix,0.37.27,First version.
+2026-11-24,PowerMacEmulator,0.2.0,Adds a separate program for Rhapsody.
+2026-11-24,PowerMacEmulator,0.1.0,First version.
+2026-11-22,PocketShaver,1.0b19,"More accurate 3D, and first support for the iPhone Duo."
+2026-11-22,POM68K,0.3.5,"Assistant for the first start, saved states which include the disks, a debugger, and two more models."
+2026-11-22,ROMAW,1.0,First version.
+2026-11-16,UTM,5.0.9,"USB drives work more reliably, and the picture is smoother on fast displays."
+2026-11-15,OpenPowerMac,0.0.3,First version.
+2026-11-14,OpenMac,0.7.5,Adds the Macintosh SE/30.
+2026-11-13,PiMac,0.5.1,Cleaner sound.
+2026-11-13,OpenMac,0.7.4,"The Quadra 650 and 950 start again after a file was dropped on the window, which failed in 0.7.3."
+2026-11-13,OpenMac,0.7.3,"Disks made from dropped files can be removed, and the Quadra 950 keeps its settings."
+2026-11-11,PiMac,0.5,"The SE/30 has its math coprocessor, and Macs can be chosen by name in the menu."
+2026-11-10,QEMU-cat7,2026-11-10,"68k Macs: prints on the printers of macOS and Windows, or to PDF files."
+2026-11-01,PocketShaver,1.0b17,"JIT on iPhones and iPads with StikDebug, about four times as fast."
+2026-11-01,BII-RandoOnSteam,0.1,First version.
+2026-11-01,SS-RandoOnSteam,0.1,"First version. Runs Mac OS X 10.0 to 10.5, too."
+2026-11-01,Snow,1.6.0,"Adds the Macintosh Portable, LC, LC II and LC III, and can run faster than the originals."
+2026-10-29,Platinum,0.1.0,First version.
+2026-10-23,Granny Smith,0.10.1,Shows the speed correctly in every mode.
+2026-10-22,Granny Smith,0.10.0,"JIT for PowerPC in the browser, and Mac OS X 10.0.3 and 10.1 on the Power Macintosh G3."
+2026-10-18,UTM,5.0.8,"Corrects slow installation from CDs in USB drives, which came with 5.0.7."
+2026-10-16,UTM,5.0.7 beta,"Support for the iPhone Duo, and corrections to snapshots."
+2026-10-15,PowerMac,1.0.0 beta 11,First version to download.
+2026-10-11,Granny Smith,0.9.4,"AppleTalk for the Lisa, more accurate calculations, and safer handling of damaged disks."
+2026-10-03,DingusPPC,1.04c alpha,CDs can be inserted and ejected. Better support for the iMac G3 and for BeOS.
+2026-08-11,QEMU,11.1.0,The release notes name no changes for Macs.
+2026-07-30,MAME,0.289,"A/UX runs on more Macs, and the first Power Macs are more stable: Mac OS 8.1 and 8.5 start on them."
+2026-07-25,DingusPPC,1.04b alpha,"More Pippin titles run, and the Mac OS X Public Beta and BeOS start. PCI Power Macs are more stable."
+2026-07-17,BasiliskII; SheepShaver,2026-07-17 (macOS),New icon for macOS 26.
+2026-07-06,Snow,1.5.0,"Runs A/UX, emulates a printer, and uses the CD drive of your computer on Windows."
+2026-06-24,RPi-Mac,0.7.0,"One image for the Raspberry Pi Zero 2 W, 4 and 5."
+2026-06-17,RPi-Mac,0.6.0,"Easier setup over Wi-Fi, a faster BasiliskII, and a fix for a damaged boot partition."
+2026-06-15,RPi-Mac,0.5.0,Can also run Windows 98.
+2026-05-28,MAME,0.288,No changes for Macs which stand out.
+2026-04-21,QEMU,11.0.0,The release notes name no changes for Macs.
+2026-04-20,Snow,1.4.1,"Audio CDs, and a clipboard shared with your computer."
+2026-03-30,MAME,0.287,No changes for Macs which stand out.
+2026-02-23,BII-rcarmo,1.0.5,"Faster, and can be controlled from another computer with VNC."
+2026-02-22,Cockatrice III,0.5g,"Better access to the local network, and a version for 32-bit Mac OS X."
+2025-12-30,BII-rcarmo,1.0.4,Works better with the display of the Raspberry Pi.
+2025-12-30,BII-rcarmo,1.0.20251230,First packages for the Raspberry Pi.
+2025-03-06,Mini vMac for Android,1.7.2,Corrects several crashes.
+2025-03-02,Mini vMac for Android,1.7.1,Built without optimizations.
+2025-01-25,BasiliskII; SheepShaver,2025-01-25 (macOS),"Restarting Mac OS works without crashing, and the window can be enlarged in finer steps."
+2024-07-09,Mini vMac for iOS,2.6,"Larger screen for the Mac II, more shortcuts of the keyboard reach the Mac, and it needs iOS 13.4 or newer."
+2024-02-28,SheepShaver,2024-02-28 (macOS),"The settings file is back in its old place, and the mouse can be captured from the start."
+2024-02-28,BasiliskII,2024-02-28 (macOS),The mouse can be captured from the start.
+2023-03-15,macintosh.js,1.2.0,"The window can be resized, and the parts it is built from are up to date."
+2022-05-27,Mini vMac,37.03 beta,"Runs natively on Apple silicon, and refuses files which are not Mac disk images, to protect them."
+2022-05-26,Mini vMac for iOS,2.5,"Based on Mini vMac 37.03, and corrects a crash on iPads."
+2021-01-04,macintosh.js,1.1.0,"Programs for more processors, among them Apple silicon."
+2020-10-28,Cockatrice III,0.5a,"Corrects the sound, and can set the Mac's clock back to 1998."
+2020-10-23,macintosh.js,1.0.7,Newer versions of the parts it is built from.
+2020-10-01,Mini vMac for iOS,2.4,Based on a test version of Mini vMac 37.
+2019-09-28,Executor,0.1.0,"First version of ""Executor 2000""."
+2016-05-15,Cockatrice III,0.4g,Corrects the keyboard and the sound.
+2015-09-14,Shoebill,0.0.5,"Network access, several monitors, and a faster and more accurate processor."
+2014-07-04,Shoebill,0.0.4,"First version for Windows and Linux. Runs A/UX 3.0.1 and 3.1, with up to millions of colors."
+2014-05-24,Shoebill,0.0.3,"Full screen, and A/UX can restart and shut down."
+2013-03-15,PCE,0.2.2,Emulates the floppy drive of the Macs more exactly.
+2011-09-06,PCE,0.2.1,"Adds the Macintosh SE and Classic, and sound."
+2011-07-13,PearPC,0.5,JIT for 64-bit processors.
+2009-11-30,PCE,0.2.0,Adds the Macintosh Plus.
+2005-12-20,PearPC,0.4,"DVD drives, which Mac OS X 10.4 needs to be installed."
+2004-09-05,PearPC,0.3.1,"Keeps more translated code, for more speed."
