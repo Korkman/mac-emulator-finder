@@ -109,7 +109,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | RetroBoot | v7.7.4 | `docs/manual/`, `docs/guide/` |
 | ppcosxkvm | 2026-11-20 *, Windows: v1.0.1-windows * | `docs/USAGE.md`, `docs/GETTING-STARTED.md`; for Windows the `README.md` and `docs/WINDOWS.md` of CIRE328/QEMU-MacOSPPC-Windows-Sound-3D |
 | BMMacintosh | v0.4.2 | `docs/USER_GUIDE.md`, `CHANGELOG.md` |
-| Infinite Mac | – | `README.md`, `CHANGELOG.md`. Its releases contain only disk images. |
+| Infinite Mac | – * | `README.md`, `CHANGELOG.md`, [Infinite Mac blog posts](https://blog.persistent.info/search/label/Infinite%20Mac). Its releases contain only disk images. |
 | Platinum | v0.1.0 * | `README.md`. v0.2.0 had no downloads. |
 
 ### Without Mac OS
