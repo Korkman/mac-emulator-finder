@@ -9,6 +9,11 @@ For everyone who updates `emulators.csv`, people and AI agents alike, so that no
 4. Fill in only what a source says. Leave a field empty if nothing is known; `no` needs a source as well, such as a list of what is missing, or source code without any trace of the feature. Do not copy features from the emulator a fork is based on without checking.
 5. Many of these projects are written with AI and change daily. Plans, to-do lists and notes for agents (`plan.md`, `TODO.md`, `docs/planning`) describe wishes, not features.
 
+The workflow "New releases" does step 2 for releases every day: it runs `check-releases.py` and lists the emulators with a release newer than their newest line in `updates.csv` in an [issue](https://github.com/Korkman/mac-emulator-finder/issues?q=label%3Anew-releases). Start there. It does not notice:
+- changes without a release, so emulators with a "–" below mostly have to be checked by hand
+- PCE, PearPC, Advanced Mac Substitute, the stable version of Mini vMac and the apps in the Play Store, which are published elsewhere
+- releases without downloads
+
 ### Ways to get at it
 - GitHub's API allows 60 requests per hour without a login, and 10 searches per minute. These do not count: `https://github.com/OWNER/REPO/releases.atom`, `commits.atom`, `releases/expanded_assets/TAG` (the list of downloads) and `https://raw.githubusercontent.com/OWNER/REPO/HEAD/FILE`.
 - To search a project, use `git clone --depth 1 --filter=blob:limit=400k`. For the history alone, use `git clone --bare --filter=tree:0`.
@@ -137,5 +142,6 @@ GitHub's date of creation is not enough if a project is older than its page ther
 - Change "Checked" here, also if nothing in the table had to change.
 - Add new emulators to a table above, and those which were left out to "Looked at and left out".
 - Add every new release to `updates.csv`, also those between the one under "Checked" and the newest. Keep the newest ten of each emulator.
+- If a release needs no line there, for example because it is not the emulator, add it to `IGNORE` in `check-releases.py`. Otherwise it is reported every day.
 - Fill in the column `added` for new emulators.
 - Open the page locally and look at the changed emulators. Every line of the CSV file needs the same number of fields.

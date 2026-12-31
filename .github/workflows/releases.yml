@@ -1,0 +1,54 @@
+# Looks for new releases once a day and keeps an issue with the emulators which need a reevaluation.
+# The issue is assigned to the owner of the project, who gets a mail from GitHub when it is opened,
+# when a new release is added to it and when it is closed.
+name: New releases
+
+on:
+  schedule:
+    - cron: "47 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: releases
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare the releases with updates.csv
+        run: |
+          python3 check-releases.py > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the issue
+        run: |
+          title=$(head -n 1 report.md)
+          tail -n +3 report.md > body.md
+          issue=$(gh issue list --label new-releases --state open --json number --jq '.[0].number // empty')
+          if [[ $title == "0 "* ]]; then
+            # Stays open if something could not be read, because it may be missing from the report
+            if [ -n "$issue" ] && ! grep -q "^Could not be read" report.md; then
+              gh issue close "$issue" --comment "All emulators are up to date."
+            fi
+            exit 0
+          fi
+          if [ -z "$issue" ]; then
+            gh label create new-releases --force --description "Emulators with releases which are not in updates.csv"
+            gh issue create --title "$title" --body-file body.md --label new-releases --assignee "$GITHUB_REPOSITORY_OWNER"
+            exit 0
+          fi
+          gh issue view "$issue" --json body --jq .body | tr -d '\r' > old.md
+          gh issue edit "$issue" --title "$title" --body-file body.md
+          # Editing does not send a mail, a comment does
+          if grep '^| .*](' body.md | grep -vxFf old.md > new.md; then
+            { echo "$title. New since the last check:"; echo; echo "| Emulator | In updates.csv | Newest release |"; echo "|---|---|---|"; cat new.md; } > comment.md
+            gh issue comment "$issue" --body-file comment.md
+          fi
