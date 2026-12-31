@@ -1,4 +1,8 @@
 date,emulators,version,changes
+2026-12-31,vBlub,1.0 beta 2,Closes a security hole with machines made by somebody else. Mac OS X 10.3 no longer keeps a whole processor busy.
+2026-12-31,Ptolemy-Ports,p15,"Can run some programs made only for the G5. The window's close box works with 3D support turned on, too."
+2026-12-31,Blue,2026.12.11,"First version for Haiku. Runs programs which need a G4 with AltiVec, and the speed can be limited in 22 steps."
+2026-12-31,Behistun,1.2.1,Explains during setup that the 64-bit version of Mac OS X also runs 32-bit programs.
 2026-12-30,Ptolemy-Ports,p14,Uses fewer processors on small computers.
 2026-12-30,Ptolemy-Ports,p13,Shows the battery of a laptop in the Mac's menu bar. The mouse is smoother in Photoshop.
 2026-12-30,Ptolemy-Ports,p12,"Can keep its settings beside the program, to take it to another computer in one folder."
@@ -16,7 +20,7 @@ date,emulators,version,changes
 2026-12-29,Ptolemy-Ports,p11,"Takes more than one disk, also while the Mac runs. A disk image can be open in only one emulator at a time."
 2026-12-29,ShapeShiftShaver,r89,"Corrects mouse clicks which had no effect in r88. The window stays where it is when Mac OS changes the screen size, and a disk image can be open in only one emulator at a time."
 2026-12-29,BII-SSS,r89,"The window stays where it is when Mac OS changes the screen size, and a disk image can be open in only one emulator at a time."
-2026-12-29,vBlub,1.0 beta,First version.
+2026-12-29,vBlub,1.0 beta 1,First version.
 2026-12-29,Macintosh LC,1.0,First version.
 2026-12-29,BMMacintosh,0.4.2,"Better picture of the Mac II on the Raspberry Pi 4, and readable text when the Mac's screen is larger than yours."
 2026-12-29,CRTVMac,1.2,"Internet access through MacTCP, and the noise of a fan if you like."

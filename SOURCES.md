@@ -60,7 +60,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | BII-rcarmo, SS-rcarmo | v1.0.5 | `README.md`, `JIT-STATUS.md` |
 | BII-RandoOnSteam, SS-RandoOnSteam | 0.1 | `README.md`, forum thread [12816](https://www.emaculation.com/forum/viewtopic.php?t=12816) |
 | SheepRazor | v0.3.1 | `README.md` |
-| Blue | v2026.12.10 | `docs/guide.md`, `docs/printing.md`, `docs/shared-folder.md`, `docs/input.md`, `docs/3d.md`, `docs/releases/` |
+| Blue | v2026.12.11 * | `docs/guide.md`, `docs/printing.md`, `docs/shared-folder.md`, `docs/input.md`, `docs/3d.md`, `docs/releases/` |
 | SheepStation | v1.0.0-rc.4 | `CHANGELOG.md`, `docs/FAQ.md`, `docs/RELEASE-NOTES.md`, `SheepShaver/docs/USER-HANDBOOK.md`; about other forks: `docs/FORK-ECOSYSTEM.md` |
 | PocketShaver, PocketShaverX | 1.0b20-jit, X-0.1b1 | `README.md`, forum threads [11719](https://www.emaculation.com/forum/viewtopic.php?t=11719) and [12860](https://www.emaculation.com/forum/viewtopic.php?t=12860). PocketShaverX is the branch `os-x`, its releases start with `X-`. |
 | PocketBasilisk | – | `README.md` (`docs/PocketShaver-README.md` is that of the original) |
@@ -99,8 +99,8 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | RustyPPC | v0.1.0-alpha.1 | `README.md` |
 | PearPC | – | `README.md`, `ChangeLog` |
 | Ptolemy | v1.0-gold | `README.md`, `docs/systems.md`, forum thread [12836](https://www.emaculation.com/forum/viewtopic.php?t=12836) |
-| Ptolemy-Ports | p14 * | `docs/manual.txt`, `docs/release-notes/`, forum thread [12871](https://www.emaculation.com/forum/viewtopic.php?t=12871) |
-| vBlub | v1.0.0-beta.1 * | `README.md` ("What works"), `docs/RELEASE-1.0.md` |
+| Ptolemy-Ports | p15 * | `docs/manual.txt`, `docs/release-notes/`, forum thread [12871](https://www.emaculation.com/forum/viewtopic.php?t=12871) |
+| vBlub | v1.0.0-beta.2 * | `README.md` ("What works"), `docs/RELEASE-1.0.md` |
 | G4MDD Emu | release (0.1.0) * | `README.md`. The source code is not published. |
 | Granny Smith | v0.10.1 | `docs/user/`, `USAGE.md`, `CHANGELOG.md` |
 
@@ -120,7 +120,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 ### Without Mac OS
 | Emulator | Checked | Where to look |
 |---|---|---|
-| Behistun | 1.2.0 | `RELEASE_NOTES.md`, `docs/COMPATIBILITY.md`, `docs/CLASSIC.md` |
+| Behistun | 1.2.1 * | `RELEASE_NOTES.md`, `docs/COMPATIBILITY.md`, `docs/CLASSIC.md` |
 | Darling | – | [Documentation](https://docs.darlinghq.org/), [blog](https://blog.darlinghq.org/). The releases on GitHub are parts of the nightly builds. |
 | Systemless | v0.150.0 | `CHANGELOG.md`, `README.md`. Most commits only add games to the website. |
 | Executor | – | `README.md`, `docs/subsystems/` |

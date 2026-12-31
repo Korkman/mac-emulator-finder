@@ -14,6 +14,7 @@ OWN = "korkman/"  # the AppImage builders follow the emulators
 
 # Releases which need no line in updates.csv, as a pattern for the start of the tag or for the date of a build
 IGNORE = {
+    "BII-rcarmo": r"v1\.0\.5-patch-3$",  # listed as 1.0.5
     "BasiliskII": r"2026-11-24",  # the Windows build of this day is BII-cat7
     "Chameleon": r"(?!chameleon-)",
     "Darling": r"ci--",  # parts of the nightly builds
@@ -72,7 +73,14 @@ def thread(number):
 
 
 def digits(text):
-    return re.sub(r"\D", "", text)
+    """The digits of a version, without parts which are zero: "1.0 beta 2" is the same as "v1.0.0-beta.2"."""
+    return "".join(n for n in re.findall(r"\d+", text) if int(n)).lstrip("0")
+
+
+def same(tag, version):
+    """Whether a tag is this version. Both are written in many ways, and some tags leave the end out."""
+    a, b = digits(tag), digits(version)
+    return a == b or b.startswith(a) or len(b) > 3 and b in a
 
 
 def newer(releases, name, saved, versions):
@@ -81,12 +89,12 @@ def newer(releases, name, saved, versions):
     before = (datetime.date.fromisoformat(saved) - datetime.timedelta(1)).isoformat()
     new = []
     for time, tag, link in sorted(releases, reverse=True):
-        date, number = time[:10], digits(tag)
+        date = time[:10]
         if re.match(IGNORE.get(name, r"(?!)"), tag):
             continue
         if date <= saved:
             # Several releases on one day: those before the first known version are new
-            if not versions or not number or date < before or any(digits(v) in number or number in digits(v) for v in versions):
+            if not versions or not digits(tag) or date < before or any(same(tag, v) for v in versions):
                 break
         new.append((date, tag, link))
     return new
