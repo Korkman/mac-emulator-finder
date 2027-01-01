@@ -130,7 +130,7 @@ tr.need th,tr.need td{background:#ccf}
 <script>{
 const $=i=>document.getElementById(i),KEY='mac-emulator-finder-7';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2">$1</a>');
+const md=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 const HOSTS={windows:['Windows',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM'}],macos:['macOS',{aarch64:'Apple silicon',x86_64:'Intel'}],linux:['Linux',{x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'}],haiku:['Haiku',{x86_64:'64-bit'}],ios:['iPhone, iPad',{aarch64:'ARM'}],android:['Android, ChromeOS',{any:'Any'}],web:['Web browser',{any:'Any'}],bare:['Baremetal',{x86_64:'x86, 64-bit',aarch64:'Raspberry Pi'}]};
 const EXTRA=['web','bare']; // have a checkbox. "Host OS" lists only Baremetal, too, for a computer without a system.
 const CPU={x86_64:'x86, 64-bit',i386:'x86, 32-bit',aarch64:'ARM, 64-bit',arm32:'ARM, 32-bit'};
@@ -262,7 +262,7 @@ const past=e=>{const l=U.filter(u=>u.emulators.split('; ').includes(e.name)).sli
 const news=()=>[...new Set([...U.map(u=>u.date),...E.map(e=>e.added)])].filter(Boolean).sort().reverse().map(d=>{const a=E.filter(e=>e.added===d).map(e=>e.name).sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
  return`<h2>${esc(d)}</h2><ul class="log">`+U.filter(u=>u.date===d).map(u=>line(u.emulators.split('; ').map(name=>head({name})).join(', ')+' '+esc(u.version),u.changes)).join('')+(a.length?`<li><b>Added to the finder:</b> ${a.map(name=>head({name})).join(', ')}</li>`:'')+'</ul>'}).join('');
 // The popup of an emulator: "label URL; label URL" as a list, the facts, what is special, the note and the updates
-const card=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+facts(e)+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'')+`<p><b>Updates:</b></p>${past(e)}`;
+const card=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}" target="_blank" rel="noopener">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+facts(e)+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'')+`<p><b>Updates:</b></p>${past(e)}`;
 // It is the same everywhere, whatever the filters are
 const OPEN={host:'any',arch:'any',active:'',source:true};
 const about=e=>{const s=S;S={...START,...OPEN};try{return card(e)}finally{S=s}};
