@@ -45,7 +45,7 @@ Look again only if the reason may have changed.
 Not examined closely yet: rsemu, Rhapsody-Emulator (EastCation, a sibling of PowerMacEmulator), Basilisk2-haiku64, MacEMUs (retrochristian5000).
 
 ## The emulators
-"Checked" is the newest release whose changes are in the table. "–" means that there are no releases, or none that say anything about the state of the project; use the commits since the date instead. All were checked on 2026-12-30, the ones marked with * on 2026-12-31. File names are paths in the project on GitHub.
+"Checked" is the newest release whose changes are in the table. "–" means that there are no releases, or none that say anything about the state of the project; use the commits since the date instead. All were checked on 2026-12-30, the ones marked with * on 2026-12-31, those with ** on 2027-01-01. File names are paths in the project on GitHub.
 
 ### Based on BasiliskII and SheepShaver
 Many of these still contain the README, `TECH` and settings pages of the original. They say nothing about the fork.
@@ -54,7 +54,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 |---|---|---|
 | BasiliskII, SheepShaver | – | The builds are announced in the forum: BasiliskII for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5282) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7361), SheepShaver for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5325) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7360). The releases on GitHub are from 2020. |
 | BII-cat7, SS-cat7 | 2026-12-22 | `README.md`, forum threads [12859](https://www.emaculation.com/forum/viewtopic.php?t=12859) and [12850](https://www.emaculation.com/forum/viewtopic.php?t=12850) |
-| ShapeShiftShaver, BII-SSS | r92 * | `docs/manual.txt`, `docs/release-notes/` |
+| ShapeShiftShaver, BII-SSS | r94 ** | `docs/manual.txt`, `docs/release-notes/` |
 | Cockatrice III | v05_g | `README`, `ChangeLog` |
 | Basilisk68k | v3.3 | `docs/user_manual.md`, and the forum threads [12856](https://www.emaculation.com/forum/viewtopic.php?t=12856) for release notes and [12866](https://www.emaculation.com/forum/viewtopic.php?t=12866) for the AppImage |
 | Chameleon | chameleon-1.1 | `Chameleon/README.md`, forum thread [12870](https://www.emaculation.com/forum/viewtopic.php?t=12870). The project is called macemu and its other releases are not Chameleon. |
@@ -77,16 +77,16 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | Mini vMac | 37.03 | [Homepage](https://www.gryphel.com/c/minivmac/) for the stable version, `README.md` for the community version |
 | Mini vMac for iOS | v2.6 * | `README.md` |
 | Mini vMac for Android | v1.7.2 * | No documentation. The apps in the Play Store are newer than the releases; versions are in `minivmac/build.gradle`, features in `minivmac/src/main/java/`. |
-| CRTVMac | v1.2 * | `README.md` (`README.txt` is that of Mini vMac) |
+| CRTVMac | CRTRetroDevices v1.0 ** | `devices/CRTVMac/README.md` (`README.txt` is that of Mini vMac). Its own project was removed on 2027-01-01, when it became part of CRTRetroDevices. |
 | µvMac | – | `README.md`, `docs/options.html` |
 | izmac | v1.6.0 * | `doc/manual.md`, `doc/options.md`, `doc/controls.md`, `doc/printing.md`, `doc/ethernet.md`, `doc/appletalk.md`; for Android `frontend/android/README.md` |
 | POM68K | v0.3.7 | `README.md`, `CHANGELOG.md`, `STATUS.md` |
 | Livadix | v0.37.27 | `README.md`, `docs/CHANGELOG.md`, `docs/NOTES.md` |
-| sdlmac 1, 2, 3 | – * | `README.md` of each of the three projects, and the finished items in `TODO.md`, which are newer than the README. Parts are in rlucencic/sdlemu and rlucencic/esp32emu, which they include. |
+| sdlmac 1, 2, 3 | – ** | `README.md` of each of the three projects, and the finished items in `TODO.md`, which are newer than the README. Parts are in rlucencic/sdlemu and rlucencic/esp32emu, which they include. |
 | OpenMac | v0.7.5 * | `README.md`; the menus are in `gui/MainWindow.xaml` |
 | Macxine | Macxine-0.1.0 * | `README.md`, `COMMAND_LINE.md` |
 | HappyMac | dev (1.0.2) * | `status.md` for the models, `README.md`. The tags `stable` and `dev` move to newer versions. |
-| Macintosh LC | v1.0 * | `documents/usage.md`, `documents/limits.md`, `documents/validation.md` |
+| Macintosh LC | v1.1 ** | `documents/usage.md`, `documents/limits.md`, `documents/validation.md` |
 | PiMac | v0.6 * | `README.md` |
 | uMac | – | `README.md` |
 | Shoebill | 0.0.5 | `README.md` |
@@ -109,21 +109,21 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | Emulator | Checked | Where to look |
 |---|---|---|
 | QEMU | v11.2.0 | [Documentation of the PowerPC Macs](https://www.qemu.org/docs/master/system/ppc/powermac.html) and [of the 68k Mac](https://www.qemu.org/docs/master/system/target-m68k.html) |
-| QEMU-cat7 | 2026-12-26 (Power Mac), 2026-12-10 (68k) | The release notes of cat7/qemu and cat7/m68k-rom, forum threads [12805](https://www.emaculation.com/forum/viewtopic.php?t=12805) (Windows) and [12803](https://www.emaculation.com/forum/viewtopic.php?t=12803) (macOS). The documents in these projects are those of QEMU. |
+| QEMU-cat7 | 2026-12-26 (Power Mac), 2027-01-01 (68k) ** | `Readme-m68k.txt` and its like in the downloads, the release notes of cat7/qemu and cat7/m68k-rom, forum threads [12805](https://www.emaculation.com/forum/viewtopic.php?t=12805) (Windows) and [12803](https://www.emaculation.com/forum/viewtopic.php?t=12803) (macOS). The documents in these projects are those of QEMU. |
 | UTM | v5.0.9 | [Documentation](https://docs.getutm.app/) |
 | ClassicMac | v6.0.1 | `docs/manual/`, `CHANGELOG.md` |
 | RetroBoot | v7.7.4 | `docs/manual/`, `docs/guide/` |
 | ppcosxkvm | 2026-11-20 *, Windows: v1.0.1-windows * | `docs/USAGE.md`, `docs/GETTING-STARTED.md`; for Windows the `README.md` and `docs/WINDOWS.md` of CIRE328/QEMU-MacOSPPC-Windows-Sound-3D |
 | BMMacintosh | v0.4.2 | `docs/USER_GUIDE.md`, `CHANGELOG.md` |
-| Infinite Mac | – * | `README.md`, `CHANGELOG.md`, [Infinite Mac blog posts](https://blog.persistent.info/search/label/Infinite%20Mac). Its releases contain only disk images. |
+| Infinite Mac | – ** | `README.md`, `CHANGELOG.md`, [Infinite Mac blog posts](https://blog.persistent.info/search/label/Infinite%20Mac). Its releases contain only disk images. |
 | Platinum | v0.1.0 * | `README.md`. v0.2.0 had no downloads. |
 
 ### Without Mac OS
 | Emulator | Checked | Where to look |
 |---|---|---|
 | Behistun | 1.2.1 * | `RELEASE_NOTES.md`, `docs/COMPATIBILITY.md`, `docs/CLASSIC.md` |
-| Darling | – | [Documentation](https://docs.darlinghq.org/), [blog](https://blog.darlinghq.org/). The releases on GitHub are parts of the nightly builds. |
-| Systemless | v0.150.0 | `CHANGELOG.md`, `README.md`. Most commits only add games to the website. |
+| Darling | – ** | [Documentation](https://docs.darlinghq.org/), [blog](https://blog.darlinghq.org/). The releases on GitHub are parts of the nightly builds. |
+| Systemless | v0.151.0 ** | `CHANGELOG.md`, `README.md`. Most commits only add games to the website. |
 | Executor | – | `README.md`, `docs/subsystems/` |
 | ROMAW | v1.1.1 | `docs/runtime-guide.md`, `README.md`, forum thread [12841](https://www.emaculation.com/forum/viewtopic.php?t=12841) |
 | Classetta | – | `docs/running-apps.md`, `README.md`; for the community version theeggcrusher2/Classetta-weekly, forum thread [12821](https://www.emaculation.com/forum/viewtopic.php?t=12821) |

@@ -1,4 +1,10 @@
 date,emulators,version,changes
+2027-01-01,CRTVMac,CRTRetroDevices 1.0,"Now part of a collection with two other old computers and a game console, and a launcher to start them. There is no separate download any more."
+2027-01-01,Macintosh LC,1.1,"Only Print Screen opens the menu, no longer F12. Settings and disks are now looked for in the folder software/apple-macintosh-lc, so move yours."
+2027-01-01,ShapeShiftShaver; BII-SSS,r94,"Shortcuts such as Command-Q and Command-Tab go to Mac OS while its window is in front. The keyboard's sound keys change the volume of Mac OS on Linux and Windows. Ctrl+Alt+Esc quits at once, no longer Ctrl+Esc."
+2027-01-01,QEMU-cat7,2027-01-01,"68k Macs: a modem for the Quadra 840AV, which calls other emulated ones on the same computer or over the internet."
+2027-01-01,Systemless,0.151.0,"51 more games and programs on its website, corrected special characters in the system font, and many corrections to PowerPC programs."
+2027-01-01,ShapeShiftShaver; BII-SSS,r93,Command-W no longer stops Mac OS on Linux desktops which use this shortcut themselves.
 2026-12-31,SheepStation,1.0.0-rc.5,"Can upgrade Mac OS 9.2.2 to the author's own ""OS 9.3"" (beta), also on a copy of a Mac. Adds spare Macs to try something out and throw away, and AI assistants can read files in Mac OS 9 if you allow it."
 2026-12-31,G4MDD Emu,0.1.1,"Shares a folder with the Mac as a FireWire disk, and takes hard disk images as FireWire disks. Faster 3D in Mac OS X with the GeForce, and DVD films at full speed."
 2026-12-31,ShapeShiftShaver; BII-SSS,r92,"Recognizes Apple keyboards on Linux which r91 missed, so that Command and Option are where they are printed."
