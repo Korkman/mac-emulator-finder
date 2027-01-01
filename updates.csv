@@ -1,5 +1,6 @@
 date,emulators,version,changes
-2027-01-01,CRTVMac,CRTRetroDevices 1.0,"Now part of a collection with two other old computers and a game console, and a launcher to start them. There is no separate download any more."
+2027-01-01,Behistun,1.2.2,"Runs Microsoft Office 2008 and most programs of Adobe Creative Suite 4, and the installer of Creative Suite 2 opens again. Its launcher also lists Universal programs with 64-bit Intel code, and old online services can be blocked so that programs do not wait for them."
+2027-01-01,CRTRetroDevices,1.0,"First version of the collection: CRTVMac together with two other old computers and a game console, and a launcher to start them."
 2027-01-01,Macintosh LC,1.1,"Only Print Screen opens the menu, no longer F12. Settings and disks are now looked for in the folder software/apple-macintosh-lc, so move yours."
 2027-01-01,ShapeShiftShaver; BII-SSS,r94,"Shortcuts such as Command-Q and Command-Tab go to Mac OS while its window is in front. The keyboard's sound keys change the volume of Mac OS on Linux and Windows. Ctrl+Alt+Esc quits at once, no longer Ctrl+Esc."
 2027-01-01,QEMU-cat7,2027-01-01,"68k Macs: a modem for the Quadra 840AV, which calls other emulated ones on the same computer or over the internet."
@@ -32,9 +33,9 @@ date,emulators,version,changes
 2026-12-29,vBlub,1.0 beta 1,First version.
 2026-12-29,Macintosh LC,1.0,First version.
 2026-12-29,BMMacintosh,0.4.2,"Better picture of the Mac II on the Raspberry Pi 4, and readable text when the Mac's screen is larger than yours."
-2026-12-29,CRTVMac,1.2,"Internet access through MacTCP, and the noise of a fan if you like."
-2026-12-29,CRTVMac,1.1,Remembers the ROM file.
-2026-12-29,CRTVMac,1.0,First version.
+2026-12-29,CRTRetroDevices,CRTVMac 1.2,"Internet access through MacTCP, and the noise of a fan if you like."
+2026-12-29,CRTRetroDevices,CRTVMac 1.1,Remembers the ROM file.
+2026-12-29,CRTRetroDevices,CRTVMac 1.0,First version.
 2026-12-29,Blue,2026.12.9,No more black background on macOS when Mac OS windows are shown among your own.
 2026-12-29,Blue,2026.12.8,Mac OS 9.1 can be installed on new disks. The startup order of the drives can be changed.
 2026-12-29,Behistun,1.1.2,Starts on a test version of macOS 27.3 with some protections turned off.

@@ -77,7 +77,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | Mini vMac | 37.03 | [Homepage](https://www.gryphel.com/c/minivmac/) for the stable version, `README.md` for the community version |
 | Mini vMac for iOS | v2.6 * | `README.md` |
 | Mini vMac for Android | v1.7.2 * | No documentation. The apps in the Play Store are newer than the releases; versions are in `minivmac/build.gradle`, features in `minivmac/src/main/java/`. |
-| CRTVMac | CRTRetroDevices v1.0 ** | `devices/CRTVMac/README.md` (`README.txt` is that of Mini vMac). Its own project was removed on 2027-01-01, when it became part of CRTRetroDevices. |
+| CRTRetroDevices | v1.0 ** | `README.md`, and for the Mac `devices/CRTVMac/README.md` (`README.txt` there is that of Mini vMac). Listed as CRTVMac until that project was removed on 2027-01-01. |
 | µvMac | – | `README.md`, `docs/options.html` |
 | izmac | v1.6.0 * | `doc/manual.md`, `doc/options.md`, `doc/controls.md`, `doc/printing.md`, `doc/ethernet.md`, `doc/appletalk.md`; for Android `frontend/android/README.md` |
 | POM68K | v0.3.7 | `README.md`, `CHANGELOG.md`, `STATUS.md` |
@@ -121,7 +121,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 ### Without Mac OS
 | Emulator | Checked | Where to look |
 |---|---|---|
-| Behistun | 1.2.1 * | `RELEASE_NOTES.md`, `docs/COMPATIBILITY.md`, `docs/CLASSIC.md` |
+| Behistun | 1.2.2 ** | `RELEASE_NOTES.md`, `docs/COMPATIBILITY.md`, `docs/CLASSIC.md` |
 | Darling | – ** | [Documentation](https://docs.darlinghq.org/), [blog](https://blog.darlinghq.org/). The releases on GitHub are parts of the nightly builds. |
 | Systemless | v0.151.0 ** | `CHANGELOG.md`, `README.md`. Most commits only add games to the website. |
 | Executor | – | `README.md`, `docs/subsystems/` |
