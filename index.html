@@ -123,7 +123,7 @@ tr.need th,tr.need td{background:#ccf}
   <label><input type="checkbox" id="diff"> Show only rows that differ</label>
  </div>
 </form>
-<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" class="pop" id="changes" data-info="changes" hidden>Updates</button><button type="button" id="reset">Reset</button><button type="button" id="all" disabled>List all</button><button type="submit" form="f" id="show" disabled>Show matches</button></div>
+<div class="res"><p id="count" aria-live="polite">Loading the list…</p><p id="near"></p><button type="button" class="pop" data-info="about">About…</button><button type="button" class="pop" id="changes" data-info="changes" hidden>News</button><button type="button" id="reset">Reset</button><button type="button" id="all" disabled>List all</button><button type="submit" form="f" id="show" disabled>Show matches</button></div>
 <div class="bar"><span id="sum"></span><a id="change" href="#">Change filters</a><label class="pick">View <select id="view"><option value="table">Table</option><option value="list">List</option></select></label><button type="button" class="pop" id="cols" data-info="columns" hidden>Columns</button><label class="pick">Sort by <select id="sort"><option value="ticks">Most features</option><option value="activity">Last activity</option><option value="stars">GitHub stars</option><option value="since">Active since</option><option value="name">Name</option></select></label></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Emulators"><table id="t"></table></div>
 </main>
@@ -262,7 +262,7 @@ const past=e=>{const l=U.filter(u=>u.emulators.split('; ').includes(e.name)).sli
 const news=()=>[...new Set([...U.map(u=>u.date),...E.map(e=>e.added)])].filter(Boolean).sort().reverse().map(d=>{const a=E.filter(e=>e.added===d).map(e=>e.name).sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
  return`<h2>${esc(d)}</h2><ul class="log">`+U.filter(u=>u.date===d).map(u=>line(u.emulators.split('; ').map(name=>head({name})).join(', ')+' '+esc(u.version),u.changes)).join('')+(a.length?`<li><b>Added to the finder:</b> ${a.map(name=>head({name})).join(', ')}</li>`:'')+'</ul>'}).join('');
 // The popup of an emulator: "label URL; label URL" as a list, the facts, what is special, the note and the updates
-const card=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}" target="_blank" rel="noopener">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+facts(e)+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'')+`<p><b>Updates:</b></p>${past(e)}`;
+const card=e=>'<ul>'+e.links.split(/;\s+/).map(x=>{const i=x.lastIndexOf(' ');return`<li><a href="${esc(x.slice(i+1))}" target="_blank" rel="noopener">${esc(x.slice(0,i))}</a></li>`}).join('')+'</ul>'+facts(e)+(e.special?`<p><b>Special:</b> ${esc(e.special)}</p>`:'')+(e.note?`<p>${md(e.note)}</p>`:'')+`<p><b>News:</b></p>${past(e)}`;
 // It is the same everywhere, whatever the filters are
 const OPEN={host:'any',arch:'any',active:'',source:true};
 const about=e=>{const s=S;S={...START,...OPEN};try{return card(e)}finally{S=s}};
@@ -354,7 +354,7 @@ const place=(w,spots)=>{const{width,height}=w.getBoundingClientRect(),X=innerWid
  w.style.left=s[0]+'px';w.style.top=s[1]+'px'};
 function pop(b){const from=b.closest('.win'),c=b.dataset.cell,i=b.dataset.info,r=(from||b).getBoundingClientRect();
  const e=E.find(x=>x.name===(b.dataset.name||c&&$('t').rows[0].cells[b.closest('td').cellIndex].firstChild.dataset.name));
- const title=e?e.name+(c?': '+label(c):''):{about:'About',changes:'Updates to the emulators',symbols:'Symbols',columns:'Columns',kind:'Level'}[i]||label(i);
+ const title=e?e.name+(c?': '+label(c):''):{about:'About',changes:'News about the emulators',symbols:'Symbols',columns:'Columns',kind:'Level'}[i]||label(i);
  const open=wins.find(w=>w.key===title);
  if(open){if(open.opener===b&&!from)closeAll();else{front(open);shade(open,false)}return}
  const w=document.createElement('div');w.className='win';w.key=title;w.opener=b;w.setAttribute('role','dialog');w.setAttribute('aria-label',title);
