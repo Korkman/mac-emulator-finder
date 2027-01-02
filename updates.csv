@@ -1,4 +1,14 @@
 date,emulators,version,changes
+2027-01-02,Ptolemy-Ports,p18,"The mouse works in games again after a pause or Dashboard, except on Apple silicon. Mac OS X no longer warns about a low battery which is well charged."
+2027-01-02,Granny Smith,0.11.0,"32 more models, from the Macintosh 128K to the Power Macintosh 9600. ATI Rage 128 and QuickDraw 3D cards, screen recording, and a file server with software from the Internet Archive. Corrects damaged disks on 68k Macs in the mode ""Faster"". **Saved states of older versions cannot be loaded**, so copy your files out with [0.10.1](https://pappadf.github.io/gs-pages/v0.10.1/) before you start a Mac in the new version."
+2027-01-02,Naga68k,1.0,First version.
+2027-01-02,Bloodmac,0.4.6,Runs faster.
+2027-01-01,Ptolemy-Ports,p17,"The browser MachFox is faster on Apple silicon and the Raspberry Pi. On Apple silicon, keys no longer stay down after a screenshot with Command-Shift-4."
+2027-01-01,Macintosh LC,1.2,"Ctrl+F11 opens the menu, no longer Print Screen. The downloads contain a script to control the emulator, which needs Python 3."
+2027-01-01,Basilisk68k,3.4,"A terminal program in Mac OS can use the shell of Linux, and floppies can be locked. Corrects a crash of the JIT, and ejected floppies which Mac OS asked for but could not be inserted again."
+2027-01-01,ShapeShiftShaver,r95,"The brightness and sound keys of a laptop show their level on the screen, and the brightness keys no longer type letters in Mac OS. The battery in the menu bar appears by itself and notices the charger at once."
+2027-01-01,BII-SSS,r95,"The brightness and sound keys of a laptop show their level on the screen, and the brightness keys no longer type letters in Mac OS."
+2027-01-01,Ptolemy-Ports,p16,"Shortcuts such as Command-W and Command-Q go to the Mac while its window is in front. The mouse can be used in games, and MachFox 3.4 opens."
 2027-01-01,Behistun,1.2.2,"Runs Microsoft Office 2008 and most programs of Adobe Creative Suite 4, and the installer of Creative Suite 2 opens again. Its launcher also lists Universal programs with 64-bit Intel code, and old online services can be blocked so that programs do not wait for them."
 2027-01-01,CRTRetroDevices,1.0,"First version of the collection: CRTVMac together with two other old computers and a game console, and a launcher to start them."
 2027-01-01,Macintosh LC,1.1,"Only Print Screen opens the menu, no longer F12. Settings and disks are now looked for in the folder software/apple-macintosh-lc, so move yours."
@@ -13,6 +23,7 @@ date,emulators,version,changes
 2026-12-31,Ptolemy-Ports,p15,"Can run some programs made only for the G5. The window's close box works with 3D support turned on, too."
 2026-12-31,Blue,2026.12.11,"First version for Haiku. Runs programs which need a G4 with AltiVec, and the speed can be limited in 22 steps."
 2026-12-31,Behistun,1.2.1,Explains during setup that the 64-bit version of Mac OS X also runs 32-bit programs.
+2026-12-31,Bloodmac,0.4.5,First version.
 2026-12-30,Ptolemy-Ports,p14,Uses fewer processors on small computers.
 2026-12-30,Ptolemy-Ports,p13,Shows the battery of a laptop in the Mac's menu bar. The mouse is smoother in Photoshop.
 2026-12-30,Ptolemy-Ports,p12,"Can keep its settings beside the program, to take it to another computer in one folder."
@@ -47,6 +58,7 @@ date,emulators,version,changes
 2026-12-28,Basilisk68k,3.2.5,"Up to eight shared folders, without the crashes when copying many files. The startup disk can be chosen."
 2026-12-28,HappyMac,1.0.2,"Adds many Power Macs and PowerBooks up to the G3, a JIT for PowerPC, and 3D on some models."
 2026-12-28,HappyMac,1.0.1,"Adds the first Power Macs (6100, 7100 and 8100), and is faster."
+2026-12-27,Beige Box (peatlabs),0.1-test1,First version.
 2026-12-26,QEMU-cat7,2026-12-26,"Power Mac G4 and G5: runs on macOS 10.13 (Intel) or 11 (Apple silicon) and newer, not only on macOS 26. Effects in 3D programs no longer stall when they are drawn for the first time."
 2026-12-25,RetroBoot,7.7.4,Corrects the mouse pointer in Windows 95 and 98.
 2026-12-25,Systemless,0.149.0,"41 more games and programs on its website, and many corrections to windows and scroll bars."
@@ -73,8 +85,10 @@ date,emulators,version,changes
 2026-12-17,ppcosxkvm,1.0.1 (Windows),"The download contains the program with windows and buttons, not only the command line."
 2026-12-17,ppcosxkvm,1.0.0 (Windows),"First version for Windows, with 3D and sound."
 2026-12-17,DingusPPC,1.05 alpha,More programs run.
+2026-12-17,Clock Signal,2026-12-17,Corrects the colors of other computers. Nothing new for the Mac.
 2026-12-16,Ptolemy,1.0,"First finished version. The processor can be slowed down for old games, Mac OS 9 installs more reliably, and the program is in seven languages."
 2026-12-16,QEMU,11.2.0,OpenBSD starts on the Power Mac. The release notes name no other changes for Macs.
+2026-12-14,Clock Signal,2026-12-14,Corrects the picture of other computers. Nothing new for the Mac.
 2026-12-13,ClassicMac,5.6.0,Uses much less of the processor while Mac OS 9 is idle. Adds a proxy which lets old browsers open modern websites.
 2026-12-13,PocketShaver,1.0b20,"Two display modes for pixel art, adjustable CD speed, more buttons for the gamepad on the screen, and support for old iPhones again."
 2026-12-13,PocketShaverX,0.1b1,"First version, for Mac OS X 10.0 to 10.4."
@@ -84,7 +98,9 @@ date,emulators,version,changes
 2026-12-11,RustyPPC,0.1.0 alpha 1,First version.
 2026-12-10,QEMU-cat7,2026-12-10,"68k Macs: TV and radio card for the Quadra 840AV, and video and sound input from files, streams or a camera."
 2026-12-10,Ptolemy,1.0 beta 6,"Runs Mac OS 9.2.2, and emulates a 3dfx Voodoo 5."
+2026-12-10,Clock Signal,2026-12-10,Corrects the keyboard of the Apple IIGS. Nothing new for the Mac.
 2026-12-09,BII-cat7; SS-cat7,2026-12-09,"Prints on the printers of macOS and Windows, or to PDF files."
+2026-12-09,Clock Signal,2026-12-09,"Hard disks work better, and the program no longer freezes on macOS."
 2026-12-06,QEMU-cat7,2026-12-06,"68k Macs: sound without gaps on the Mac II, IIx and IIcx, and the option to run each model at its original speed."
 2026-12-05,Mini vMac for Android,1.7.3,"Made for Android 16, needs Android 7 or newer, and drags better with a trackpad."
 2026-12-05,izmac,1.6.0,"Adds the Macintosh 128K, 512K and 512Ke, and more ready-made examples such as PageMaker."

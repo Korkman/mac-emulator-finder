@@ -25,7 +25,7 @@ The workflow "New releases" does step 2 for releases every day: it runs `check-r
 ## Finding new emulators
 - [2026 Emulator Rollup](https://www.emaculation.com/forum/viewtopic.php?t=12844) in the E-Maculation forum. New posts at its end name new projects.
 - The forum's sections: [General](https://www.emaculation.com/forum/viewforum.php?f=1), [Basilisk II](https://www.emaculation.com/forum/viewforum.php?f=6), [Mini vMac and others](https://www.emaculation.com/forum/viewforum.php?f=7), [SheepShaver](https://www.emaculation.com/forum/viewforum.php?f=20), [QEMU](https://www.emaculation.com/forum/viewforum.php?f=34), [DingusPPC](https://www.emaculation.com/forum/viewforum.php?f=38).
-- GitHub search, sorted by the last update: `macintosh emulator`, `"mac os" emulator classic`, `sheepshaver`, `basilisk ii`, `minivmac`, `68k mac emulator`, `powerpc mac emulator`, `quadra emulator`, `dingusppc`, `topic:classic-mac`, each with `pushed:>DATE`. Last done on 2026-12-31.
+- GitHub search, sorted by the last update: `macintosh emulator`, `"mac os" emulator classic`, `sheepshaver`, `basilisk ii`, `minivmac`, `68k mac emulator`, `powerpc mac emulator`, `quadra emulator`, `dingusppc`, `topic:classic-mac`, each with `pushed:>DATE`. Last done on 2027-01-02.
 - The blog [allaboutken.com](https://www.allaboutken.com/) by the author of SheepStation writes about new Mac OS 9 emulators.
 
 ### Looked at and left out
@@ -33,19 +33,23 @@ Look again only if the reason may have changed.
 
 | Reason | Projects |
 |---|---|
-| For microcontrollers, consoles and other small devices | M5Tab-Macintosh, Cydintosh, esp32_mac, esp32mac 1–3, pico-mac, picocalc-umac, frank-mac, BasiliskII-ESP32-S31, Mini vMac for DS, Wii, PSP, PS2 and Kindle |
+| For microcontrollers, consoles and other small devices | M5Tab-Macintosh, Cydintosh, esp32_mac, esp32mac 1–3, pico-mac (also the one of DnCraptor), picocalc-umac, frank-mac, BasiliskII-ESP32-S31, Mini vMac for DS, Wii, PSP, PS2 and Kindle |
 | For old or rare systems | Classicus (Mac OS X 10.5 and 10.6), ShapeShifter and Execintosh (Amiga), BasiliskII_Morphos |
 | Only a fixed selection of programs | macemu.com (andrewnakas/macemu), statico/classic-mac |
-| No release yet | MacLoom, macos9rpi |
+| No release yet | MacLoom, macos9rpi, cloudkey-basilisk, Project-Aurum, MacEMUs (retrochristian5000), Mini_vMac_ARM, bare-metal Mini vMac (forum thread [12876](https://www.emaculation.com/forum/viewtopic.php?t=12876)) |
+| Apple's ROM is in the project | MacEmu (cuey78) |
+| No source that Mac OS runs, no release since 2022 | Limbo (QEMU for Android; the version for PowerPC is from 2021) |
+| Only for another system | Rhapsody-Emulator (EastCation) |
+| Only a build or a plain copy of another emulator | Basilisk2-haiku64, macemu of NearlyTRex and hghpublic, snow of garrettjwilke, systemless of iSynic, Behistun of adespoton |
 | Not for programs of the user's choice, or not an emulator | mosrun (developer tools), Pomme and Centris (for porting programs), Heracles |
 | Only scripts around another emulator | QemuMac |
-| Other computers | Lisa, NeXT, Apple IIGS, Apple Network Server (cat7/ANS-rom), Intel Macs (VirtualIntel, cat7/MacPro-opencore) |
+| Other computers | Lisa, NeXT, Apple IIGS, Apple Network Server (cat7/ANS-rom), Intel Macs (VirtualIntel, cat7/MacPro-opencore), modern macOS (zxcv859500/macemu) |
 | Not developed any more, never finished | Mace (MaddTheSane/Mace) |
 
-Not examined closely yet: rsemu, Rhapsody-Emulator (EastCation, a sibling of PowerMacEmulator), Basilisk2-haiku64, MacEMUs (retrochristian5000).
+Not examined closely yet: rsemu (its releases have no downloads).
 
 ## The emulators
-"Checked" is the newest release whose changes are in the table. "–" means that there are no releases, or none that say anything about the state of the project; use the commits since the date instead. All were checked on 2026-12-30, the ones marked with * on 2026-12-31, those with ** on 2027-01-01. File names are paths in the project on GitHub.
+"Checked" is the newest release whose changes are in the table. "–" means that there are no releases, or none that say anything about the state of the project; use the commits since the date instead. All were checked on 2026-12-30, the ones marked with * on 2026-12-31, those with ** on 2027-01-01, those with *** on 2027-01-02. File names are paths in the project on GitHub.
 
 ### Based on BasiliskII and SheepShaver
 Many of these still contain the README, `TECH` and settings pages of the original. They say nothing about the fork.
@@ -54,9 +58,10 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 |---|---|---|
 | BasiliskII, SheepShaver | – | The builds are announced in the forum: BasiliskII for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5282) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7361), SheepShaver for [Windows](https://www.emaculation.com/forum/viewtopic.php?t=5325) and [macOS](https://www.emaculation.com/forum/viewtopic.php?t=7360). The releases on GitHub are from 2020. |
 | BII-cat7, SS-cat7 | 2026-12-22 | `README.md`, forum threads [12859](https://www.emaculation.com/forum/viewtopic.php?t=12859) and [12850](https://www.emaculation.com/forum/viewtopic.php?t=12850) |
-| ShapeShiftShaver, BII-SSS | r94 ** | `docs/manual.txt`, `docs/release-notes/` |
+| ShapeShiftShaver, BII-SSS | r95 *** | `docs/manual.txt`, `docs/release-notes/` |
 | Cockatrice III | v05_g | `README`, `ChangeLog` |
-| Basilisk68k | v3.3 | `docs/user_manual.md`, and the forum threads [12856](https://www.emaculation.com/forum/viewtopic.php?t=12856) for release notes and [12866](https://www.emaculation.com/forum/viewtopic.php?t=12866) for the AppImage |
+| Basilisk68k | v3.4 *** | `docs/user_manual.md`, and the forum threads [12856](https://www.emaculation.com/forum/viewtopic.php?t=12856) for release notes and [12866](https://www.emaculation.com/forum/viewtopic.php?t=12866) for the AppImage |
+| Beige Box (peatlabs) | v0.1-test1 *** | `BEIGE_BOX.md` in the branch `midi-mac`, which can be newer than the release |
 | Chameleon | chameleon-1.1 | `Chameleon/README.md`, forum thread [12870](https://www.emaculation.com/forum/viewtopic.php?t=12870). The project is called macemu and its other releases are not Chameleon. |
 | BII-rcarmo, SS-rcarmo | v1.0.5 | `README.md`, `JIT-STATUS.md` |
 | BII-RandoOnSteam, SS-RandoOnSteam | 0.1 | `README.md`, forum thread [12816](https://www.emaculation.com/forum/viewtopic.php?t=12816) |
@@ -74,6 +79,10 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | Emulator | Checked | Where to look |
 |---|---|---|
 | Snow | v1.6.0 | `docs/src/manual/` |
+| Naga68k | v1.0 *** | `user-guide.md`, forum thread [12877](https://www.emaculation.com/forum/viewtopic.php?t=12877) |
+| Bloodmac | v0.4.6 *** | `README.md`, `CHANGELOG.md`. `BACKLOG.md` also contains plans. |
+| maxivmac | – *** | `README.md`, `docs/features/` (some of these are only plans, see "Status") |
+| Clock Signal | 2026-12-17 *** | `README.md`, the release notes; the Mac is in `Machines/Apple/Macintosh/`. Most releases are about other computers. |
 | Mini vMac | 37.03 | [Homepage](https://www.gryphel.com/c/minivmac/) for the stable version, `README.md` for the community version |
 | Mini vMac for iOS | v2.6 * | `README.md` |
 | Mini vMac for Android | v1.7.2 * | No documentation. The apps in the Play Store are newer than the releases; versions are in `minivmac/build.gradle`, features in `minivmac/src/main/java/`. |
@@ -86,7 +95,7 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | OpenMac | v0.7.5 * | `README.md`; the menus are in `gui/MainWindow.xaml` |
 | Macxine | Macxine-0.1.0 * | `README.md`, `COMMAND_LINE.md` |
 | HappyMac | dev (1.0.2) * | `status.md` for the models, `README.md`. The tags `stable` and `dev` move to newer versions. |
-| Macintosh LC | v1.1 ** | `documents/usage.md`, `documents/limits.md`, `documents/validation.md` |
+| Macintosh LC | v1.2 *** | `documents/usage.md`, `documents/limits.md`, `documents/validation.md` |
 | PiMac | v0.6 * | `README.md` |
 | uMac | – | `README.md` |
 | Shoebill | 0.0.5 | `README.md` |
@@ -100,10 +109,10 @@ Many of these still contain the README, `TECH` and settings pages of the origina
 | RustyPPC | v0.1.0-alpha.1 | `README.md` |
 | PearPC | – | `README.md`, `ChangeLog` |
 | Ptolemy | v1.0-gold | `README.md`, `docs/systems.md`, forum thread [12836](https://www.emaculation.com/forum/viewtopic.php?t=12836) |
-| Ptolemy-Ports | p15 * | `docs/manual.txt`, `docs/release-notes/`, forum thread [12871](https://www.emaculation.com/forum/viewtopic.php?t=12871) |
+| Ptolemy-Ports | p18 *** | `.github/README.md` for the state on each system, `docs/manual.txt`, `docs/release-notes/`, forum thread [12871](https://www.emaculation.com/forum/viewtopic.php?t=12871) |
 | vBlub | v1.0.0-beta.2 * | `README.md` ("What works"), `docs/RELEASE-1.0.md` |
 | G4MDD Emu | release-1.1 (0.1.1) * | `README.md`, and `firewire/readme.txt` in the download. The source code is not published, but the help text in `g4mdd-emu.exe` (`strings`) names all settings. |
-| Granny Smith | v0.10.1 | `docs/user/`, `USAGE.md`, `CHANGELOG.md` |
+| Granny Smith | v0.11.0 *** | `README.md` ("Known Limitations"), `docs/user/`, `CHANGELOG.md` |
 
 ### Based on QEMU, or collections
 | Emulator | Checked | Where to look |
